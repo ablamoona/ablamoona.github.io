@@ -334,6 +334,20 @@ const MIDDLE={
   ['shaar','تساقط الشعر','nut',[{k:'shaar-1',t:'مرآة ديمة',d:1,p:1,r:1,h:['مشط ديمة يشتكي','محطات الخصلات','طبق الجذور','مرآة ديمة','ساندويش التونة','مرآة ديمة التفاعلية']}]],
   ['asnan','الأسنان','nut',[]],
   ['shahiya','فقد الشهية','nut',[]]
+ ],t2:[
+  ['t2bia','البيئة','home',[]],
+  ['t2nabat','النباتات الداخلية','home',[]],
+  ['t2tadwir','التدوير','home',[]],
+  ['t2malabis','اختيار الملابس حسب الأوقات والمناسبات','emb',[]],
+  ['t2adawat','أدوات التفصيل والخياطة','emb',[]],
+  ['t2qalib','وضع القالب على القماش وقصه','emb',[]],
+  ['t2alamat','أخذ العلامات','emb',[]],
+  ['t2tazyin','تزيين القطعة الفنية','emb',[]],
+  ['t2makina','ماكينة الخياطة','emb',[]],
+  ['t2tadrib','التدريب على استخدام ماكينة الخياطة','emb',[{k:'tadreeb-1',t:'مضمار الغرزة',n:4,d:1,p:1,r:1,g:1,h:['مضمار الغرزة','فيديو الروبوت يتبع الخط','ورقة محطات المضمار','مضمار الغرزة التفاعلي']}]],
+  ['t2tarkeeb','تركيب أجزاء القطعة','emb',[]],
+  ['t2tandheef','تنظيف الخياطات والإنهاء','emb',[]],
+  ['t2murajaa','مراجعة عامة','emb',[]]
  ]},
  9:{t1:[
   ['tahfeez','تنمية المهارات الاجتماعية للمراهق','teen',[{k:'muharat-1',d:1,p:1,r:1,h:['نشاط تفاعلي']}]],
@@ -453,7 +467,7 @@ const BADGES=`<div class="badges">
 
 function viewHome(){
   hero.hidden=false; setNav('');
-  let ready=0,vers=0;for(const g in MIDDLE){for(const l of MIDDLE[g].t1){if(l[3].length)ready++;vers+=l[3].length}}
+  let ready=0,vers=0;for(const g in MIDDLE){for(const l of MIDDLE[g].t1.concat(MIDDLE[g].t2||[])){if(l[3].length)ready++;vers+=l[3].length}}
   V.innerHTML=BADGES+`
   <h2 class="sec-h">المواد</h2>
   <div class="grid">${SUBJECTS.slice(0,4).map(subjCard).join('')}<a class="card" href="#subjects" style="align-content:center;justify-items:center;text-align:center"><h3>كل المواد</h3><p>${ar(SUBJECTS.length)} مواد</p></a></div>
@@ -503,13 +517,13 @@ function viewGrade(g){
   V.innerHTML=crumbs([C.home,C.subj,C.econ,C.mid,['الصف '+GRADE_NAME[g]]])+`<h2 class="view">الصف ${GRADE_NAME[g]}</h2><p class="lead">اختاري الكورس.</p>
   <div class="grid">
     <a class="card" href="#g${g}-t1"><h3>الكورس الأول</h3><p>${ar(c.all)} درسًا حسب توزيع المنهج، الجاهز منها ${ar(c.ready)}.</p><div class="meter" aria-hidden="true">${MIDDLE[g].t1.map(l=>`<i class="${l[3].length?'on':''}"></i>`).join('')}</div></a>
-    <div class="card off"><h3>الكورس الثاني</h3><p><span class="tag soon">قريبًا</span></p></div>
+    ${MIDDLE[g].t2?`<a class="card" href="#g${g}-t2"><h3>الكورس الثاني</h3><p>${ar(MIDDLE[g].t2.length)} درسًا حسب توزيع المنهج، الجاهز منها ${ar(MIDDLE[g].t2.filter(l=>l[3].length).length)}.</p><div class="meter" aria-hidden="true">${MIDDLE[g].t2.map(l=>`<i class="${l[3].length?'on':''}"></i>`).join('')}</div></a>`:`<div class="card off"><h3>الكورس الثاني</h3><p><span class="tag soon">قريبًا</span></p></div>`}
   </div>`;
 }
-function viewTerm(g){
+function viewTerm(g,t='t1'){const TN=t==='t2'?'الكورس الثاني':'الكورس الأول';
   hero.hidden=true; setNav('subjects');
-  V.innerHTML=crumbs([C.home,C.subj,C.econ,C.mid,['الصف '+GRADE_NAME[g],'g'+g],['الكورس الأول']])+`<h2 class="view">الصف ${GRADE_NAME[g]} · الكورس الأول</h2><p class="lead">الدروس مرتبة حسب توزيع المنهج. اضغطي على الدرس عشان تشوفين نسخه.</p>
-  <div class="grid">${MIDDLE[g].t1.map(l=>`<a class="lesson${l[3].length?'':' soon'}" href="#l-${g}-${l[0]}"><span class="ic">${ICONS[l[2]]}</span><span><h3>${esc(l[1])}</h3>${versionsSummary(l[3])}</span></a>`).join('')}</div>`;
+  V.innerHTML=crumbs([C.home,C.subj,C.econ,C.mid,['الصف '+GRADE_NAME[g],'g'+g],[TN]])+`<h2 class="view">الصف ${GRADE_NAME[g]} · ${TN}</h2><p class="lead">الدروس مرتبة حسب توزيع المنهج. اضغطي على الدرس عشان تشوفين نسخه.</p>
+  <div class="grid">${MIDDLE[g][t].map(l=>`<a class="lesson${l[3].length?'':' soon'}" href="#l-${g}-${l[0]}"><span class="ic">${ICONS[l[2]]}</span><span><h3>${esc(l[1])}</h3>${versionsSummary(l[3])}</span></a>`).join('')}</div>`;
 }
 function piece(on,icon,label){return `<div class="piece${on?'':' no'}">${ICONS[icon]}${on?label:label+' قريبًا'}</div>`;}
 function priceLine(v){
@@ -521,7 +535,7 @@ function priceLine(v){
 }
 function viewLesson(g,id){
   hero.hidden=true; setNav('subjects');
-  const l=MIDDLE[g]&&MIDDLE[g].t1.find(x=>x[0]===id); if(!l) return viewHome();
+  let tk='t1'; let l=MIDDLE[g]&&MIDDLE[g].t1.find(x=>x[0]===id); if(!l&&MIDDLE[g]&&MIDDLE[g].t2){l=MIDDLE[g].t2.find(x=>x[0]===id);tk='t2'} if(!l) return viewHome(); const TN=tk==='t2'?'الكورس الثاني':'الكورس الأول';
   const [,title,icon,vs]=l; let body;
   if(!vs.length){
     body=`<div class="note">نسخ هذا الدرس قيد التجهيز. تقدرين تطلبينه الحين كطلب جديد، ونجهزه لج بالكامل.<div class="row" style="margin-top:12px"><button class="btn green" data-order="${esc(title)}|الاقتصاد المنزلي · الصف ${GRADE_NAME[g]}|طلب جديد">اطلبيه كطلب جديد</button></div></div>`;
@@ -536,8 +550,8 @@ function viewLesson(g,id){
         <div class="row"><button class="btn green" data-order="${esc(title)}|الاقتصاد المنزلي · الصف ${GRADE_NAME[g]}|النسخة ${ar(i+1)}">اطلبي هذه النسخة</button></div>
       </article>`).join('')+'</div><p class="lead" style="margin-top:18px">النقص في أي نسخة نكمله لج عند الطلب. وكل نسخة لها أنشطتها الخاصة، فما تتكرر نفس النسخة لمعلمتين في نفس المدرسة.</p>';
   }
-  V.innerHTML=crumbs([C.home,C.subj,C.econ,C.mid,['الصف '+GRADE_NAME[g],'g'+g],['الكورس الأول','g'+g+'-t1'],[title]])+`
-  <div class="lessonhead"><span class="ic">${ICONS[icon]}</span><div><h2 class="view">${esc(title)}</h2><div style="color:var(--muted)">الاقتصاد المنزلي · الصف ${GRADE_NAME[g]} · الكورس الأول</div></div></div>`+body;
+  V.innerHTML=crumbs([C.home,C.subj,C.econ,C.mid,['الصف '+GRADE_NAME[g],'g'+g],[TN,'g'+g+'-'+tk],[title]])+`
+  <div class="lessonhead"><span class="ic">${ICONS[icon]}</span><div><h2 class="view">${esc(title)}</h2><div style="color:var(--muted)">الاقتصاد المنزلي · الصف ${GRADE_NAME[g]} · ${TN}</div></div></div>`+body;
 }
 
 function viewOther(id){
@@ -862,8 +876,8 @@ function route(){
   else if(h==='about') viewAbout();
   else if(h==='terms') viewTerms();
   else if((m=h.match(/^g([6-9])$/))) viewGrade(+m[1]);
-  else if((m=h.match(/^g([6-9])-t1$/))) viewTerm(+m[1]);
-  else if((m=h.match(/^l-([6-9])-([a-z]+)$/))) viewLesson(+m[1],m[2]);
+  else if((m=h.match(/^g([6-9])-t([12])$/))) viewTerm(+m[1],'t'+m[2]);
+  else if((m=h.match(/^l-([6-9])-([a-z0-9]+)$/))) viewLesson(+m[1],m[2]);
   else if((m=h.match(/^hl-([a-z]+)-([a-z0-9]+)-([a-z0-9]+)$/))) viewHsLesson(m[1],m[2],m[3]);
   else if((m=h.match(/^hs-([a-z]+)-([a-z0-9]+)$/))) viewHsTerm(m[1],m[2]);
   else if((m=h.match(/^hs-([a-z]+)$/))) viewHsBook(m[1]);
