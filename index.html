@@ -296,7 +296,7 @@ const MIDDLE={
  6:{t1:[
   ['maskan','المسكن','home',[{k:'maskan-1',d:1,p:1,r:1,h:['نسخة كرتونية للصف السادس']}]],
   ['musahama','المساهمة في أداء الأعمال المنزلية','home',[{k:'musahama-1',d:1,p:1,r:1,h:['نسخة كرتونية للصف السادس']}]],
-  ['idara','الإدارة المنزلية','home',[{k:'idara-1',d:1,p:1,r:1,h:['لعبة أساسي أم غير أساسي','دور أسرتي في شخصيتي','دور الأم والأب']},{d:1},{k:'idara-3',d:1,p:1,r:1,h:['نسخة كرتونية جديدة']}]],
+  ['idara','الإدارة المنزلية','home',[{k:'idara-1',d:1,p:1,r:1,h:['لعبة أساسي أم غير أساسي','دور أسرتي في شخصيتي','دور الأم والأب']},{d:1},{k:'idara-3',n:4,d:1,p:1,r:1,g:1,h:['ماكينة البيت العجيبة','لعبة ركّبي تروس البيت','فيديو قصة مساعدة الأم']}]],
   ['qiyam','القيم والأهداف','home',[{k:'qiyam-1',d:1,p:1,r:1,h:['مواقف من حياتنا','لعبة ما نوع القيمة','وزعي الأمثلة على أنواع القيم','اكتبي أهدافك']},{k:'qiyam-2',d:1,p:1,r:1,h:['أنواع الأهداف','سمات الهدف المؤثر','بطاقات أهمية القيم']},{k:'qiyam-3',d:1,p:1,r:1,h:['نسخة كرتونية جديدة']}]],
   ['tareekh','تاريخ التطريز','emb',[{k:'tareekh-1',d:1,p:1,r:1,h:['لعبة المطرزة تقول','مشروع نورة للتطريز','رحلة التطريز حول العالم','محطات التخمين']},{k:'tareekh-2',d:1,p:1,r:1,h:['لعبة البازل','مصممة أزياء عالمية','لوني الجواب','الأبواب الملونة','خزانة جدتي التفاعلية']}]],
   ['madkhal','مدخل إلى فن التطريز','emb',[{k:'madkhal-1',d:1,p:1,r:1,h:['سباق المجموعات','لغز المخترع','سحب البالون: أدوات التطريز','ورشة الإبرة التفاعلية']},{k:'madkhal-2',d:1,p:1,r:1,h:['غرفة سارة الخطيرة التفاعلية']}]],
@@ -527,7 +527,7 @@ function viewLesson(g,id){
     body='<div class="versions">'+vs.map((v,i)=>`<article class="ver${isFull(v)?' complete':''}">
         <header><h3>النسخة ${ar(i+1)}</h3>${isFull(v)?'<span class="tag full">باقة كاملة</span>':''}</header>
         ${v.t?`<div class="vsub">${esc(v.t)}</div>`:''}
-        ${v.k?`<div class="shots">${[1,2,3].map(n=>`<button type="button" data-shot="img/pv/${v.k}-${n}.jpg" aria-label="تكبير المعاينة ${ar(n)}"><img src="img/pv/${v.k}-${n}.jpg" alt="معاينة ${ar(n)} من النسخة ${ar(i+1)}" loading="lazy" draggable="false" oncontextmenu="return false"></button>`).join('')}</div><div class="shotcap">معاينات من ملفات هذه النسخة. اضغطي على الصورة لتكبيرها.</div>`:''}
+        ${v.k?`<div class="shots">${(v.n?Array.from({length:v.n},(_,j)=>j+1):[1,2,3]).map(n=>`<button type="button" data-shot="img/pv/${v.k}-${n}.jpg" aria-label="تكبير المعاينة ${ar(n)}"><img src="img/pv/${v.k}-${n}.jpg" alt="معاينة ${ar(n)} من النسخة ${ar(i+1)}" loading="lazy" draggable="false" oncontextmenu="return false"></button>`).join('')}</div><div class="shotcap">معاينات من ملفات هذه النسخة. اضغطي على الصورة لتكبيرها.</div>`:''}
         <div class="pieces">${piece(v.d,'deck','العرض')}${piece(v.p,'prep','التحضير')}${piece(v.r,'print','المطبوعات')}</div>
         ${v.h&&v.h.length?`<div><div style="font-size:14px;color:var(--muted);margin-bottom:6px">من أنشطتها</div><div class="hl">${v.h.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`:''}
         ${priceLine(v)}
@@ -553,7 +553,7 @@ function viewOtherLesson(id,lid){
   if(!vs.length) body=`<div class="note">هذا الدرس قيد التجهيز. تقدرين تطلبينه الحين كطلب جديد.<div class="row" style="margin-top:12px"><button class="btn green" data-order="${esc(title)}|${esc(where)}|طلب جديد">اطلبيه كطلب جديد</button></div></div>`;
   else body='<div class="versions">'+vs.map((v,i)=>`<article class="ver${isFull(v)?' complete':''}"><header><h3>النسخة ${ar(i+1)}</h3>${isFull(v)?'<span class="tag full">باقة كاملة</span>':''}</header>
     ${v.t?`<div class="vsub">${esc(v.t)}</div>`:''}
-    ${v.k?`<div class="shots">${[1,2,3].map(n=>`<button type="button" data-shot="img/pv/${v.k}-${n}.jpg" aria-label="تكبير المعاينة ${ar(n)}"><img src="img/pv/${v.k}-${n}.jpg" alt="معاينة ${ar(n)} من النسخة ${ar(i+1)}" loading="lazy" draggable="false" oncontextmenu="return false"></button>`).join('')}</div><div class="shotcap">معاينات من ملفات هذه النسخة. اضغطي على الصورة لتكبيرها.</div>`:''}
+    ${v.k?`<div class="shots">${(v.n?Array.from({length:v.n},(_,j)=>j+1):[1,2,3]).map(n=>`<button type="button" data-shot="img/pv/${v.k}-${n}.jpg" aria-label="تكبير المعاينة ${ar(n)}"><img src="img/pv/${v.k}-${n}.jpg" alt="معاينة ${ar(n)} من النسخة ${ar(i+1)}" loading="lazy" draggable="false" oncontextmenu="return false"></button>`).join('')}</div><div class="shotcap">معاينات من ملفات هذه النسخة. اضغطي على الصورة لتكبيرها.</div>`:''}
     <div class="pieces">${piece(v.d,'deck','العرض')}${piece(v.p,'prep','التحضير')}${piece(v.r,'print','المطبوعات')}</div>
     ${v.h&&v.h.length?`<div><div style="font-size:14px;color:var(--muted);margin-bottom:6px">من أنشطتها</div><div class="hl">${v.h.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`:''}
     <div class="row"><button class="btn green" data-order="${esc(title)}|${esc(where)}|النسخة ${ar(i+1)}">اطلبي هذه النسخة</button></div></article>`).join('')+'</div>';
@@ -617,7 +617,7 @@ function viewHsLesson(bid,tid,lid){
   } else {
     body='<div class="versions">'+vs.map((v,i)=>`<article class="ver${isFull(v)?' complete':''}">
         <header><h3>النسخة ${ar(i+1)}</h3>${isFull(v)?'<span class="tag full">باقة كاملة</span>':''}</header>
-        ${v.k?`<div class="shots">${[1,2,3].map(n=>`<button type="button" data-shot="img/pv/${v.k}-${n}.jpg" aria-label="تكبير المعاينة ${ar(n)}"><img src="img/pv/${v.k}-${n}.jpg" alt="معاينة ${ar(n)} من النسخة ${ar(i+1)}" loading="lazy" draggable="false" oncontextmenu="return false"></button>`).join('')}</div><div class="shotcap">معاينات من ملفات هذه النسخة. اضغطي على الصورة لتكبيرها.</div>`:''}
+        ${v.k?`<div class="shots">${(v.n?Array.from({length:v.n},(_,j)=>j+1):[1,2,3]).map(n=>`<button type="button" data-shot="img/pv/${v.k}-${n}.jpg" aria-label="تكبير المعاينة ${ar(n)}"><img src="img/pv/${v.k}-${n}.jpg" alt="معاينة ${ar(n)} من النسخة ${ar(i+1)}" loading="lazy" draggable="false" oncontextmenu="return false"></button>`).join('')}</div><div class="shotcap">معاينات من ملفات هذه النسخة. اضغطي على الصورة لتكبيرها.</div>`:''}
         <div class="pieces">${piece(v.d,'deck','العرض')}${piece(v.p,'prep','التحضير')}${piece(v.r,'print','المطبوعات')}</div>
         ${v.h&&v.h.length?`<div><div style="font-size:14px;color:var(--muted);margin-bottom:6px">من أنشطتها</div><div class="hl">${v.h.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`:''}
         ${priceLine(v)}
