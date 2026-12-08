@@ -420,9 +420,9 @@ const SECONDARY=[
    ["hs2w3","تطبيقات عملية: كتيب ميزانية متعلمة في السنة الأولى لحياتها الجامعية",[{k:"hs2-w3-1",t:"شنطة السنة الأولى",n:4,d:1,p:1,r:1,g:1,h:["شنطة السنة الأولى","مخطط كتيب ميزانيتي","ميزان الذراعين","حزّمي شنطة الشهر التفاعلية"]}]],
    ["hs2w8","تطبيقات عملية: عمل دعاية إلكترونية لأنواع الدعاية المختلفة",[{k:"hs2-w8-1",t:"شاشة البرج",n:4,d:1,p:1,r:1,g:1,h:["شاشة البرج","لوحة تخطيط حملتي","غرفة البث وارفعي اللافتة","غرفة التحكم التفاعلية"]}]],
    ["hs2w10","تطبيقات عملية: تصميم إعلان مبتكر أو بروشور لمنتج ما",[{k:"hs2-w10-1",t:"البروشور الطاير",n:4,d:1,p:1,r:1,g:1,h:["البروشور الطاير","بروشور قطرة","وين تنزل الطيارة؟","برج المراقبة التفاعلية"]}]],["hs2w12","تطبيقات عملية: أنواع التسوق الإلكتروني المختلفة",[{k:"hs2-w12-1",t:"باقة الشكر",n:4,d:1,p:1,r:1,g:1,h:["باقة الشكر","طلب باقة الشكر","ست خطوات… ست وردات","باقة الشكر التفاعلية"]}]],["hs2w14","الضمانات وتطبيقات عملية: عمل ضمان لأحد الأجهزة المنزلية",[{k:"hs2-w14-1",t:"كاونتر الضمان",n:4,d:1,p:1,r:1,g:1,h:["كاونتر الضمان","ملف ضمان جهازي","تحضير الدرس","كاونتر خدمة العملاء التفاعلية"]}]],["hs2w14m","مقارنة التسوق والضمانات وتطبيقات عملية: عمل ضمان لأحد الأجهزة المنزلية",[{k:"hs2-w14m-1",t:"ممر المقارنة وكاونتر الضمان",n:4,d:1,p:1,r:1,g:1,h:["كاونتر الضمان","عناصر المقارنة","تحضير الدرس","ارتفعت الأسعار"]}]],
-   ["hs211","خيارات التسوق الأخرى",[]],
-   ["hs212","مقارنة التسوق",[]],
-   ["hs213","المراجعة العامة",[]]]}]},
+   ["hs211","خيارات التسوق الأخرى",[{k:"hs2-11-1",t:"موسم التنزيلات",n:3,d:1,p:1,r:1,g:1,h:["العرض","المطبوعات","التحضير"]}]],
+   ["hs212","مقارنة التسوق",[{k:"hs2-12-1",t:"ممر المقارنة",n:3,d:1,p:1,r:1,g:1,h:["العرض","المطبوعات","التحضير"]}]],
+   ["hs213","المراجعة العامة",[],"order"]]}]},
  {id:'hos',name:'إدارة الضيافة والسياحة',icon:'tour',terms:[
   {id:'t1',name:'الكورس الأول',lessons:['الضيافة والسياحة وتطورهما','أنواع السياحة وتعريف الضيافة والسياحة','ضيافة حفل الاستقبال','المرافق والمنشآت السياحية','إعداد وتنظيم الرحلات','وجبات الرحلات بوصفات صحية',{n:'الفنادق وتصنيفاتها',v:1},'طرق حجز الفنادق',{n:'الموارد البشرية ووظائف العاملين',v:1},'إدارة الحفلات والمناسبات والمؤتمرات']},
   {id:'t2',name:'الكورس الثاني',rich:1,lessons:[["ht21","إعداد وتجهيز الحفلات والمناسبات والمؤتمرات",[{k:"hos2-1-1",t:"قاعة الحفل",n:4,d:1,p:1,r:1,g:1,h:["قاعة الحفل", "جولة المفتشة", "مخطط مائدة كبار الضيوف", "القاعة تضوي التفاعلية"]}]],
@@ -470,7 +470,7 @@ const C={home:['الرئيسية','home'],subj:['المواد','subjects'],econ:
 
 function crumbs(items){return '<nav class="crumbs" aria-label="المسار">'+items.map((it,i)=>i<items.length-1?`<a href="#${it[1]}">${it[0]}</a><span class="sep">◆</span>`:`<span>${it[0]}</span>`).join('')+'</nav>';}
 function verLabel(n){return n===1?'نسخة واحدة':n===2?'نسختان':ar(n)+' نسخ'}
-function versionsSummary(vs){if(!vs.length) return '<span class="tag soon">قريبًا</span>';const full=vs.filter(isFull).length;return `<span class="tag ver">${verLabel(vs.length)}</span>`+(full?` <span class="tag full">باقة كاملة</span>`:'');}
+function versionsSummary(vs,ord){if(!vs.length) return ord?'<span class="tag soon">حسب الطلب</span>':'<span class="tag soon">قريبًا</span>';const full=vs.filter(isFull).length;return `<span class="tag ver">${verLabel(vs.length)}</span>`+(full?` <span class="tag full">باقة كاملة</span>`:'');}
 function countGrade(g){const L=MIDDLE[g].t1;return {all:L.length,ready:L.filter(l=>l[3].length).length};}
 function setNav(key){document.querySelectorAll('#nav a').forEach(a=>{a.getAttribute('href')==='#'+key?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')})}
 
@@ -635,7 +635,7 @@ function viewHsTerm(bid,tid){
   const cr=[C.home,C.subj,C.econ,C.sec]; if(b.terms.length>1){cr.push([b.name,'hs-'+b.id]);cr.push([t.name]);} else cr.push([b.name]);
   if(t.rich){
     V.innerHTML=crumbs(cr)+`<h2 class="view">${b.name}${b.terms.length>1?' · '+t.name:''}</h2><p class="lead">الدروس مرتبة حسب توزيع المنهج. اضغطي على الدرس عشان تشوفين نسخه ومعاينات ملفاته.</p>
-    <div class="grid">${t.lessons.map(l=>`<a class="lesson${l[2].length?'':' soon'}" href="#hl-${b.id}-${t.id}-${l[0]}"><span class="ic">${ICONS[b.icon]}</span><span><h3>${esc(l[1])}</h3>${versionsSummary(l[2])}</span></a>`).join('')}</div>`;
+    <div class="grid">${t.lessons.map(l=>`<a class="lesson${l[2].length?'':' soon'}" href="#hl-${b.id}-${t.id}-${l[0]}"><span class="ic">${ICONS[b.icon]}</span><span><h3>${esc(l[1])}</h3>${versionsSummary(l[2],l[3]==='order')}</span></a>`).join('')}</div>`;
     return;
   }
   V.innerHTML=crumbs(cr)+`<h2 class="view">${b.name}${b.terms.length>1?' · '+t.name:''}</h2>
