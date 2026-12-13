@@ -429,7 +429,10 @@ const MIDDLE={
   ['duhniya','الطهي بالمادة الدهنية','cook',[{k:'dohn-1',n:4,d:1,p:1,r:1,h:['نشاط تفاعلي']},{k:'dohn-2',n:4,d:1,p:1,r:1,h:['نشاط تفاعلي']}]],
   ['hifz','حفظ الأغذية','cook',[{k:'hifz-1',n:4,t:'رزنامة المونة',d:1,p:1,r:1,h:['نشاط تفاعلي']},{k:'hifz-2',n:4,t:'سفينة المونة',d:1,p:1,r:1,h:['صح أم خطأ']},{k:'hifz-3',n:4,t:'مزرعة الوفرة',d:1,p:1,r:1,h:['صناديق الحصاد']}]],
   ['tadweer','إعادة تدوير الأطعمة','cook',[{k:'tadweer-1',n:4,t:'حفظ النعمة',d:1,p:1,r:1,h:['نشاط تفاعلي']},{k:'tadweer-2',n:4,t:'قروب بيت جدتي: كروكيت الدجاج',d:1,p:1,r:1,h:['رسالة صوتية من جدتي','استطلاعات القروب','وصلت ولا انحذفت؟','ورقة عمل ردّي على جدتي','دفتر وصفات جدتي','لعبة مطبخ القروب التفاعلية']},{k:'tadweer-3',n:4,t:'سفرة يدّه: أطراف التوست',d:1,p:1,r:1,h:['صوت جدتي من الراديو القديم','خريطة سفرة يدّه','ميزان يدّه','رفوف الروشنة','قدور يدّه','دفتر وصفات الجدة','لعبة سفرة يدّه التفاعلية']}]],
- ]}
+ ],t2:[
+  ['t2thaqafa','الثقافة الاستهلاكية','fin',[{k:'thaqafa9-1',n:4,t:'النظارة الذكية',d:1,p:1,r:1,g:1,h:['عداد الصباح','عدسة الهدر','بطارية الوعي','تحدي النظارة الذكية التفاعلية']}]],
+  ['t2huqooq','حقوق وواجبات المستهلك','fin',[{k:'huqooq9-1',n:4,t:'مشوار الحق',d:1,p:1,r:1,g:1,h:['الأصلي ولا التقليد','لعب الأدوار','ورقة علبة تحت التفتيش','سنترال ١٣٥ التفاعلية']}]]
+ ],t2n:15}
 };
 const OTHER={
  psych:{name:'علم النفس وعلم الاجتماع',where:'الثانوي',note:'عروض كينوت بدون إنترنت: كل الأنشطة والفيديوهات داخل العرض، وبمعلومات الكتاب فقط.',groups:[
@@ -599,7 +602,7 @@ function viewGrade(g){
   V.innerHTML=crumbs([C.home,C.subj,C.econ,C.mid,['الصف '+GRADE_NAME[g]]])+`<h2 class="view">الصف ${GRADE_NAME[g]}</h2><p class="lead">اختاري الكورس.</p>
   <div class="grid">
     <a class="card" href="#g${g}-t1"><h3>الكورس الأول</h3><p>${ar(c.all)} درسًا حسب توزيع المنهج، الجاهز منها ${ar(c.ready)}.</p><div class="meter" aria-hidden="true">${MIDDLE[g].t1.map(l=>`<i class="${l[3].length?'on':''}"></i>`).join('')}</div></a>
-    ${MIDDLE[g].t2?`<a class="card" href="#g${g}-t2"><h3>الكورس الثاني</h3><p>${ar(MIDDLE[g].t2.length)} درسًا حسب توزيع المنهج، الجاهز منها ${ar(MIDDLE[g].t2.filter(l=>l[3].length).length)}.</p><div class="meter" aria-hidden="true">${MIDDLE[g].t2.map(l=>`<i class="${l[3].length?'on':''}"></i>`).join('')}</div></a>`:`<div class="card off"><h3>الكورس الثاني</h3><p><span class="tag soon">قريبًا</span></p></div>`}
+    ${MIDDLE[g].t2?`<a class="card" href="#g${g}-t2"><h3>الكورس الثاني</h3><p>${ar(MIDDLE[g].t2n||MIDDLE[g].t2.length)} درسًا حسب توزيع المنهج، الجاهز منها ${ar(MIDDLE[g].t2.filter(l=>l[3].length).length)}.</p><div class="meter" aria-hidden="true">${MIDDLE[g].t2.map(l=>`<i class="${l[3].length?'on':''}"></i>`).join('')}${'<i></i>'.repeat(Math.max(0,(MIDDLE[g].t2n||0)-MIDDLE[g].t2.length))}</div></a>`:`<div class="card off"><h3>الكورس الثاني</h3><p><span class="tag soon">قريبًا</span></p></div>`}
   </div>`;
 }
 function viewTerm(g,t='t1'){const TN=t==='t2'?'الكورس الثاني':'الكورس الأول';
