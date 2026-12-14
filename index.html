@@ -195,6 +195,21 @@ a.card:hover{border-color:var(--gold);transform:translateY(-2px)}
 .pcard td{padding:8px 0;border-bottom:1px dashed var(--line)}
 .pcard td:last-child{text-align:left;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--green)}
 .pcard tr.star td{color:var(--rose)}
+/* workshop package price box */
+.wsp{background:var(--paper);border:2.5px solid var(--gold);border-radius:28px;padding:30px 20px 20px;margin:34px 0 0;position:relative;box-shadow:0 10px 26px rgba(201,161,90,.18)}
+.wsp>h3{position:absolute;top:-21px;right:50%;transform:translateX(50%);margin:0;background:var(--green);color:var(--on-green);border:2px solid var(--gold);border-radius:99px;padding:6px 26px;font-size:22px;white-space:nowrap}
+.wsp-row{display:grid;grid-template-columns:18px 1fr auto;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px dashed var(--line)}
+.wsp-row i{width:18px;height:18px;border-radius:50%;background:var(--pink)}
+.wsp-row:nth-child(3) i{background:#A9C4B0}.wsp-row:nth-child(4) i{background:var(--gold)}
+.wsp-row b{display:block;font-size:19px;color:var(--ink)}.wsp-row small{color:var(--muted);font-size:14px}
+.wsp-row span{font-weight:800;font-size:21px;color:var(--green);white-space:nowrap;font-variant-numeric:tabular-nums}
+.wsp-all{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--green);color:var(--on-green);border-radius:20px;padding:14px 20px;margin-top:16px}
+.wsp-all b{font-family:var(--head);font-weight:400;font-size:24px}
+.wsp-all s{color:var(--pink);opacity:.9}
+.wsp-all em{font-style:normal;font-weight:800;font-size:26px;color:var(--gold-soft);white-space:nowrap}
+.wsp-terms{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.wsp-terms span{font-size:14px;padding:5px 14px;border-radius:99px;background:var(--cream);border:1.5px solid var(--gold-soft);color:var(--ink)}
+.wsp .row{justify-content:center;margin-top:12px}
 .stamp{margin-top:16px;background:var(--green);color:var(--on-green);border-radius:26px;padding:22px;display:grid;gap:10px;border:3px solid var(--gold)}
 .stamp h3{font-size:28px;color:var(--pink)}
 .stamp p{margin:0;opacity:.92}
@@ -671,6 +686,14 @@ function viewWorkshops(){
   hero.hidden=true; setNav('workshops');
   V.innerHTML=crumbs([C.home,['الورش والإنماءات']])+`<div class="split"><img src="img/badge-workshops.png" alt=""><div><h2 class="view">الورش والإنماءات المهنية</h2><p class="lead">ورش جاهزة للمعلمات، وتقدرين تطلبين ورشة على موضوعج.</p></div></div>
   <div class="grid">${WORKSHOPS.map(w=>`<div class="card"><span class="em">${ICONS.star}</span><h3>${w[0]}</h3><p><b>${w[1]}</b><br>${w[2]}</p>${w[3]?`<div class="shots">${[1,2,3].map(n=>`<button type="button" data-shot="img/pv/${w[3]}-${n}.jpg" aria-label="تكبير المعاينة ${ar(n)}"><img src="img/pv/${w[3]}-${n}.jpg" alt="معاينة ${ar(n)}" loading="lazy" draggable="false" oncontextmenu="return false"></button>`).join('')}</div>`:''}<div class="row" style="margin-top:6px"><button class="btn line" style="padding:6px 14px;font-size:14px" data-order="${esc(w[0])}|الورش والإنماءات المهنية|طلب">اطلبيها</button></div></div>`).join('')}</div>
+  <section class="wsp" aria-label="أسعار باقة الورشة"><h3>باقة الورشة</h3>
+    <div class="wsp-row"><i></i><div><b>عرض الورشة على Keynote</b><small>حتى ٣٠ شريحة</small></div><span>١٥ د.ك</span></div>
+    <div class="wsp-row"><i></i><div><b>مطبوعات الورشة كاملة</b><small>حتى ٨ صفحات</small></div><span>٥ د.ك</span></div>
+    <div class="wsp-row"><i></i><div><b>دعوة الورشة</b><small>تصميم صورة</small></div><span>٣ د.ك</span></div>
+    <div class="wsp-all"><b>الباقة كاملة</b><small>بدل <s>٢٣</s></small><em>٢٠ د.ك</em></div>
+    <div class="wsp-terms"><span>كل عمل يُصمَّم خاص لكِ من الصفر</span><span>تعديل واحد مجاني خلال ٢٤ ساعة</span><span>الدفع كامل مقدّمًا</span></div>
+    <div class="row"><button class="btn green" data-order="باقة الورشة|الورش والإنماءات المهنية|الموضوع: ">اطلبي باقة الورشة</button></div>
+  </section>
   <div class="note" style="margin-top:18px">تبين ورشة على موضوع ثاني؟ <button class="btn pink" style="margin-inline-start:8px" data-order="ورشة جديدة|الموضوع: |طلب جديد">اطلبي ورشتج</button></div>`;
 }
 const CONTESTS=[
@@ -990,6 +1013,7 @@ function viewPrices(){
   <div class="prices">
     <div class="pcard"><h3>درس جاهز</h3><table><tr><td>تحضير</td><td>١٫٥٠٠ د.ك</td></tr><tr><td>عرض تقديمي</td><td>٤ د.ك</td></tr><tr><td>عرض وتحضير</td><td>٥ د.ك</td></tr><tr class="star"><td>الباقة الكاملة</td><td>٧ د.ك</td></tr><tr class="star"><td>الباقة مع النشاط التفاعلي</td><td>٩ د.ك</td></tr></table></div>
     <div class="pcard"><h3>طلب جديد</h3><table><tr><td>تحضير</td><td>٢ د.ك</td></tr><tr><td>عرض تقديمي</td><td>٧ د.ك</td></tr><tr><td>عرض وتحضير</td><td>٨ د.ك</td></tr><tr class="star"><td>الباقة الكاملة</td><td>١٠ د.ك</td></tr><tr class="star"><td>الباقة مع النشاط التفاعلي</td><td>١٢ د.ك</td></tr></table></div>
+    <div class="pcard"><h3>باقة الورشة</h3><table><tr><td>عرض الورشة على Keynote حتى ٣٠ شريحة</td><td>١٥ د.ك</td></tr><tr><td>مطبوعات الورشة كاملة حتى ٨ صفحات</td><td>٥ د.ك</td></tr><tr><td>دعوة الورشة، تصميم صورة</td><td>٣ د.ك</td></tr><tr class="star"><td>الباقة كاملة بدل ٢٣</td><td>٢٠ د.ك</td></tr></table></div>
   </div>
   <div class="stamp"><h3>بطاقة أبله موونا</h3>
     <p>ختم لكل طلب، وختم لكل معلمة تجيبينها وتطلب. ٥ أختام = خصم ٥٠٪ على طلبج الجاي، و١٠ أختام = عرض جاهز هدية. والمعلمة اللي تجيبينها تاخذ ١٠٪ خصم على أول طلب.</p>
