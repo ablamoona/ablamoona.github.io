@@ -627,7 +627,7 @@ function viewTerm(g,t='t1'){const TN=t==='t2'?'الكورس الثاني':'ال�
 }
 function piece(on,icon,label){return `<div class="piece${on?'':' no'}">${ICONS[icon]}${on?label:label+' عند الطلب'}</div>`;}
 function priceLine(v){
-  if(isFull(v)) return '<div class="price">الباقة الكاملة <b>٧ د.ك</b> · مع النشاط التفاعلي <b>٩ د.ك</b><small class="pkg-hint">الباقة الكاملة = عرض وتحضير ومطبوعات: ورقة عمل وبطاقات سبورة</small></div>';
+  if(isFull(v)) return '<div class="price">الباقة الكاملة <b>٦ د.ك</b> · مع النشاط التفاعلي <b>٨ د.ك</b><small class="pkg-hint">الباقة الكاملة = عرض وتحضير ومطبوعات: ورقة عمل وبطاقات سبورة</small></div>';
   if(v.d&&v.p) return '<div class="price">عرض وتحضير <b>٥ د.ك</b></div>';
   if(v.d) return '<div class="price">العرض <b>٤ د.ك</b></div>';
   if(v.p) return '<div class="price">التحضير <b>١٫٥٠٠ د.ك</b></div>';
@@ -1011,7 +1011,7 @@ function viewPrices(){
   <div class="pkg-items"><div><b>١</b><span>عرض Keynote</span><small>بحركات سحرية وأنشطة وتقويم</small></div><div><b>٢</b><span>التحضير</span><small>مطابق للدليل وجاهز للتسليم</small></div><div><b>٣</b><span>المطبوعات</span><small>ورقة عمل ونموذج إجابتها، وبطاقات سبورة للأنشطة</small></div></div>
   <p class="pkg-note">المطبوعات يعني الأوراق اللي تطبعينها للحصة: ورقة عمل للطالبات، ونموذج الإجابة لج، وبطاقات كبيرة تلصقينها على السبورة. والنشاط التفاعلي إضافة اختيارية بسعر الباقة مع النشاط التفاعلي.</p></div>
   <div class="prices">
-    <div class="pcard"><h3>درس جاهز</h3><table><tr><td>تحضير</td><td>١٫٥٠٠ د.ك</td></tr><tr><td>عرض تقديمي</td><td>٤ د.ك</td></tr><tr><td>عرض وتحضير</td><td>٥ د.ك</td></tr><tr class="star"><td>الباقة الكاملة</td><td>٧ د.ك</td></tr><tr class="star"><td>الباقة مع النشاط التفاعلي</td><td>٩ د.ك</td></tr></table></div>
+    <div class="pcard"><h3>درس جاهز</h3><table><tr><td>تحضير</td><td>١٫٥٠٠ د.ك</td></tr><tr><td>عرض تقديمي</td><td>٤ د.ك</td></tr><tr><td>عرض وتحضير</td><td>٥ د.ك</td></tr><tr class="star"><td>الباقة الكاملة</td><td>٦ د.ك</td></tr><tr class="star"><td>الباقة مع النشاط التفاعلي</td><td>٨ د.ك</td></tr></table></div>
     <div class="pcard"><h3>طلب جديد</h3><table><tr><td>تحضير</td><td>٢ د.ك</td></tr><tr><td>عرض تقديمي</td><td>٧ د.ك</td></tr><tr><td>عرض وتحضير</td><td>٨ د.ك</td></tr><tr class="star"><td>الباقة الكاملة</td><td>١٠ د.ك</td></tr><tr class="star"><td>الباقة مع النشاط التفاعلي</td><td>١٢ د.ك</td></tr></table></div>
     <div class="pcard"><h3>باقة الورشة</h3><table><tr><td>عرض الورشة على Keynote حتى ٣٠ شريحة</td><td>١٥ د.ك</td></tr><tr><td>مطبوعات الورشة كاملة حتى ٨ صفحات</td><td>٥ د.ك</td></tr><tr><td>دعوة الورشة، تصميم صورة</td><td>٣ د.ك</td></tr><tr class="star"><td>الباقة كاملة بدل ٢٣</td><td>٢٠ د.ك</td></tr></table></div>
   </div>
