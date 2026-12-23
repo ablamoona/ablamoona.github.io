@@ -1001,7 +1001,7 @@ function viewProducts(cat='all'){
   hero.hidden=true; setNav('products');
   const list=cat==='all'?PRODUCTS:PRODUCTS.filter(p=>p.c===cat);
   V.innerHTML=crumbs([C.home,cat==='all'?['المنتجات']:['المنتجات','products']].concat(cat==='all'?[]:[[CATS[cat]]]))+
-  `<h2 class="view">منتجات أبله موونا</h2><p class="lead">ألعاب وأدوات ومطبوعات تنفع كل المواد. اضغطي على المنتج عشان تشوفين معايناته وتفاصيله.</p><div class="note" style="margin:10px 0 16px">تقدرين تستخدمين هذه المنتجات في أي درس من دروسج وفي أي مادة.</div>`+
+  `<h2 class="view">منتجات أبله موونا</h2><p class="lead">ألعاب وأدوات ومطبوعات تنفع كل المواد. اضغطي على المنتج عشان تشوفين معايناته وتفاصيله.</p><div class="note" style="margin:10px 0 16px">يمكنكِ استخدام هذه المنتجات في أي درس من دروسكِ وفي أي مادة.</div>`+
   chips(cat)+`<div class="pgrid">${list.map(prodCard).join('')}</div>`+
   `<div class="note" style="margin-top:22px">تبين شي مو موجود هني؟ نسويه لج حسب الطلب. <button class="btn pink" style="margin-inline-start:8px" data-order="منتج حسب الطلب|المنتجات|طلب جديد">اطلبي فكرتج</button></div>`;
 }
