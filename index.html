@@ -730,16 +730,16 @@ function viewOtherLesson(id,lid){
   V.innerHTML=crumbs([C.home,C.subj,[S.name,'s-'+id],[title]])+`<div class="lessonhead"><span class="ic">${ICONS[id==='social'?'social':id==='science'?'science':'psych']}</span><div><h2 class="view">${esc(title)}</h2><div style="color:var(--muted)">${esc(where)}</div></div></div>`+body;
 }
 const WORKSHOPS=[
- ['الحصة خارج السيطرة!','٩٠ دقيقة للمعلمات','ست أنشطة صفية لإدارة الصف، عرض كينوت قابل للتعديل وحقيبة مطبوعات.'],
- ['عرضكِ يحكي!','٦٠ دقيقة للمعلمات المبتدئات','تصميم عروض إبداعية بـ Canva وClaude: عرض كينوت ودليل مطبوع وبطاقات أوامر وورقة عمل.'],
- ['الغذاء كالدواء','إنماء مهني ٣٠ دقيقة','عرض كينوت ونشاط ورقي للمعلمات.'],
+ ['الحصة خارج السيطرة!','٩٠ دقيقة للمعلمات','ست أنشطة صفية لإدارة الصف، عرض كينوت قابل للتعديل وحقيبة مطبوعات.','','ورشة'],
+ ['عرضكِ يحكي!','٦٠ دقيقة للمعلمات المبتدئات','تصميم عروض إبداعية بـ Canva وClaude: عرض كينوت ودليل مطبوع وبطاقات أوامر وورقة عمل.','','ورشة'],
+ ['الغذاء كالدواء','إنماء مهني ٣٠ دقيقة','عرض كينوت ونشاط ورقي للمعلمات.','','إنماء مهني'],
  ['برامج الإذاعة المدرسية','حسب المناسبة','برنامج إذاعي كامل بفقراته جاهز للتقديم.'],
- ['تنمية مهنية: تثبيت الأزرار وغرز الأبليكاسيون','عرض Keynote باسم المعلمة','غلاف باسم المعلمة وشريحة العنوان وشريحة صور التنمية، بخيط واحد ينتقل بين الشرائح بحركة سحرية، وألوان العنابي والذهبي على قماش الكتان.','tanmia-1']
+ ['تنمية مهنية: تثبيت الأزرار وغرز الأبليكاسيون','عرض Keynote باسم المعلمة','غلاف باسم المعلمة وشريحة العنوان وشريحة صور التنمية، بخيط واحد ينتقل بين الشرائح بحركة سحرية، وألوان العنابي والذهبي على قماش الكتان.','tanmia-1','إنماء مهني']
 ];
 function viewWorkshops(){
   hero.hidden=true; setNav('workshops');
   V.innerHTML=crumbs([C.home,['الورش والإنماءات']])+`<div class="split"><img src="img/badge-workshops.png" alt=""><div><h2 class="view">الورش والإنماءات المهنية</h2><p class="lead">ورش جاهزة للمعلمات، وتقدرين تطلبين ورشة على موضوعج.</p></div></div>
-  <div class="grid">${WORKSHOPS.map(w=>`<div class="card"><span class="em">${ICONS.star}</span><h3>${w[0]}</h3><p><b>${w[1]}</b><br>${w[2]}</p>${w[3]?`<div class="shots">${[1,2,3].map(n=>`<button type="button" data-shot="img/pv/${w[3]}-${n}.jpg" aria-label="تكبير المعاينة ${ar(n)}"><img src="img/pv/${w[3]}-${n}.jpg" alt="معاينة ${ar(n)}" loading="lazy" draggable="false" oncontextmenu="return false"></button>`).join('')}</div>`:''}<div class="row" style="margin-top:6px"><button class="btn line" style="padding:6px 14px;font-size:14px" data-order="${esc(w[0])}|الورش والإنماءات المهنية|طلب">اطلبيها</button></div></div>`).join('')}</div>
+  <div class="grid">${WORKSHOPS.map(w=>`<div class="card"><span class="em">${ICONS.star}</span><h3>${w[0]}${w[4]?` <span class="tag ${w[4]==='ورشة'?'full':'soft'}" style="font-size:12px;vertical-align:middle">${w[4]}</span>`:''}</h3><p><b>${w[1]}</b><br>${w[2]}</p>${w[3]?`<div class="shots">${[1,2,3].map(n=>`<button type="button" data-shot="img/pv/${w[3]}-${n}.jpg" aria-label="تكبير المعاينة ${ar(n)}"><img src="img/pv/${w[3]}-${n}.jpg" alt="معاينة ${ar(n)}" loading="lazy" draggable="false" oncontextmenu="return false"></button>`).join('')}</div>`:''}<div class="row" style="margin-top:6px"><button class="btn line" style="padding:6px 14px;font-size:14px" data-order="${esc(w[0])}|الورش والإنماءات المهنية|طلب">اطلبيها</button></div></div>`).join('')}</div>
   <section class="wsp" aria-label="أسعار باقة الورشة"><h3>باقة الورشة</h3>
     <div class="wsp-row"><i></i><div><b>عرض الورشة على Keynote</b><small>حتى ٣٠ شريحة</small></div><span>١٥ د.ك</span></div>
     <div class="wsp-row"><i></i><div><b>مطبوعات الورشة كاملة</b><small>حتى ٨ صفحات</small></div><span>٥ د.ك</span></div>
@@ -1073,7 +1073,7 @@ function viewPrices(){
   <p class="pkg-note">المطبوعات يعني الأوراق اللي تطبعينها للحصة: ورقة عمل للطالبات، ونموذج الإجابة لج، وبطاقات كبيرة تلصقينها على السبورة. والنشاط التفاعلي إضافة اختيارية بسعر الباقة مع النشاط التفاعلي.</p></div>
   <div class="prices">
     <div class="pcard"><h3>درس جاهز</h3><table><tr><td>تحضير</td><td>١٫٥٠٠ د.ك</td></tr><tr><td>عرض تقديمي</td><td>٤ د.ك</td></tr><tr><td>عرض وتحضير</td><td>٥ د.ك</td></tr><tr class="star"><td>الباقة الكاملة</td><td>٦ د.ك</td></tr><tr class="star"><td>الباقة مع النشاط التفاعلي</td><td>٧ د.ك</td></tr></table></div>
-    <div class="pcard"><h3>طلب جديد</h3><table><tr><td>تحضير</td><td>٢ د.ك</td></tr><tr><td>عرض تقديمي</td><td>٧ د.ك</td></tr><tr><td>عرض وتحضير</td><td>٨ د.ك</td></tr><tr class="star"><td>الباقة الكاملة</td><td>١٠ د.ك</td></tr><tr class="star"><td>الباقة مع النشاط التفاعلي</td><td>١٢ د.ك</td></tr></table></div>
+    <div class="pcard"><h3>طلب جديد</h3><table><tr><td>تحضير</td><td>٢ د.ك</td></tr><tr><td>عرض تقديمي</td><td>٦ د.ك</td></tr><tr><td>عرض وتحضير</td><td>٨ د.ك</td></tr><tr class="star"><td>الباقة الكاملة</td><td>١٠ د.ك</td></tr><tr class="star"><td>الباقة مع النشاط التفاعلي</td><td>١٢ د.ك</td></tr></table></div>
     <div class="pcard"><h3>باقة الورشة</h3><table><tr><td>عرض الورشة على Keynote حتى ٣٠ شريحة</td><td>١٥ د.ك</td></tr><tr><td>مطبوعات الورشة كاملة حتى ٨ صفحات</td><td>٥ د.ك</td></tr><tr><td>دعوة الورشة، تصميم صورة</td><td>٣ د.ك</td></tr><tr class="star"><td>الباقة كاملة بدل ٢٣</td><td>٢٠ د.ك</td></tr><tr class="star"><td>الباقة مع فيديو دعوة متكلم ٤٠ ثانية بدل ٣٥</td><td>٣٠ د.ك</td></tr></table></div>
   </div>
   <div class="stamp"><h3>بطاقة أبله موونا</h3>
@@ -1098,6 +1098,8 @@ function viewAbout(){
   V.innerHTML=crumbs([C.home,['من أنا']])+`<div class="split"><img src="img/icon-about.png" alt=""><div class="prose">
   <h2 class="view" style="margin-bottom:8px">أنا أبله موونا</h2>
   <p>معلمة اقتصاد منزلي، أصمم للمعلمات عروض Keynote تفاعلية، وتحاضير مرتبة، ومطبوعات وأنشطة، وألعاب تعليمية.</p>
+  <p>وأجهز للمعلمات ورشًا وإنماءات مهنية كاملة بعروضها ومطبوعاتها، جاهزة للتقديم.</p>
+  <p>ومو بس للمدارس: أصمم مواقع ومنيو إلكتروني للكافيهات والمشاريع، ومحتوى انستقرام مرتب يعكس هوية حسابج، وفيديوهات إعلانية بالذكاء الاصطناعي بمستوى سينمائي.</p>
   <p>كل درس عندي له أكثر من نسخة، وكل نسخة بأنشطة مختلفة، عشان تكون حصتج ممتعة وجاهزة، وما تتشابه مع زميلتج في نفس المدرسة.</p>
   <p>تابعيني على الانستقرام <a dir="ltr" href="https://instagram.com/abla.moona" target="_blank" rel="noopener">@abla.moona</a></p></div></div>`;
 }
