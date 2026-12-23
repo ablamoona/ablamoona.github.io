@@ -1142,7 +1142,7 @@ function route(){
   else if(h==='workshops') viewWorkshops();
   else if(h==='contests') viewGames();
   else if((m=h.match(/^s-([a-z]+)$/))) viewOther(m[1]);
-  else if((m=h.match(/^sl-([a-z]+)-([a-z]+)$/))) viewOtherLesson(m[1],m[2]);
+  else if((m=h.match(/^sl-([a-z]+)-([a-z0-9-]+)$/))) viewOtherLesson(m[1],m[2]);
   else if(h==='products') viewProducts();
   else if((m=h.match(/^products-([a-z]+)$/))&&CATS[m[1]]) viewProducts(m[1]);
   else if((m=h.match(/^p-([a-z]+)$/))) viewProduct(m[1]);
