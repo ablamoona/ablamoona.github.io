@@ -92,6 +92,9 @@ a.card:hover{border-color:var(--gold);transform:translateY(-2px)}
 .card .em svg{width:28px;height:28px}
 .tag{display:inline-block;font-size:13px;font-weight:800;padding:2px 12px;border-radius:99px;line-height:1.6}
 .tag.full{background:var(--gold);color:var(--green)}
+.wtag{display:block;width:fit-content;font-size:18px;font-weight:800;padding:5px 20px;border-radius:99px;line-height:1.5;margin:12px 0 4px;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.wtag.w{background:var(--gold);color:var(--green)}
+.wtag.i{background:var(--green);color:var(--on-green)}
 .tag.ver{background:var(--pink-soft);color:var(--rose)}
 .tag.soon{border:1.5px dashed var(--muted);color:var(--muted)}
 .tag.free{background:var(--green);color:var(--on-green)}
@@ -739,7 +742,7 @@ const WORKSHOPS=[
 function viewWorkshops(){
   hero.hidden=true; setNav('workshops');
   V.innerHTML=crumbs([C.home,['الورش والإنماءات']])+`<div class="split"><img src="img/badge-workshops.png" alt=""><div><h2 class="view">الورش والإنماءات المهنية</h2><p class="lead">ورش جاهزة للمعلمات، وتقدرين تطلبين ورشة على موضوعج.</p></div></div>
-  <div class="grid">${WORKSHOPS.map(w=>`<div class="card"><span class="em">${ICONS.star}</span><h3>${w[0]}${w[4]?` <span class="tag ${w[4]==='ورشة'?'full':'soft'}" style="font-size:12px;vertical-align:middle">${w[4]}</span>`:''}</h3><p><b>${w[1]}</b><br>${w[2]}</p>${w[3]?`<div class="shots">${[1,2,3].map(n=>`<button type="button" data-shot="img/pv/${w[3]}-${n}.jpg" aria-label="تكبير المعاينة ${ar(n)}"><img src="img/pv/${w[3]}-${n}.jpg" alt="معاينة ${ar(n)}" loading="lazy" draggable="false" oncontextmenu="return false"></button>`).join('')}</div>`:''}<div class="row" style="margin-top:6px"><button class="btn line" style="padding:6px 14px;font-size:14px" data-order="${esc(w[0])}|الورش والإنماءات المهنية|طلب">اطلبيها</button></div></div>`).join('')}</div>
+  <div class="grid">${WORKSHOPS.map(w=>`<div class="card"><span class="em">${ICONS.star}</span>${w[4]?`<span class="wtag ${w[4]==='ورشة'?'w':'i'}">${w[4]}</span>`:''}<h3>${w[0]}</h3><p><b>${w[1]}</b><br>${w[2]}</p>${w[3]?`<div class="shots">${[1,2,3].map(n=>`<button type="button" data-shot="img/pv/${w[3]}-${n}.jpg" aria-label="تكبير المعاينة ${ar(n)}"><img src="img/pv/${w[3]}-${n}.jpg" alt="معاينة ${ar(n)}" loading="lazy" draggable="false" oncontextmenu="return false"></button>`).join('')}</div>`:''}<div class="row" style="margin-top:6px"><button class="btn line" style="padding:6px 14px;font-size:14px" data-order="${esc(w[0])}|الورش والإنماءات المهنية|طلب">اطلبيها</button></div></div>`).join('')}</div>
   <section class="wsp" aria-label="أسعار باقة الورشة"><h3>باقة الورشة</h3>
     <div class="wsp-row"><i></i><div><b>عرض الورشة على Keynote</b><small>حتى ٣٠ شريحة</small></div><span>١٥ د.ك</span></div>
     <div class="wsp-row"><i></i><div><b>مطبوعات الورشة كاملة</b><small>حتى ٨ صفحات</small></div><span>٥ د.ك</span></div>
