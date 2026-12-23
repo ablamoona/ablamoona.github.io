@@ -633,8 +633,8 @@ function viewHome(){
   <div class="row" style="justify-content:center;margin-top:16px"><a class="btn green" href="#products">كل المنتجات (${ar(PRODUCTS.length)})</a></div>
   <h2 class="sec-h">المواد</h2>
   <div class="grid">${SUBJECTS.filter(x=>x.on).slice(0,4).map(subjCard).join('')}<a class="card" href="#subjects" style="align-content:center;justify-items:center;text-align:center"><h3>كل المواد</h3><p>${ar(SUBJECTS.filter(x=>x.on).length)} مواد</p></a></div>
-  <h2 class="sec-h">هدية مجانية</h2>
-  <div class="pgrid one">${prodCard(pById('jar'))}</div>
+  <h2 class="sec-h">هدايا للمعلمات</h2>
+  <div class="pgrid">${PRODUCTS.filter(p=>p.c==='free').map(prodCard).join('')}</div>
   <h2 class="sec-h">الاقتصاد المنزلي بالأرقام</h2>
   <div class="grid stats">
     <div class="card"><h3>${ar(ready)} درسًا</h3><p>جاهزة في المرحلة المتوسطة</p></div>
@@ -813,6 +813,16 @@ function viewHsLesson(bid,tid,lid){
   <div class="lessonhead"><span class="ic">${ICONS[b.icon]}</span><div><h2 class="view">${esc(title)}</h2><div style="color:var(--muted)">${esc(where)}</div></div></div>`+body;
 }
 function viewActivities(){viewProducts('class');}
+function tplCard(){
+  const shots=[['tpl-1','شريحة العنوان'],['tpl-2','أهداف الدرس'],['tpl-3','لعبة الصناديق'],['tpl-4','صح أم خطأ']];
+  return `<article class="game gen"><div class="shots">${shots.map(s=>`<button type="button" data-shot="img/pv/${s[0]}.jpg" aria-label="تكبير معاينة ${s[1]}"><img src="img/pv/${s[0]}.jpg" alt="معاينة ${s[1]}" loading="lazy" draggable="false" oncontextmenu="return false"></button>`).join('')}</div>
+  <div class="in"><div class="row"><span class="tag free">هدية مجانية</span><span class="tag soft">لكل المواد والمراحل</span></div>
+  <h3>قالب أبله موونا</h3>
+  <p style="margin:0">قالب عرض كامل بعالم وردي دافئ وشخصيات كرتونية، تكتبين فيه درسج وتقدمينه على طول.</p>
+  <ul><li>٢٠ شريحة مرتبة بترتيب الحصة: العنوان، قيمة الشهر، التمهيد، الأهداف، أربعة أنشطة، الفيديو، التقويم النهائي والختام</li><li>لعبة الصناديق: أربعة صناديق مربوطة بأسئلتها وزر رجوع</li><li>شريحة صح أم خطأ، وشريحتا أحسنتِ وحاولي مرة أخرى</li><li>تشتغل على PowerPoint وKeynote</li></ul>
+  <div class="price">هدية مني لج · <b>مجانية</b></div>
+  <div class="row"><button class="btn green" data-order="قالب أبله موونا|هدايا المعلمات|هدية مجانية">اطلبيه</button></div></div></article>`;
+}
 function genCard(){
   const shots=[['gen-1','برطمانات المفاجآت'],['gen-2','بطاقة السؤال'],['gen-3','عجلة الحظ'],['gen-4','سباق التوليب']];
   return `<article class="game gen"><div class="shots">${shots.map(s=>`<button type="button" data-shot="img/pv/${s[0]}.jpg" aria-label="تكبير معاينة ${s[1]}"><img src="img/pv/${s[0]}.jpg" alt="معاينة ${s[1]}" loading="lazy" draggable="false" oncontextmenu="return false"></button>`).join('')}</div>
@@ -969,7 +979,7 @@ function souqCard(){
   <div class="row"><button class="btn green" data-order="نقود السوق|الألعاب التعليمية|العرض والمطبوعات">اطلبيها</button></div></div></article>`;
 }
 
-const CATS={all:'الكل',games:'ألعاب الحصة',class:'السبورة والصف',tools:'أدوات المعلمة',occ:'المناسبات',free:'هدية مجانية'};
+const CATS={all:'الكل',games:'ألعاب الحصة',class:'السبورة والصف',tools:'أدوات المعلمة',occ:'المناسبات',free:'هدايا المعلمات'};
 const PRODUCTS=[
  {id:'cut',fn:cutCard,t:'عبارات السبورة المقصوصة',c:'class',l:'عبارات على شكل الحروف لأقسام السبورة، تقص باليد أو بالآلة',pr:'١٫٥٠٠ د.ك',img:'cut-1'},
  {id:'rules',fn:rulesCard,t:'قوانين الصف',c:'class',l:'قوانين مبتكرة تشتغل داخل الحصة، لكل مرحلة ملفها',pr:'١ د.ك لكل مرحلة',img:'rules-1'},
@@ -988,6 +998,7 @@ const PRODUCTS=[
  {id:'achv',fn:achvCard,t:'ملف الإنجاز للمعلمة',c:'tools',l:'ملف إنجاز كامل بفكرة رحلة نمو',pr:'٢ د.ك',img:'achv-1'},
  {id:'gen',fn:genCard,t:'مولد الألعاب',c:'games',l:'تكتبين أسئلتج ويطلع لج ثلاث ألعاب للسبورة الذكية',pr:'٣ د.ك',img:'gen-1'},
  {id:'nd',fn:ndCard,t:'باقة العيد الوطني والتحرير',c:'occ',l:'رحلة البوم بست محطات كويتية، ومطبوعات وإذاعة',pr:'٢٫٥٠٠ د.ك',img:'nd-1'},
+ {id:'tpl',fn:tplCard,t:'قالب أبله موونا',c:'free',l:'قالب عرض كامل بعشرين شريحة، هدية مني لج',pr:'مجانية',img:'tpl-1'},
  {id:'jar',fn:gameCard,t:'افتحي البرطمان',c:'free',l:'برطمانات أسئلة للحصة، هدية مني لج',pr:'مجانية',img:'',src:'img/game-jar.jpg'}
 ];
 const NEWEST=['cut','rules','ribbon'];
