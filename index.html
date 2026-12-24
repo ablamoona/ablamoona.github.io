@@ -825,11 +825,11 @@ function tulCard(){
   const shots=[['tul-1','شريحة العنوان'],['tul-2','أهداف الدرس'],['tul-3','كروت التحدي'],['tul-4','صح أم خطأ']];
   return `<article class="game gen"><div class="shots">${shots.map(s=>`<button type="button" data-shot="img/pv/${s[0]}.jpg" aria-label="تكبير معاينة ${s[1]}"><img src="img/pv/${s[0]}.jpg" alt="معاينة ${s[1]}" loading="lazy" draggable="false" oncontextmenu="return false"></button>`).join('')}</div>
   <div class="in"><div class="row"><span class="tag free">هدية مجانية</span><span class="tag soft">لكل المواد والمراحل</span></div>
-  <h3>قالب السبورة والتوليب</h3>
-  <p style="margin:0">قالب عرض مفرّغ بسبورة خضراء وتوليب وردي وشخصيات كرتونية، تكتبين فيه درسج وتقدمينه على طول.</p>
+  <h3>قالب عرض الدرس</h3>
+  <p style="margin:0">قالب جاهز يمشي مع درسج خطوة بخطوة من التمهيد إلى الختام، تكتبين محتوى الدرس في مكانه وتقدمينه على طول.</p>
   <ul><li>٢٥ شريحة مرتبة بترتيب الحصة: العنوان، قيمة الشهر، لغز اليوم، الأهداف، أربعة أنشطة، الفيديو، التقويم النهائي، القيم، الخلاصة والختام</li><li>كروت التحدي: ستة كروت، كل كرت يفتح سؤاله مع تحدٍّ مضحك للطالبة وزر رجوع</li><li>شريحة صح أم خطأ مربوطة بشريحتي أحسنتِ وحاولي مرة أخرى</li><li>ملف Keynote للآيباد والماك، حجمه ٤٠ ميغا تقريبًا</li><li>آخر شريحة فيها رقمي وحسابي للتواصل</li></ul>
   <div class="price">هدية مني لج · <b>تحميل مجاني</b></div><div class="dlc" data-dl="tul" hidden></div>
-  <div class="row"><a class="btn green" href="gifts/qalib-tulip.key" download="قالب السبوره والتوليب ابله موونا.key" data-dlk="tul">حمّليه مجانًا</a></div></div></article>`;
+  <div class="row"><a class="btn green" href="gifts/qalib-tulip.key" download="قالب عرض الدرس ابله موونا.key" data-dlk="tul">حمّليه مجانًا</a></div></div></article>`;
 }
 function tplCard(){
   const shots=[['tpl-1','شريحة العنوان'],['tpl-2','أهداف الدرس'],['tpl-3','لعبة الصناديق'],['tpl-4','صح أم خطأ']];
@@ -1016,7 +1016,7 @@ const PRODUCTS=[
  {id:'achv',fn:achvCard,t:'ملف الإنجاز للمعلمة',c:'tools',l:'ملف إنجاز كامل بفكرة رحلة نمو',pr:'٢ د.ك',img:'achv-1'},
  {id:'gen',fn:genCard,t:'مولد الألعاب',c:'games',l:'تكتبين أسئلتج ويطلع لج ثلاث ألعاب للسبورة الذكية',pr:'٣ د.ك',img:'gen-1'},
  {id:'nd',fn:ndCard,t:'باقة العيد الوطني والتحرير',c:'occ',l:'رحلة البوم بست محطات كويتية، ومطبوعات وإذاعة',pr:'٢٫٥٠٠ د.ك',img:'nd-1'},
- {id:'tul',fn:tulCard,t:'قالب السبورة والتوليب',c:'free',l:'قالب مفرّغ بخمس وعشرين شريحة وكروت تحدي، هدية مني لج',pr:'مجانية',img:'tul-1'},
+ {id:'tul',fn:tulCard,t:'قالب عرض الدرس',c:'free',l:'يمشي مع درسج من التمهيد إلى الختام بخمس وعشرين شريحة، هدية مني لج',pr:'مجانية',img:'tul-1'},
  {id:'tpl',fn:tplCard,t:'قالب أبله موونا',c:'free',l:'قالب عرض كامل بعشرين شريحة، هدية مني لج',pr:'مجانية',img:'tpl-1'},
  {id:'jar',fn:gameCard,t:'افتحي البرطمان',c:'free',l:'برطمانات أسئلة للحصة، هدية مني لج',pr:'مجانية',img:'',src:'img/game-jar.jpg'}
 ];
