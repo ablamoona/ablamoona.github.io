@@ -309,7 +309,7 @@ footer{padding-bottom:70px}
   <a class="brand" href="#home" aria-label="الرئيسية"><img src="img/logo.png" alt=""><b>أبله موونا</b></a>
   <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="nav"><b>القائمة</b></button>
   <nav class="links" id="nav">
-    <a href="#subjects">دروس المواد</a><a href="#products">المنتجات</a><a href="#workshops">أعمال المعلمة</a><a href="#prices">الأسعار</a><a href="#how">طريقة الطلب</a><a href="#about">من أنا</a>
+    <a href="#subjects">دروس جاهزة</a><a href="#products">المنتجات</a><a href="#workshops">ورش وإنماءات</a><a href="#prices">الأسعار</a><a href="#how">اطلبي بسهولة</a><a href="#about">من أنا</a>
   </nav>
 </div></header>
 
@@ -318,7 +318,7 @@ footer{padding-bottom:70px}
   <div>
     <h1>حصتج جاهزة<br><span>وبلمسة مختلفة</span></h1>
     <p>دروس وورش للمعلمات، ومواقع ومنيو إلكتروني، ومحتوى انستقرام، وفيديوهات إعلانية بالذكاء الاصطناعي.</p>
-    <div class="cta"><a class="btn gold" href="#subjects">تصفحي المواد</a><a class="btn line" href="#games">الألعاب والمسابقات</a></div>
+    <div class="cta"><a class="btn gold" href="#subjects">تصفحي المواد</a><a class="btn line" href="#games">ألعاب الحصة</a></div>
   </div>
   <svg class="tulip" viewBox="0 0 100 140" aria-hidden="true"><path d="M50 140V60" stroke="#E9A6B0" stroke-width="4" fill="none"/><path d="M50 62c-18-5-24-28-18-44 10 6 15 13 18 21 3-8 8-15 18-21 6 16 0 39-18 44z" fill="#E9A6B0"/><path d="M50 110c-20-2-34-16-38-34 18 2 32 14 38 34zM50 100c18-2 30-14 34-30-16 2-28 12-34 30z" fill="#C9A15A"/></svg>
 </div><div class="scallop"></div></section>
@@ -613,7 +613,7 @@ const GRADE_NAME={6:'السادس',7:'السابع',8:'الثامن',9:'التا
 const isFull=v=>v.d&&v.p&&v.r;
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const V=document.getElementById('view'), hero=document.getElementById('heroBand');
-const C={home:['الرئيسية','home'],subj:['المواد','subjects'],econ:['الاقتصاد المنزلي','econ'],mid:['المتوسط','middle'],sec:['الثانوي','secondary']};
+const C={home:['الرئيسية','home'],subj:['دروس جاهزة','subjects'],econ:['الاقتصاد المنزلي','econ'],mid:['المتوسط','middle'],sec:['الثانوي','secondary']};
 
 function crumbs(items){return '<nav class="crumbs" aria-label="المسار">'+items.map((it,i)=>i<items.length-1?`<a href="#${it[1]}">${it[0]}</a><span class="sep">◆</span>`:`<span>${it[0]}</span>`).join('')+'</nav>';}
 function verLabel(n){return n===1?'نسخة واحدة':n===2?'نسختان':ar(n)+' نسخ'}
@@ -622,12 +622,12 @@ function countGrade(g){const L=MIDDLE[g].t1;return {all:L.length,ready:L.filter(
 function setNav(key){document.querySelectorAll('#nav a').forEach(a=>{a.getAttribute('href')==='#'+key?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')})}
 
 const BADGES=`<div class="badges">
-  <a class="badge" href="#subjects"><img src="img/badge-subjects.png" alt=""><b>دروس المواد</b><small>عرض وتحضير ومطبوعات</small></a>
-  <a class="badge" href="#games"><img src="img/badge-games.png" alt=""><b>الألعاب والمسابقات</b><small>للحصة وللمناسبات</small></a>
-  <a class="badge" href="#activities"><img src="img/badge-activities.png" alt=""><b>الأنشطة الصفية</b><small>حقيبة أبله موونا والمطبوعات</small></a>
-  <a class="badge" href="#tools"><img src="img/badge-tools.png" alt=""><b>أدوات المعلمة</b><small>الشهادات ولوحة الصف ودفتر المعلمة</small></a>
-  <a class="badge" href="#workshops"><img src="img/badge-workshops.png" alt=""><b>أعمال المعلمة المهنية</b><small>ورش وإنماءات وتقارير</small></a>
-  <a class="badge" href="#how"><img src="img/icon-order.png" alt=""><b>طريقة الطلب</b><small>عبر الواتساب</small></a>
+  <a class="badge" href="#subjects"><img src="img/badge-subjects.png?v=2" alt=""><b>دروس جاهزة</b><small>عرض وتحضير ومطبوعات</small></a>
+  <a class="badge" href="#games"><img src="img/badge-games.png?v=2" alt=""><b>ألعاب الحصة</b><small>للحصة وللمناسبات</small></a>
+  <a class="badge" href="#activities"><img src="img/badge-activities.png?v=2" alt=""><b>تجهيز الصف والسبورة</b><small>حقيبة أبله موونا والمطبوعات</small></a>
+  <a class="badge" href="#tools"><img src="img/badge-tools.png?v=2" alt=""><b>قوالب ودفاتر المعلمة</b><small>الشهادات ولوحة الصف ودفتر المعلمة</small></a>
+  <a class="badge" href="#workshops"><img src="img/badge-workshops.png" alt=""><b>ورش وإنماءات</b><small>ورش وإنماءات وتقارير</small></a>
+  <a class="badge" href="#how"><img src="img/icon-order.png?v=2" alt=""><b>اطلبي بسهولة</b><small>عبر الواتساب</small></a>
 </div>`;
 
 function viewHome(){
@@ -635,7 +635,7 @@ function viewHome(){
   let ready=0,vers=0;for(const g in MIDDLE){for(const l of MIDDLE[g].t1.concat(MIDDLE[g].t2||[])){if(l[3].length)ready++;vers+=l[3].length}}
   let hsReady=0;SECONDARY.forEach(b=>b.terms.forEach(t=>t.lessons.forEach(l=>{if(isReady(l)){hsReady++;vers+=Array.isArray(l)?l[2].length:1}})));
   V.innerHTML=searchBox()+BADGES+`
-  <h2 class="sec-h">جديد عند أبله موونا</h2>
+  <h2 class="sec-h">توه فريش</h2>
   <div class="pgrid">${NEWEST.map(id=>prodCard(pById(id))).join('')}</div>
   <div class="row" style="justify-content:center;margin-top:16px"><a class="btn green" href="#products">كل المنتجات (${ar(PRODUCTS.length)})</a></div>
   <h2 class="sec-h">المواد</h2>
@@ -655,7 +655,7 @@ function subjCard(s){
 }
 function viewSubjects(){
   hero.hidden=true; setNav('subjects');
-  V.innerHTML=crumbs([C.home,['المواد']])+`<h2 class="view">المواد</h2><p class="lead">اختاري المادة. المواد الجديدة تنضاف أولًا بأول، وتقدرين تطلبين درس من أي مادة كطلب جديد.</p>
+  V.innerHTML=crumbs([C.home,['دروس جاهزة']])+`<h2 class="view">دروس جاهزة</h2><p class="lead">اختاري المادة. المواد الجديدة تنضاف أولًا بأول، وتقدرين تطلبين درس من أي مادة كطلب جديد.</p>
   <div class="grid">${SUBJECTS.filter(x=>x.on).map(subjCard).join('')}</div>
   <div class="note" style="margin-top:18px">مادتج مو موجودة؟ <button class="btn pink" style="margin-inline-start:8px" data-order="درس من مادة أخرى|المادة: |طلب جديد">اطلبي درس من مادتج</button></div>`;
 }
@@ -745,8 +745,8 @@ const WORKSHOPS=[
 ];
 function viewWorkshops(){
   hero.hidden=true; setNav('workshops');
-  V.innerHTML=crumbs([C.home,['أعمال المعلمة المهنية']])+`<div class="split"><img src="img/badge-workshops.png" alt=""><div><h2 class="view">أعمال المعلمة المهنية</h2><p class="lead">أعمال جاهزة للمعلمات، وتقدرين تطلبين عمل على موضوعج.</p><div class="note" style="margin-top:10px">كل عمل هني مكتوب نوعه فوق اسمه: ورشة، أو إنماء مهني، أو برنامج إذاعي، أو تقرير، أو أي فكرة تخدم المعلمة.</div></div></div>
-  <div class="grid">${WORKSHOPS.map(w=>`<div class="card"><span class="em">${ICONS.star}</span>${w[4]?`<span class="wtag ${w[4]==='ورشة'?'w':w[4]==='تقرير'?'r':'i'}">${w[4]}</span>`:''}<h3>${w[0]}</h3><p><b>${w[1]}</b><br>${w[2]}</p>${w[3]?`<div class="shots">${[1,2,3].map(n=>`<button type="button" data-shot="img/pv/${w[3]}-${n}.jpg" aria-label="تكبير المعاينة ${ar(n)}"><img src="img/pv/${w[3]}-${n}.jpg" alt="معاينة ${ar(n)}" loading="lazy" draggable="false" oncontextmenu="return false"></button>`).join('')}</div>`:''}${w[5]?`<div class="price" style="margin-top:8px">جاهز كما هو · <b>${w[5]}</b>${w[6]?`<br>${w[6][0]} · <b>${w[6][1]}</b>`:''}</div>`:''}<div class="row" style="margin-top:6px"><button class="btn line" style="padding:6px 14px;font-size:14px" data-order="${esc(w[0])}|أعمال المعلمة المهنية|${w[5]?'جاهز · '+w[5]:'طلب'}">اطلبيها</button>${w[6]?`<button class="btn line" style="padding:6px 14px;font-size:14px" data-order="${esc(w[6][2])}|أعمال المعلمة المهنية|${w[6][1]} · الموضوع: ">اطلبي ${w[6][2]}</button>`:''}</div></div>`).join('')}</div>
+  V.innerHTML=crumbs([C.home,['ورش وإنماءات']])+`<div class="split"><img src="img/badge-workshops.png" alt=""><div><h2 class="view">ورش وإنماءات</h2><p class="lead">أعمال جاهزة للمعلمات، وتقدرين تطلبين عمل على موضوعج.</p><div class="note" style="margin-top:10px">كل عمل هني مكتوب نوعه فوق اسمه: ورشة، أو إنماء مهني، أو برنامج إذاعي، أو تقرير، أو أي فكرة تخدم المعلمة.</div></div></div>
+  <div class="grid">${WORKSHOPS.map(w=>`<div class="card"><span class="em">${ICONS.star}</span>${w[4]?`<span class="wtag ${w[4]==='ورشة'?'w':w[4]==='تقرير'?'r':'i'}">${w[4]}</span>`:''}<h3>${w[0]}</h3><p><b>${w[1]}</b><br>${w[2]}</p>${w[3]?`<div class="shots">${[1,2,3].map(n=>`<button type="button" data-shot="img/pv/${w[3]}-${n}.jpg" aria-label="تكبير المعاينة ${ar(n)}"><img src="img/pv/${w[3]}-${n}.jpg" alt="معاينة ${ar(n)}" loading="lazy" draggable="false" oncontextmenu="return false"></button>`).join('')}</div>`:''}${w[5]?`<div class="price" style="margin-top:8px">جاهز كما هو · <b>${w[5]}</b>${w[6]?`<br>${w[6][0]} · <b>${w[6][1]}</b>`:''}</div>`:''}<div class="row" style="margin-top:6px"><button class="btn line" style="padding:6px 14px;font-size:14px" data-order="${esc(w[0])}|ورش وإنماءات|${w[5]?'جاهز · '+w[5]:'طلب'}">اطلبيها</button>${w[6]?`<button class="btn line" style="padding:6px 14px;font-size:14px" data-order="${esc(w[6][2])}|ورش وإنماءات|${w[6][1]} · الموضوع: ">اطلبي ${w[6][2]}</button>`:''}</div></div>`).join('')}</div>
   <div class="note" style="margin-top:16px"><b>الأعمال الجاهزة تُباع كما هي</b>، ولا يتم تعديل أي شيء فيها، سواء ورشة أو إنماء مهني أو غيرها. وإذا تبين عمل على موضوعج أو بتعديلاتج، اطلبي باقة الورشة تحت، تُصمَّم لكِ من الصفر ولها تعديل واحد مجاني.</div>
   <section class="wsp" aria-label="أسعار باقة الورشة"><h3>باقة الورشة</h3>
     <div class="wsp-row"><i></i><div><b>عرض الورشة على Keynote</b></div><span>١٥ د.ك</span></div>
@@ -754,14 +754,14 @@ function viewWorkshops(){
     <div class="wsp-row"><i></i><div><b>دعوة الورشة</b><small>تصميم صورة</small></div><span>٣ د.ك</span></div>
     <div class="wsp-all"><b>الباقة كاملة</b><small>بدل <s>٢٣</s></small><em>٢٠ د.ك</em></div>
     <div class="wsp-terms"><span>كل عمل يُصمَّم خاص لكِ من الصفر</span><span>تعديل واحد مجاني خلال ٢٤ ساعة</span><span>الدفع كامل مقدّمًا</span></div>
-    <div class="row"><button class="btn green" data-order="باقة الورشة|أعمال المعلمة المهنية|الموضوع: ">اطلبي باقة الورشة</button></div>
+    <div class="row"><button class="btn green" data-order="باقة الورشة|ورش وإنماءات|الموضوع: ">اطلبي باقة الورشة</button></div>
   </section>
   <section class="wsp" aria-label="أسعار باقة الورشة مع فيديو الدعوة"><h3>باقة الورشة مع فيديو الدعوة</h3>
     <div class="wsp-row"><i></i><div><b>باقة الورشة كاملة</b><small>عرض Keynote ومطبوعات ودعوة بتصميم صورة</small></div><span>٢٠ د.ك</span></div>
     <div class="wsp-row"><i></i><div><b>فيديو دعوة الورشة</b><small>شخصية تتكلم وتدعو المعلمات لورشتج، ٤٠ ثانية</small></div><span>١٥ د.ك</span></div>
     <div class="wsp-all"><b>الباقة مع الفيديو</b><small>بدل <s>٣٥</s></small><em>٣٠ د.ك</em></div>
     <div class="wsp-terms"><span>كل عمل يُصمَّم خاص لكِ من الصفر</span><span>تعديل واحد مجاني خلال ٢٤ ساعة</span><span>الدفع كامل مقدّمًا</span></div>
-    <div class="row"><button class="btn green" data-order="باقة الورشة مع فيديو الدعوة|أعمال المعلمة المهنية|الموضوع: ">اطلبي الباقة مع الفيديو</button></div>
+    <div class="row"><button class="btn green" data-order="باقة الورشة مع فيديو الدعوة|ورش وإنماءات|الموضوع: ">اطلبي الباقة مع الفيديو</button></div>
   </section>
   <div class="note" style="margin-top:18px">تبين ورشة على موضوع ثاني؟ <button class="btn pink" style="margin-inline-start:8px" data-order="ورشة جديدة|الموضوع: |طلب جديد">اطلبي ورشتج</button></div>`;
 }
@@ -849,7 +849,7 @@ function genCard(){
   <p style="margin:0">صفحة برابط خاص لج: تكتبين أسئلة درسج، وتطلع لج لعبة جاهزة للسبورة الذكية خلال دقيقة.</p>
   <ul><li>ثلاث ألعاب من نفس الأسئلة: برطمانات المفاجآت، عجلة الحظ، سباق التوليب</li><li>من ٢ إلى ٤ فرق بأسمائها ونقاطها، وجوكر بنقطتين</li><li>أسئلة اختيار من متعدد أو أسئلة شفهية تحكمين فيها أنتِ</li><li>أصوات واحتفال وشاشة كاملة، وأسئلتج تنحفظ في جهازج</li><li>تشتغل على الآيباد والسبورة الذكية والكمبيوتر</li></ul>
   <div class="price">رابط خاص لج يدوم · <b>٣ د.ك</b></div>
-  <div class="row"><button class="btn green" data-order="مولد الألعاب|الألعاب التعليمية|رابط خاص">اطلبي رابطج</button></div></div></article>`;
+  <div class="row"><button class="btn green" data-order="مولد الألعاب|ألعاب الحصة|رابط خاص">اطلبي رابطج</button></div></div></article>`;
 }
 function classCard(){
   const shots=[['class-1','الساعة الرملية'],['class-2','قرعة الأسماء'],['class-3','حديقة النقاط'],['class-4','مقياس الهدوء']];
@@ -859,7 +859,7 @@ function classCard(){
   <p style="margin:0">رابط خاص لج تفتحينه على السبورة الذكية، فيه خمس أدوات تمسك فيها حصتج من أول دقيقة لآخرها.</p>
   <ul><li>صفوفج كلها في مكان واحد: لكل صف أسماؤه ونقاطه، وتبدلين بينها بضغطة</li><li>الساعة الرملية: حلقة وقت ورمل ينزل، عد تنازلي بآخر عشر ثواني، وجرس وشاشة كاملة لما يخلص الوقت</li><li>قرعة الأسماء: بكرة أسماء تدور مثل آلة الحظ، واسم الطالبة يطلع كبير مع احتفال، وما يتكرر الاسم حتى يمر الدور على الكل</li><li>حديقة النقاط: من فريقين إلى ستة بألوانها، +١ و+٢ و+٥ وتراجع، وزهرة كل فريق تكبر، وزر أعلني الفائز</li><li>مقياس الهدوء: مؤشر كبير بأربع مستويات من الصمت إلى نقاش الصف</li><li>صانعة المجموعات: حسب عدد المجموعات أو عدد الطالبات في كل مجموعة</li><li>ساعة وتاريخ، ملء الشاشة، اختصارات لوحة المفاتيح، وتشتغل على السبورة الذكية والآيباد والكمبيوتر</li></ul>
   <div class="price">رابط خاص لج يدوم · <b>٢٫٥٠٠ د.ك</b></div>
-  <div class="row"><button class="btn green" data-order="لوحة الصف: أدوات إدارة الصف|أدوات المعلمة|رابط خاص">اطلبي رابطج</button></div></div></article>`;
+  <div class="row"><button class="btn green" data-order="لوحة الصف: أدوات إدارة الصف|قوالب ودفاتر المعلمة|رابط خاص">اطلبي رابطج</button></div></div></article>`;
 }
 function ndCard(){
   const shots=[['nd-1','غلاف لعبة رحلة البوم'],['nd-2','خريطة المحطات والبوم يبحر'],['nd-3','سؤال محطة أبراج الكويت'],['nd-4','ورقة العمل: علمي يحكي حكاية']];
@@ -880,7 +880,7 @@ function achvCard(){
   <ul><li>ملف Keynote واحد بمقاس A4 فيه ٣٠ صفحة، كل النصوص تتعدل وأماكن جاهزة للصور</li><li>اثنا عشر قسمًا: البيانات، السيرة والمؤهلات، الرؤية والرسالة، الخبرات، الدورات، الشهادات، الخطط، الأنشطة، الزيارات، التواصل، الإنجازات، الصور</li><li>غلاف وفهرس وصفحة ختام وتوقيع</li><li>فاصل مرسوم قبل كل قسم، وملصقات كعب الملف في آخره</li><li>يتصدر PDF للإرسال أو الطباعة</li></ul>
   <div class="feat"><span>يفتح في Keynote</span><span>ملف واحد</span><span>مقاس A4</span></div>
   <div class="price">الملف كامل · <b>٢ د.ك</b></div>
-  <div class="row"><button class="btn green" data-order="ملف الإنجاز للمعلمة|أدوات المعلمة|الملف كامل">اطلبي ملفج</button></div></div></article>`;
+  <div class="row"><button class="btn green" data-order="ملف الإنجاز للمعلمة|قوالب ودفاتر المعلمة|الملف كامل">اطلبي ملفج</button></div></div></article>`;
 }
 function fanniCard(){
   const shots=[['fanni-1','غلاف الاجتماع الفني'],['fanni-2','جدول الأعمال بالملفات'],['fanni-3','شريحة محور مع ورقة الملاحظات'],['fanni-4','شريحة توقيع الحضور']];
@@ -891,7 +891,7 @@ function fanniCard(){
   <ul><li>عرض Keynote في ١٣ شريحة بحركة سحرية، وكل النصوص تتعدل</li><li>ثمانية محاور جاهزة بنقاطها، وفي كل محور ورقة ملاحظات القسم تكتبين فيها وقت الاجتماع</li><li>جدول التوصيات والقرارات، وشريحة توقيع الحضور</li><li>تقدرين تكررين أي محور وتغيرين عنوانه، وتختارين موضوع اجتماعج: تعلم نشط، تقويم، أو أي موضوع</li><li>بخط بيروت الواضح، يشتغل على الآيباد</li></ul>
   <div class="feat"><span>يفتح في Keynote</span><span>يتعدل بالكامل</span><span>للآيباد</span></div>
   <div class="price">العرض كامل · <b>٣ د.ك</b> · بموضوع اجتماعج <b>٥ د.ك</b></div>
-  <div class="row"><button class="btn green" data-order="الاجتماع الفني|أدوات المعلمة|العرض كامل">اطلبي العرض</button><button class="btn line" data-order="الاجتماع الفني بموضوع مخصص|أدوات المعلمة|بموضوع اجتماعي">بموضوع اجتماعج</button></div></div></article>`;
+  <div class="row"><button class="btn green" data-order="الاجتماع الفني|قوالب ودفاتر المعلمة|العرض كامل">اطلبي العرض</button><button class="btn line" data-order="الاجتماع الفني بموضوع مخصص|قوالب ودفاتر المعلمة|بموضوع اجتماعي">بموضوع اجتماعج</button></div></div></article>`;
 }
 function deptCard(){
   const shots=[['dept-1','غلاف عرض اجتماع القسم'],['dept-2','جدول الأعمال على البوصلة'],['dept-3','نموذج الزيارة الصفية'],['dept-4','شريحة توزيع المهام']];
@@ -901,7 +901,7 @@ function deptCard(){
   <p style="margin:0">«بوصلة القسم»: عرض لاجتماع القسم الشهري وعشرة نماذج مطبوعة، وكل بند في الاجتماع محطة على البوصلة والإبرة تدور معج من بند إلى بند.</p>
   <ul><li>عرض Keynote لاجتماع القسم في ٢١ شريحة بحركة سحرية، وكل النصوص تتعدل</li><li>ثمانية بنود: الترحيب، إنجازات الشهر، نتائج الزيارات، الخطط العلاجية والإثرائية، التعاميم، توزيع المهام، الإنماء المهني، التوصيات، وشريحة معلمة الشهر</li><li>عشرة نماذج A4: الزيارة الصفية، تبادل الزيارات، الخطة العلاجية، الخطة الإثرائية، متابعة أعمال المعلمات، محضر الاجتماع، توزيع المهام واللجان، الإنماء المهني، التقرير الفصلي، الخطة السنوية</li><li>تطبعينها وتعبئينها بخط اليد أو على الآيباد</li></ul>
   <div class="price">الباقة كاملة · <b>٣٫٥٠٠ د.ك</b></div>
-  <div class="row"><button class="btn green" data-order="باقة رئيسة القسم|أدوات المعلمة|الباقة كاملة">اطلبي الباقة</button></div></div></article>`;
+  <div class="row"><button class="btn green" data-order="باقة رئيسة القسم|قوالب ودفاتر المعلمة|الباقة كاملة">اطلبي الباقة</button></div></div></article>`;
 }
 function plannerCard(){
   const shots=[['planner-1','غلاف دفتر المعلمة'],['planner-2','صفحة الأفعال السلوكية'],['planner-3','شهر ديسمبر بمواعيد الاختبارات'],['planner-4','صفحة شهاداتي ودوراتي']];
@@ -912,7 +912,7 @@ function plannerCard(){
   <ul><li>ملف Keynote فيه ٤٥ صفحة بالروابط، وغلاف يفتح بحركة سحرية، وفواصل للمادة والفصلين</li><li>صفحتا سمو الأمير وسمو ولي العهد، بياناتي، شهاداتي ودوراتي، وصفحات لصور الشهادات</li><li>الأهداف العامة للتربية في دولة الكويت ومحاورها، وطبيعة المرحلتين الابتدائية والمتوسطة وأهدافهما مكتوبة جاهزة</li><li>الهدف العام والأهداف الخاصة للمادة، الأفعال السلوكية، استراتيجيات التعلم النشط وأنشطة صفية متنوعة</li><li>رزنامة وزارة التربية ٢٠٢٦ / ٢٠٢٧ على أيامها من سبتمبر إلى يونيو، وجدول الحصص والمناوبة وحصص الاحتياط</li><li>توزيع المنهج لكل فصل، كشف الأسماء، الحالات الخاصة والصحية، توزيع الدرجات ورصدها، متابعة الطالبات</li><li>سجل الزيارات، اجتماعات القسم واللجان، الإنماء المهني، المهام والملاحظات</li><li>تكتبين فيه على الآيباد مباشرة، أو تصدّرينه PDF وتكتبين بالقلم</li></ul>
   <div class="feat"><span>يفتح في Keynote</span><span>صفحات تتعدل</span><span>للآيباد</span></div>
   <div class="price">الدفتر الرقمي · <b>٢ د.ك</b> · مع دفتر الطباعة <b>٣ د.ك</b></div>
-  <div class="row"><button class="btn green" data-order="دفتر المعلمة الرقمي للآيباد|أدوات المعلمة|الدفتر الرقمي">اطلبي الرقمي</button><button class="btn line" data-order="دفتر المعلمة الرقمي ودفتر الطباعة|أدوات المعلمة|الاثنين مع بعض">الاثنين مع بعض</button></div></div></article>`;
+  <div class="row"><button class="btn green" data-order="دفتر المعلمة الرقمي للآيباد|قوالب ودفاتر المعلمة|الدفتر الرقمي">اطلبي الرقمي</button><button class="btn line" data-order="دفتر المعلمة الرقمي ودفتر الطباعة|قوالب ودفاتر المعلمة|الاثنين مع بعض">الاثنين مع بعض</button></div></div></article>`;
 }
 function printPlannerCard(){
   const shots=[['printplanner-1','صفحة طريقة الاستخدام'],['printplanner-2','فاصل المادة'],['printplanner-3','الأفعال السلوكية'],['printplanner-4','توزيع المنهج للفصل الأول']];
@@ -923,7 +923,7 @@ function printPlannerCard(){
   <ul><li>٢٩ صفحة A4 بنفس هوية الدفتر الرقمي، وأول صفحة طريقة الاستخدام</li><li>صفحتا سمو الأمير وسمو ولي العهد، والأهداف العامة للتربية وطبيعة المرحلتين الابتدائية والمتوسطة مكتوبة جاهزة</li><li>بياناتي، شهاداتي ودوراتي، وصفحة تلصقين فيها صور الشهادات</li><li>فاصل المادة، الهدف العام والأهداف الخاصة، الأفعال السلوكية، الاستراتيجيات والأنشطة</li><li>جدول الحصص، وفاصل وتوزيع منهج لكل فصل</li><li>كشف الأسماء، الحالات الخاصة، توزيع الدرجات ورصدها، المتابعة، الزيارات، القسم والإنماء، المهام، تقويم شهري</li></ul>
   <div class="feat"><span>يفتح في Pages أو Word</span><span>طباعة A4</span></div>
   <div class="price">دفتر الطباعة · <b>١٫٥٠٠ د.ك</b> · مع الدفتر الرقمي <b>٣ د.ك</b></div>
-  <div class="row"><button class="btn green" data-order="دفتر المعلمة للطباعة|أدوات المعلمة|دفتر الطباعة">اطلبي دفتر الطباعة</button><button class="btn line" data-order="دفتر المعلمة الرقمي ودفتر الطباعة|أدوات المعلمة|الاثنين مع بعض">الاثنين مع بعض</button></div></div></article>`;
+  <div class="row"><button class="btn green" data-order="دفتر المعلمة للطباعة|قوالب ودفاتر المعلمة|دفتر الطباعة">اطلبي دفتر الطباعة</button><button class="btn line" data-order="دفتر المعلمة الرقمي ودفتر الطباعة|قوالب ودفاتر المعلمة|الاثنين مع بعض">الاثنين مع بعض</button></div></div></article>`;
 }
 function hablCard(){
   const shots=[['habl-1','الدخيلة تسقط في السلة'],['habl-2','غلاف اللعبة'],['habl-3','الحبل بعد الترتيب'],['habl-4','المطبوعات']];
@@ -933,7 +933,7 @@ function hablCard(){
   <p style="margin:0">لعبة ترتيب واكتشاف الدخيلة: خمس قطع ملابس على حبل الغسيل، أربع منها خطوات مخربطة وواحدة دخيلة. الفرق ترتب، والدخيلة تطيح في السلة، والحبل يترتب قدام الصف.</p>
   <ul><li>عرض Keynote للسبورة الذكية بحركة سحرية: القطع تتحرك وتتبدل أماكنها، والدخيلة تميل وتطيح في سلة الغسيل</li><li>أربع جولات: ثلاث جولات أمثلة جاهزة وجولة فاضية، وتكتبين خطوات أي درس على القطع نفسها</li><li>أرقام الترتيب تطلع تحت القطع، وأصوات نسيم وسقوط ونجاح واحتفال</li><li>مطبوعات A4: طريقة اللعب، خمس قطع ملابس كبيرة تغلفينها وتعلقينها على خيط بمشابك، بطاقات الأرقام، ولوحة نقاط الفرق</li><li>تنفع لترتيب خطوات أي مهارة، أو مراحل، أو أحداث، في أي مادة</li></ul>
   <div class="price">العرض والمطبوعات · <b>١٫٥٠٠ د.ك</b></div>
-  <div class="row"><button class="btn green" data-order="حبل الغسيل|الألعاب التعليمية|العرض والمطبوعات">اطلبيها</button></div></div></article>`;
+  <div class="row"><button class="btn green" data-order="حبل الغسيل|ألعاب الحصة|العرض والمطبوعات">اطلبيها</button></div></div></article>`;
 }
 function cutCard(){
   const shots=[['cut-1','عبارة الفكرة الرئيسية المقصوصة'],['cut-2','العبارات على السبورة'],['cut-3','سؤال اليوم والتقويم'],['cut-4','حد القص يمشي مع الحروف']];
@@ -944,7 +944,7 @@ function cutCard(){
   <ul><li>اثنتا عشرة عبارة، كل وحدة في صفحة A4: الفكرة الرئيسية، المفاهيم، الحقائق، المصطلحات، التعميمات، القيم المستفادة، المهارات، سؤال اليوم، نشاط اليوم، أمثلة، الخلاصة، التقويم</li><li>حد القص يمشي مع كل حرف وعليه خط ذهبي واضح، فتقصينها بالمقص بسهولة</li><li>ملفات قص آلي جاهزة لمركز الطباعة: صورة شفافة وخط قص لكل عبارة بالمقاس نفسه</li><li>ملف PDF واحد، أول صفحة طريقة الاستخدام</li></ul>
   <div class="feat"><span>طباعة A4</span><span>قص يدوي أو آلي</span></div>
   <div class="price">العبارات وملفات القص · <b>١٫٥٠٠ د.ك</b></div>
-  <div class="row"><button class="btn green" data-order="عبارات السبورة المقصوصة: التوليب|الأنشطة الصفية|العبارات وملفات القص">اطلبيها</button></div></div></article>`;
+  <div class="row"><button class="btn green" data-order="عبارات السبورة المقصوصة: التوليب|تجهيز الصف والسبورة|العبارات وملفات القص">اطلبيها</button></div></div></article>`;
 }
 function ribbonCard(){
   const shots=[['ribbon-1','غلاف الدرس والشريط ينساب'],['ribbon-2','الخطوات على الشريط'],['ribbon-3','الخط الزمني والخرزة تجري'],['ribbon-4','تلخيص الدرس على الشريط']];
@@ -954,7 +954,7 @@ function ribbonCard(){
   <p style="margin:0">قالب عرض جاهز تحطين فيه أي درس، وشرائحه مترابطة مثل فيلم: شريط حرير وردي واحد ينساب من شريحة لشريحة بالحركة السحرية، مرة يصير إطار ومرة طريق للخطوات ومرة خط زمني.</p>
   <ul><li>عرض Keynote في ٢٤ شريحة، كل النصوص تتعدل وأماكن جاهزة للصور والفيديو</li><li>غلاف، قيمة الشهر، سؤال البداية، فواصل الأهداف، نقطة وصورة، مصطلح اليوم، مقارنة، خطوات، صورة وسؤال، خط زمني، أنواع</li><li>صح وخطأ مربوط بشريحتي أحسنتِ وحاولي مرة أخرى، وسؤال بثلاث خيارات، ونشاط حركي، وشريحة فيديو</li><li>ورقة العمل ونموذج الإجابة في شريحة واحدة بكشف مثل الستارة، وتلخيص وقيم تظهر تلقائيًا، وتقويم نهائي مرتب</li><li>حركات وأصوات جاهزة، وخطوط بيروت والنيل من خطوط الآيباد، وما يحتاج تنزيل خطوط</li></ul>
   <div class="price">القالب كامل · <b>٢ د.ك</b></div>
-  <div class="row"><button class="btn green" data-order="قالب الدرس: الشريط المنساب|أدوات المعلمة|القالب كامل">اطلبي القالب</button></div></div></article>`;
+  <div class="row"><button class="btn green" data-order="قالب الدرس: الشريط المنساب|قوالب ودفاتر المعلمة|القالب كامل">اطلبي القالب</button></div></div></article>`;
 }
 function boardCard(){
   const shots=[['board-1','بطاقة البسملة للسبورة'],['board-2','بطاقة عنوان الدرس'],['board-3','بطاقة اليوم للسبورة'],['board-4','بطاقات الاستئذان المعلّقة']];
@@ -964,7 +964,7 @@ function boardCard(){
   <p style="margin:0">سبورتج مرتبة من أول دقيقة: بطاقات كبيرة لبيانات الحصة تلصقينها على السبورة، وبطاقات استئذان معلّقة عند الباب تعرفين فيها مين طلعت ووين ومتى.</p>
   <ul><li>عشر بطاقات سبورة A4 كبيرة: البسملة، اليوم، التاريخ، الحصة، الصف، الوحدة، عنوان الدرس، أهداف الدرس، الواجب، ملاحظة مهمة</li><li>أرقام الأهداف من ١ إلى ٦ في صفحة وحدة</li><li>ثماني بطاقات استئذان معلّقة: دورة المياه، شرب الماء، الإدارة، العيادة، الأخصائية الاجتماعية، مصادر التعلم، المصلى، مهمة للمعلمة، وفيها خانة الاسم ووقت الخروج والعودة</li><li>ملف واحد ١٦ صفحة A4، أول صفحة طريقة الاستخدام</li><li>تغلّفينها وتكتبين عليها بقلم السبورة وتمسحينها كل يوم</li></ul>
   <div class="price">المطبوعات كاملة · <b>٣ د.ك</b></div>
-  <div class="row"><button class="btn green" data-order="بطاقات تنظيم السبورة والاستئذان|أدوات المعلمة|المطبوعات كاملة">اطلبيها</button></div></div></article>`;
+  <div class="row"><button class="btn green" data-order="بطاقات تنظيم السبورة والاستئذان|تجهيز الصف والسبورة|المطبوعات كاملة">اطلبيها</button></div></div></article>`;
 }
 function rulesCard(){
   const shots=[['rules-1','الابتدائي: البطل صاحي'],['rules-2','الابتدائي: البطل نايم'],['rules-3','المتوسط: إعدادات الصف'],['rules-4','الثانوي: كود الصف']];
@@ -974,7 +974,7 @@ function rulesCard(){
   <p style="margin:0">قوانين صف ما شفتيها قبل، لكل مرحلة شكلها وأسماؤها وطريقة استخدام تخلي القانون يشتغل داخل الحصة، مو ورقة معلّقة وبس.</p>
   <ul><li>الابتدائي «أيقظوا البطل»: ثمانية أبطال حيوانات، لكل بطل قانون. البطاقة وجهين: البطل صاحي والبطل نايم، وإذا انكسر القانون تنقلب البطاقة بهدوء ويلتزم الصف لين يصحى البطل</li><li>المتوسط «إعدادات الصف»: القوانين أوضاع مثل إعدادات الجوال، وأزرار مطبوعة تتحرك بين تشغيل وإيقاف حسب وقت الحصة</li><li>الثانوي «كود الصف»: خمسة قوانين قصيرة وحازمة على شكل أسطر برمجة، ورسائل خطأ صغيرة تنعلّق جنب القانون وقت الخلل بس</li><li>كل ملف PDF بصفحات A4، أوله طريقة الاستخدام، وكل قانون في صفحته</li><li>تطبعينه وتغلفينه ويخدمج السنة كلها</li></ul>
   <div class="price">كل مرحلة · <b>١ د.ك</b></div>
-  <div class="row"><button class="btn green" data-order="قوانين الصف: الابتدائي أيقظوا البطل|أدوات المعلمة|ملف المرحلة الابتدائية">الابتدائي</button><button class="btn green" data-order="قوانين الصف: المتوسط إعدادات الصف|أدوات المعلمة|ملف المرحلة المتوسطة">المتوسط</button><button class="btn green" data-order="قوانين الصف: الثانوي كود الصف|أدوات المعلمة|ملف المرحلة الثانوية">الثانوي</button></div></div></article>`;
+  <div class="row"><button class="btn green" data-order="قوانين الصف: الابتدائي أيقظوا البطل|تجهيز الصف والسبورة|ملف المرحلة الابتدائية">الابتدائي</button><button class="btn green" data-order="قوانين الصف: المتوسط إعدادات الصف|تجهيز الصف والسبورة|ملف المرحلة المتوسطة">المتوسط</button><button class="btn green" data-order="قوانين الصف: الثانوي كود الصف|تجهيز الصف والسبورة|ملف المرحلة الثانوية">الثانوي</button></div></div></article>`;
 }
 function sullamCard(){
   const shots=[['sullam-1','لوحة السلم بالمربعات المربوطة'],['sullam-2','غلاف اللعبة'],['sullam-3','بطاقة سؤال الصعود'],['sullam-4','صفحة طريقة اللعب المطبوعة']];
@@ -984,7 +984,7 @@ function sullamCard(){
   <p style="margin:0">لعبة لوحة للصف كله: الفرق ترمي النرد وتتقدم، والإجابة الصحيحة تصعد بالفريق السلم، والقرار الحكيم ينقذه من الزحليقة.</p>
   <ul><li>عرض Keynote للسبورة الذكية: لوحة من ٢٤ مربعًا، تضغطين رقم المربع الملوّن فتنتقلين لبطاقته</li><li>ثماني بطاقات صعود بثلاث خيارات، وست بطاقات مواقف بقرارين، تكتبين فيها أسئلة أي درس</li><li>شرائح أحسنتِ ويا خسارة بحركة القطعة وهي تصعد السلم أو تنزل الزحليقة، وأصوات للنرد والبطاقات والفوز</li><li>شريحة الفريق الفائز بالكأس والتاج بحركة سحرية</li><li>مطبوعات A4: طريقة اللعب، اللوحة على صفحتين، ١٦ بطاقة تكتبين عليها بقلم السبورة، وقطع الفرق والنرد</li></ul>
   <div class="price">العرض والمطبوعات · <b>١٫٥٠٠ د.ك</b></div>
-  <div class="row"><button class="btn green" data-order="سلّم الاختيارات|الألعاب التعليمية|العرض والمطبوعات">اطلبيها</button></div></div></article>`;
+  <div class="row"><button class="btn green" data-order="سلّم الاختيارات|ألعاب الحصة|العرض والمطبوعات">اطلبيها</button></div></div></article>`;
 }
 function souqCard(){
   const shots=[['souq-1','غلاف اللعبة: الدكان المقفول'],['souq-2','لوحة العملات المربوطة بالأسئلة'],['souq-3','دكان الامتيازات'],['souq-4','دنانير الطباعة']];
@@ -994,10 +994,10 @@ function souqCard(){
   <p style="margin:0">حصتج تصير سوق: كل إجابة صحيحة تربح الفريق دنانير كويتية، والفرق تتسوق من دكان الامتيازات، وتنقلب اللعبة مع الفاتورة المفاجئة، وفي الختام نفتح الصندوق ونتوّج تاجرة السوق.</p>
   <ul><li>عرض Keynote للسبورة الذكية: باب الدكان يرتفع بحركة سحرية، ولوحة ست عملات كل وحدة مربوطة بسؤالها</li><li>أسئلة بثلاث خيارات وشرائح أحسنتن وغير صحيحة بأصوات، وتكتبين أسئلة أي درس مكانها</li><li>دكان الامتيازات: حذف خيار، مساعدة زميلة، وقت إضافي، مضاعفة الجائزة، تبديل السؤال، حماية الصندوق</li><li>أربع بطاقات فاتورة مفاجئة، منها هدية التاجر والصدقة، وصندوق ينفتح ويطلع منه التاج للفريق الفائز</li><li>مطبوعات A4 في ١٢ صفحة: طريقة الاستخدام، دنانير ١ و٥ و١٠ بمعالم الكويت والدينار الذهبي، بطاقات الامتيازات والفاتورة، لوحة أسعار الدكان، وصندوق الفريق</li></ul>
   <div class="price">العرض والمطبوعات · <b>١٫٥٠٠ د.ك</b></div>
-  <div class="row"><button class="btn green" data-order="نقود السوق|الألعاب التعليمية|العرض والمطبوعات">اطلبيها</button></div></div></article>`;
+  <div class="row"><button class="btn green" data-order="نقود السوق|ألعاب الحصة|العرض والمطبوعات">اطلبيها</button></div></div></article>`;
 }
 
-const CATS={all:'الكل',games:'ألعاب الحصة',class:'السبورة والصف',tools:'أدوات المعلمة',occ:'المناسبات',free:'هدايا المعلمات'};
+const CATS={all:'الكل',games:'ألعاب الحصة',class:'تجهيز الصف والسبورة',tools:'قوالب ودفاتر المعلمة',occ:'المناسبات',free:'هدايا المعلمات'};
 const PRODUCTS=[
  {id:'cut',fn:cutCard,t:'عبارات السبورة المقصوصة',c:'class',l:'عبارات على شكل الحروف لأقسام السبورة، تقص باليد أو بالآلة',pr:'١٫٥٠٠ د.ك',img:'cut-1'},
  {id:'rules',fn:rulesCard,t:'قوانين الصف',c:'class',l:'قوانين مبتكرة تشتغل داخل الحصة، لكل مرحلة ملفها',pr:'١ د.ك لكل مرحلة',img:'rules-1'},
@@ -1042,7 +1042,7 @@ function viewProduct(id){
   V.innerHTML=crumbs([C.home,['المنتجات','products'],[CATS[p.c],'products-'+p.c],[p.t]])+p.fn()+
   (more.length?`<h2 class="sec-h">من نفس القسم</h2><div class="pgrid">${more.map(prodCard).join('')}</div>`:'');
 }
-function viewWorkshopsLink(){return `<a class="pc" href="#workshops"><span class="pc-img"><img src="img/badge-workshops.png" alt="" loading="lazy" style="object-fit:contain;background:var(--cream);padding:14px"></span><span class="pc-in"><span class="tag soft">للمعلمات</span><h3>أعمال المعلمة المهنية</h3><p>ورش وإنماءات وبرامج إذاعية وتقارير جاهزة، أو عمل على موضوعج</p><span class="pc-foot"><span class="pc-go">التفاصيل ←</span></span></span></a>`;}
+function viewWorkshopsLink(){return `<a class="pc" href="#workshops"><span class="pc-img"><img src="img/badge-workshops.png" alt="" loading="lazy" style="object-fit:contain;background:var(--cream);padding:14px"></span><span class="pc-in"><span class="tag soft">للمعلمات</span><h3>ورش وإنماءات</h3><p>ورش وإنماءات وبرامج إذاعية وتقارير جاهزة، أو عمل على موضوعج</p><span class="pc-foot"><span class="pc-go">التفاصيل ←</span></span></span></a>`;}
 
 /* search */
 const normAr=t=>t.replace(/[ً-ٰٟـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase();
@@ -1075,7 +1075,7 @@ function passportCard(){
   <p style="margin:0">استراتيجية رحلة: كل مجموعة عندها جواز، وكل إجابة صحيحة ختم جديد، وأختام خاصة تقلب اللعبة.</p>
   <ul><li>عرض Keynote بخريطة رحلة من ثماني محطات، تكتبين فيها أسئلة أي درس</li><li>شريحة تم الختم وشريحة التأشيرة معلّقة بأصوات ختم حقيقية</li><li>ستة أختام خاصة: تأشيرة سريعة، حجر صحي، ترانزيت، درجة رجال الأعمال، تفتيش جمركي، حقيبة ضايعة</li><li>مطبوعات A4: جواز لكل مجموعة، وبطاقات الأختام، وصفحة طريقة الاستخدام</li></ul>
   <div class="price">العرض والمطبوعات · <b>١٫٥٠٠ د.ك</b></div>
-  <div class="row"><button class="btn green" data-order="جواز سفر المعرفة|الألعاب التعليمية|طلب">اطلبيها</button></div></div></article>`;
+  <div class="row"><button class="btn green" data-order="جواز سفر المعرفة|ألعاب الحصة|طلب">اطلبيها</button></div></div></article>`;
 }
 function certsCard(){
   const shots=[['certs-1','شهادة على السبورة بعد حفل التكريم'],['certs-2','الظرف ينفتح والختم يسقط'],['certs-3','شهادة تميّز للطباعة'],['certs-4','بطاقات الامتياز']];
@@ -1085,7 +1085,7 @@ function certsCard(){
   <p style="margin:0">بفكرة «ختم الشمع الذهبي»: ظرف أخضر مختوم بالشمع ينفتح على السبورة، وتطلع منه الشهادة وينطبع الختم عليها قدام الصف كله.</p>
   <ul><li>عرض Keynote فيه حفل تكريم بحركة سحرية وأصوات: الظرف ينفتح، الشهادة تكبر، والختم ينطبع</li><li>ست شهادات تتعدل: تميّز، شكر وتقدير، الإبداع، المثابرة، الخُلق الرفيع، تألّق الشهر، تكتبين الاسم وتصدّرينها صورة أو PDF</li><li>اثنا عشر ملصق تعزيز للآيباد تنسخينها على واجبات الطالبات الرقمية</li><li>مطبوعات A4: الشهادات الست، و١٢ بطاقة امتياز، وبطاقة جمع الأختام، ورسائل فخر لولي الأمر</li></ul>
   <div class="price">العرض والمطبوعات · <b>١ د.ك</b></div>
-  <div class="row"><button class="btn green" data-order="شهادات وبطاقات التعزيز|أدوات المعلمة|العرض والمطبوعات">اطلبيها</button></div></div></article>`;
+  <div class="row"><button class="btn green" data-order="شهادات وبطاقات التعزيز|تجهيز الصف والسبورة|العرض والمطبوعات">اطلبيها</button></div></div></article>`;
 }
 function gameCard(){
   return `<article class="game"><img src="img/game-jar.jpg" alt="غلاف لعبة افتحي البرطمان">
@@ -1116,7 +1116,7 @@ function viewPrices(){
 }
 function viewHow(){
   hero.hidden=true; setNav('how');
-  V.innerHTML=crumbs([C.home,['طريقة الطلب']])+`<div class="split"><img src="img/icon-order.png" alt=""><div><h2 class="view">طريقة الطلب</h2><p class="lead">الطلب كله عبر الواتساب، بخطوات بسيطة.</p></div></div>
+  V.innerHTML=crumbs([C.home,['اطلبي بسهولة']])+`<div class="split"><img src="img/icon-order.png?v=2" alt=""><div><h2 class="view">اطلبي بسهولة</h2><p class="lead">الطلب كله عبر الواتساب، بخطوات بسيطة.</p></div></div>
   <div class="steps">
     <div class="step"><div><h3>اختاري</h3><p>ادخلي المادة ثم الصف ثم الدرس، واختاري النسخة اللي تعجبج.</p></div></div>
     <div class="step"><div><h3>اضغطي اطلبي</h3><p>تطلع لج رسالة جاهزة فيها اسم الدرس ورقم النسخة. اكتبي اسم مدرستج فيها.</p></div></div>
