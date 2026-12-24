@@ -821,6 +821,16 @@ function viewHsLesson(bid,tid,lid){
   <div class="lessonhead"><span class="ic">${ICONS[b.icon]}</span><div><h2 class="view">${esc(title)}</h2><div style="color:var(--muted)">${esc(where)}</div></div></div>`+body;
 }
 function viewActivities(){viewProducts('class');}
+function tulCard(){
+  const shots=[['tul-1','شريحة العنوان'],['tul-2','أهداف الدرس'],['tul-3','كروت التحدي'],['tul-4','صح أم خطأ']];
+  return `<article class="game gen"><div class="shots">${shots.map(s=>`<button type="button" data-shot="img/pv/${s[0]}.jpg" aria-label="تكبير معاينة ${s[1]}"><img src="img/pv/${s[0]}.jpg" alt="معاينة ${s[1]}" loading="lazy" draggable="false" oncontextmenu="return false"></button>`).join('')}</div>
+  <div class="in"><div class="row"><span class="tag free">هدية مجانية</span><span class="tag soft">لكل المواد والمراحل</span></div>
+  <h3>قالب السبورة والتوليب</h3>
+  <p style="margin:0">قالب عرض مفرّغ بسبورة خضراء وتوليب وردي وشخصيات كرتونية، تكتبين فيه درسج وتقدمينه على طول.</p>
+  <ul><li>٢٥ شريحة مرتبة بترتيب الحصة: العنوان، قيمة الشهر، لغز اليوم، الأهداف، أربعة أنشطة، الفيديو، التقويم النهائي، القيم، الخلاصة والختام</li><li>كروت التحدي: ستة كروت، كل كرت يفتح سؤاله مع تحدٍّ مضحك للطالبة وزر رجوع</li><li>شريحة صح أم خطأ مربوطة بشريحتي أحسنتِ وحاولي مرة أخرى</li><li>ملف Keynote للآيباد والماك، حجمه ٤٠ ميغا تقريبًا</li><li>آخر شريحة فيها رقمي وحسابي للتواصل</li></ul>
+  <div class="price">هدية مني لج · <b>تحميل مجاني</b></div><div class="dlc" data-dl="tul" hidden></div>
+  <div class="row"><a class="btn green" href="gifts/qalib-tulip.key" download="قالب السبوره والتوليب ابله موونا.key" data-dlk="tul">حمّليه مجانًا</a></div></div></article>`;
+}
 function tplCard(){
   const shots=[['tpl-1','شريحة العنوان'],['tpl-2','أهداف الدرس'],['tpl-3','لعبة الصناديق'],['tpl-4','صح أم خطأ']];
   return `<article class="game gen"><div class="shots">${shots.map(s=>`<button type="button" data-shot="img/pv/${s[0]}.jpg" aria-label="تكبير معاينة ${s[1]}"><img src="img/pv/${s[0]}.jpg" alt="معاينة ${s[1]}" loading="lazy" draggable="false" oncontextmenu="return false"></button>`).join('')}</div>
@@ -1006,6 +1016,7 @@ const PRODUCTS=[
  {id:'achv',fn:achvCard,t:'ملف الإنجاز للمعلمة',c:'tools',l:'ملف إنجاز كامل بفكرة رحلة نمو',pr:'٢ د.ك',img:'achv-1'},
  {id:'gen',fn:genCard,t:'مولد الألعاب',c:'games',l:'تكتبين أسئلتج ويطلع لج ثلاث ألعاب للسبورة الذكية',pr:'٣ د.ك',img:'gen-1'},
  {id:'nd',fn:ndCard,t:'باقة العيد الوطني والتحرير',c:'occ',l:'رحلة البوم بست محطات كويتية، ومطبوعات وإذاعة',pr:'٢٫٥٠٠ د.ك',img:'nd-1'},
+ {id:'tul',fn:tulCard,t:'قالب السبورة والتوليب',c:'free',l:'قالب مفرّغ بخمس وعشرين شريحة وكروت تحدي، هدية مني لج',pr:'مجانية',img:'tul-1'},
  {id:'tpl',fn:tplCard,t:'قالب أبله موونا',c:'free',l:'قالب عرض كامل بعشرين شريحة، هدية مني لج',pr:'مجانية',img:'tpl-1'},
  {id:'jar',fn:gameCard,t:'افتحي البرطمان',c:'free',l:'برطمانات أسئلة للحصة، هدية مني لج',pr:'مجانية',img:'',src:'img/game-jar.jpg'}
 ];
@@ -1204,9 +1215,9 @@ document.getElementById('closeOrder').addEventListener('click',closeOrder);
 document.getElementById('copyOrder').addEventListener('click',()=>{const done=()=>{copied.hidden=false};try{navigator.clipboard.writeText(ta.value).then(done,()=>{ta.select();done()})}catch(_){ta.select();done()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeOrder();lb.hidden=true}});
 /* gift download counter */
-const DLAPI='https://abacus.jasoncameron.dev',DLNS='ablamoona-downloads',DLK=['tpl','jar'],DL={};
+const DLAPI='https://abacus.jasoncameron.dev',DLNS='ablamoona-downloads',DLK=['tpl','jar','tul'],DL={};
 function dlWho(n){return n===1?'معلمة وحدة':n===2?'معلمتين':n<=10?ar(n)+' معلمات':ar(n)+' معلمة'}
-function paintDL(){document.querySelectorAll('[data-dl]').forEach(el=>{const k=el.dataset.dl;const n=k==='all'?(DLK.every(x=>x in DL)?DLK.reduce((a,x)=>a+DL[x],0):0):(DL[k]||0);if(n>0){el.textContent=(k==='all'?'⬇ حمّلت هدايا أبله موونا ':'⬇ نزّلتها ')+dlWho(n);el.hidden=false}else el.hidden=true})}
+function paintDL(){document.querySelectorAll('[data-dl]').forEach(el=>{const k=el.dataset.dl;const n=k==='all'?DLK.reduce((a,x)=>a+(DL[x]||0),0):(DL[k]||0);if(n>0){el.textContent=(k==='all'?'⬇ حمّلت هدايا أبله موونا ':'⬇ نزّلتها ')+dlWho(n);el.hidden=false}else el.hidden=true})}
 function setDL(k,j){if(j&&typeof j.value==='number'&&j.value>=0){DL[k]=j.value;paintDL()}}
 DLK.forEach(k=>fetch(`${DLAPI}/get/${DLNS}/${k}`).then(r=>r.status===404?{value:0}:r.ok?r.json():null).then(j=>setDL(k,j)).catch(()=>{}));
 document.addEventListener('click',e=>{const a=e.target.closest('[data-dlk]');if(!a)return;const k=a.dataset.dlk;fetch(`${DLAPI}/hit/${DLNS}/${k}`,{keepalive:true}).then(r=>r.ok?r.json():null).then(j=>setDL(k,j)).catch(()=>{})});
