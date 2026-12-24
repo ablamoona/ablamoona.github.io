@@ -622,7 +622,7 @@ function countGrade(g){const L=MIDDLE[g].t1;return {all:L.length,ready:L.filter(
 function setNav(key){document.querySelectorAll('#nav a').forEach(a=>{a.getAttribute('href')==='#'+key?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')})}
 
 const BADGES=`<div class="badges">
-  <a class="badge" href="#subjects"><img src="img/badge-subjects.png?v=2" alt=""><b>دروس جاهزة</b><small>عرض وتحضير ومطبوعات</small></a>
+  <a class="badge" href="#subjects"><img src="img/badge-subjects.png?v=2" alt=""><b>دروس جاهزة لكل المواد</b><small>عرض وتحضير ومطبوعات</small></a>
   <a class="badge" href="#games"><img src="img/badge-games.png?v=2" alt=""><b>ألعاب الحصة</b><small>للحصة وللمناسبات</small></a>
   <a class="badge" href="#activities"><img src="img/badge-activities.png?v=2" alt=""><b>تجهيز الصف والسبورة</b><small>حقيبة أبله موونا والمطبوعات</small></a>
   <a class="badge" href="#tools"><img src="img/badge-tools.png?v=2" alt=""><b>قوالب ودفاتر المعلمة</b><small>الشهادات ولوحة الصف ودفتر المعلمة</small></a>
@@ -638,7 +638,7 @@ function viewHome(){
   <h2 class="sec-h">توه فريش</h2>
   <div class="pgrid">${NEWEST.map(id=>prodCard(pById(id))).join('')}</div>
   <div class="row" style="justify-content:center;margin-top:16px"><a class="btn green" href="#products">كل المنتجات (${ar(PRODUCTS.length)})</a></div>
-  <h2 class="sec-h">دروس جاهزة</h2>
+  <h2 class="sec-h">دروس جاهزة لكل المواد</h2>
   <div class="grid">${SUBJECTS.filter(x=>x.on).slice(0,4).map(subjCard).join('')}<a class="card" href="#subjects" style="align-content:center;justify-items:center;text-align:center"><h3>كل المواد</h3><p>${ar(SUBJECTS.filter(x=>x.on).length)} مواد</p></a></div>
   <h2 class="sec-h">هدايا للمعلمات</h2><p class="dlc dl-total" data-dl="all" hidden></p>
   <div class="pgrid">${PRODUCTS.filter(p=>p.c==='free').map(prodCard).join('')}</div>
@@ -655,7 +655,7 @@ function subjCard(s){
 }
 function viewSubjects(){
   hero.hidden=true; setNav('subjects');
-  V.innerHTML=crumbs([C.home,['دروس جاهزة']])+`<h2 class="view">دروس جاهزة</h2><p class="lead">اختاري المادة. المواد الجديدة تنضاف أولًا بأول، وتقدرين تطلبين درس من أي مادة كطلب جديد.</p>
+  V.innerHTML=crumbs([C.home,['دروس جاهزة']])+`<h2 class="view">دروس جاهزة لكل المواد</h2><p class="lead">اختاري المادة. المواد الجديدة تنضاف أولًا بأول، وتقدرين تطلبين درس من أي مادة كطلب جديد.</p>
   <div class="grid">${SUBJECTS.filter(x=>x.on).map(subjCard).join('')}</div>
   <div class="note" style="margin-top:18px">مادتج مو موجودة؟ <button class="btn pink" style="margin-inline-start:8px" data-order="درس من مادة أخرى|المادة: |طلب جديد">اطلبي درس من مادتج</button></div>`;
 }
