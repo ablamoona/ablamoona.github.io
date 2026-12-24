@@ -318,7 +318,7 @@ footer{padding-bottom:70px}
   <div>
     <h1>حصتج جاهزة<br><span>وبلمسة مختلفة</span></h1>
     <p>دروس وورش للمعلمات، ومواقع ومنيو إلكتروني، ومحتوى انستقرام، وفيديوهات إعلانية بالذكاء الاصطناعي.</p>
-    <div class="cta"><a class="btn gold" href="#subjects">تصفحي المواد</a><a class="btn line" href="#games">ألعاب الحصة</a></div>
+    <div class="cta"><a class="btn gold" href="#subjects">تصفحي الدروس</a><a class="btn line" href="#games">ألعاب الحصة</a></div>
   </div>
   <svg class="tulip" viewBox="0 0 100 140" aria-hidden="true"><path d="M50 140V60" stroke="#E9A6B0" stroke-width="4" fill="none"/><path d="M50 62c-18-5-24-28-18-44 10 6 15 13 18 21 3-8 8-15 18-21 6 16 0 39-18 44z" fill="#E9A6B0"/><path d="M50 110c-20-2-34-16-38-34 18 2 32 14 38 34zM50 100c18-2 30-14 34-30-16 2-28 12-34 30z" fill="#C9A15A"/></svg>
 </div><div class="scallop"></div></section>
@@ -626,7 +626,7 @@ const BADGES=`<div class="badges">
   <a class="badge" href="#games"><img src="img/badge-games.png?v=2" alt=""><b>ألعاب الحصة</b><small>للحصة وللمناسبات</small></a>
   <a class="badge" href="#activities"><img src="img/badge-activities.png?v=2" alt=""><b>تجهيز الصف والسبورة</b><small>حقيبة أبله موونا والمطبوعات</small></a>
   <a class="badge" href="#tools"><img src="img/badge-tools.png?v=2" alt=""><b>قوالب ودفاتر المعلمة</b><small>الشهادات ولوحة الصف ودفتر المعلمة</small></a>
-  <a class="badge" href="#workshops"><img src="img/badge-workshops.png" alt=""><b>ورش وإنماءات</b><small>ورش وإنماءات وتقارير</small></a>
+  <a class="badge" href="#workshops"><img src="img/badge-workshops.png?v=2" alt=""><b>ورش وإنماءات</b><small>برامج إذاعية وتقارير</small></a>
   <a class="badge" href="#how"><img src="img/icon-order.png?v=2" alt=""><b>اطلبي بسهولة</b><small>عبر الواتساب</small></a>
 </div>`;
 
@@ -638,7 +638,7 @@ function viewHome(){
   <h2 class="sec-h">توه فريش</h2>
   <div class="pgrid">${NEWEST.map(id=>prodCard(pById(id))).join('')}</div>
   <div class="row" style="justify-content:center;margin-top:16px"><a class="btn green" href="#products">كل المنتجات (${ar(PRODUCTS.length)})</a></div>
-  <h2 class="sec-h">المواد</h2>
+  <h2 class="sec-h">دروس جاهزة</h2>
   <div class="grid">${SUBJECTS.filter(x=>x.on).slice(0,4).map(subjCard).join('')}<a class="card" href="#subjects" style="align-content:center;justify-items:center;text-align:center"><h3>كل المواد</h3><p>${ar(SUBJECTS.filter(x=>x.on).length)} مواد</p></a></div>
   <h2 class="sec-h">هدايا للمعلمات</h2><p class="dlc dl-total" data-dl="all" hidden></p>
   <div class="pgrid">${PRODUCTS.filter(p=>p.c==='free').map(prodCard).join('')}</div>
@@ -745,7 +745,7 @@ const WORKSHOPS=[
 ];
 function viewWorkshops(){
   hero.hidden=true; setNav('workshops');
-  V.innerHTML=crumbs([C.home,['ورش وإنماءات']])+`<div class="split"><img src="img/badge-workshops.png" alt=""><div><h2 class="view">ورش وإنماءات</h2><p class="lead">أعمال جاهزة للمعلمات، وتقدرين تطلبين عمل على موضوعج.</p><div class="note" style="margin-top:10px">كل عمل هني مكتوب نوعه فوق اسمه: ورشة، أو إنماء مهني، أو برنامج إذاعي، أو تقرير، أو أي فكرة تخدم المعلمة.</div></div></div>
+  V.innerHTML=crumbs([C.home,['ورش وإنماءات']])+`<div class="split"><img src="img/badge-workshops.png?v=2" alt=""><div><h2 class="view">ورش وإنماءات</h2><p class="lead">أعمال جاهزة للمعلمات، وتقدرين تطلبين عمل على موضوعج.</p><div class="note" style="margin-top:10px">كل عمل هني مكتوب نوعه فوق اسمه: ورشة، أو إنماء مهني، أو برنامج إذاعي، أو تقرير، أو أي فكرة تخدم المعلمة.</div></div></div>
   <div class="grid">${WORKSHOPS.map(w=>`<div class="card"><span class="em">${ICONS.star}</span>${w[4]?`<span class="wtag ${w[4]==='ورشة'?'w':w[4]==='تقرير'?'r':'i'}">${w[4]}</span>`:''}<h3>${w[0]}</h3><p><b>${w[1]}</b><br>${w[2]}</p>${w[3]?`<div class="shots">${[1,2,3].map(n=>`<button type="button" data-shot="img/pv/${w[3]}-${n}.jpg" aria-label="تكبير المعاينة ${ar(n)}"><img src="img/pv/${w[3]}-${n}.jpg" alt="معاينة ${ar(n)}" loading="lazy" draggable="false" oncontextmenu="return false"></button>`).join('')}</div>`:''}${w[5]?`<div class="price" style="margin-top:8px">جاهز كما هو · <b>${w[5]}</b>${w[6]?`<br>${w[6][0]} · <b>${w[6][1]}</b>`:''}</div>`:''}<div class="row" style="margin-top:6px"><button class="btn line" style="padding:6px 14px;font-size:14px" data-order="${esc(w[0])}|ورش وإنماءات|${w[5]?'جاهز · '+w[5]:'طلب'}">اطلبيها</button>${w[6]?`<button class="btn line" style="padding:6px 14px;font-size:14px" data-order="${esc(w[6][2])}|ورش وإنماءات|${w[6][1]} · الموضوع: ">اطلبي ${w[6][2]}</button>`:''}</div></div>`).join('')}</div>
   <div class="note" style="margin-top:16px"><b>الأعمال الجاهزة تُباع كما هي</b>، ولا يتم تعديل أي شيء فيها، سواء ورشة أو إنماء مهني أو غيرها. وإذا تبين عمل على موضوعج أو بتعديلاتج، اطلبي باقة الورشة تحت، تُصمَّم لكِ من الصفر ولها تعديل واحد مجاني.</div>
   <section class="wsp" aria-label="أسعار باقة الورشة"><h3>باقة الورشة</h3>
@@ -1042,7 +1042,7 @@ function viewProduct(id){
   V.innerHTML=crumbs([C.home,['المنتجات','products'],[CATS[p.c],'products-'+p.c],[p.t]])+p.fn()+
   (more.length?`<h2 class="sec-h">من نفس القسم</h2><div class="pgrid">${more.map(prodCard).join('')}</div>`:'');
 }
-function viewWorkshopsLink(){return `<a class="pc" href="#workshops"><span class="pc-img"><img src="img/badge-workshops.png" alt="" loading="lazy" style="object-fit:contain;background:var(--cream);padding:14px"></span><span class="pc-in"><span class="tag soft">للمعلمات</span><h3>ورش وإنماءات</h3><p>ورش وإنماءات وبرامج إذاعية وتقارير جاهزة، أو عمل على موضوعج</p><span class="pc-foot"><span class="pc-go">التفاصيل ←</span></span></span></a>`;}
+function viewWorkshopsLink(){return `<a class="pc" href="#workshops"><span class="pc-img"><img src="img/badge-workshops.png?v=2" alt="" loading="lazy" style="object-fit:contain;background:var(--cream);padding:14px"></span><span class="pc-in"><span class="tag soft">للمعلمات</span><h3>ورش وإنماءات</h3><p>ورش وإنماءات وبرامج إذاعية وتقارير جاهزة، أو عمل على موضوعج</p><span class="pc-foot"><span class="pc-go">التفاصيل ←</span></span></span></a>`;}
 
 /* search */
 const normAr=t=>t.replace(/[ً-ٰٟـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase();
