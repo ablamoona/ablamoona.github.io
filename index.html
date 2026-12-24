@@ -1204,7 +1204,7 @@ document.getElementById('closeOrder').addEventListener('click',closeOrder);
 document.getElementById('copyOrder').addEventListener('click',()=>{const done=()=>{copied.hidden=false};try{navigator.clipboard.writeText(ta.value).then(done,()=>{ta.select();done()})}catch(_){ta.select();done()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeOrder();lb.hidden=true}});
 /* gift download counter */
-const DLAPI='https://abacus.jasoncameron.dev',DLNS='ablamoona-gifts',DLK=['tpl','jar'],DL={};
+const DLAPI='https://abacus.jasoncameron.dev',DLNS='ablamoona-downloads',DLK=['tpl','jar'],DL={};
 function dlWho(n){return n===1?'معلمة وحدة':n===2?'معلمتين':n<=10?ar(n)+' معلمات':ar(n)+' معلمة'}
 function paintDL(){document.querySelectorAll('[data-dl]').forEach(el=>{const k=el.dataset.dl;const n=k==='all'?(DLK.every(x=>x in DL)?DLK.reduce((a,x)=>a+DL[x],0):0):(DL[k]||0);if(n>0){el.textContent=(k==='all'?'⬇ حمّلت هدايا أبله موونا ':'⬇ نزّلتها ')+dlWho(n);el.hidden=false}else el.hidden=true})}
 function setDL(k,j){if(j&&typeof j.value==='number'&&j.value>=0){DL[k]=j.value;paintDL()}}
