@@ -154,6 +154,9 @@ a.card:hover{border-color:var(--gold);transform:translateY(-2px)}
 .hl{display:flex;flex-wrap:wrap;gap:6px}
 .hl span{font-size:14px;padding:3px 12px;border-radius:99px;background:var(--cream);border:1px solid var(--gold-soft)}
 .price{font-size:15px;color:var(--muted)}
+.dlc{font-size:14px;color:var(--green);font-weight:700}
+.dlc[hidden]{display:none}
+.dl-total{margin:0 0 12px;font-size:16px}
 .price b{color:var(--green);font-size:18px}
 .pkg{background:var(--paper);border:2px dashed var(--rose);border-radius:24px;padding:20px 22px;margin:0 0 22px}
 .pkg h3{margin:0 0 6px;font-size:24px}.pkg p{margin:0 0 12px;color:var(--muted)}
@@ -637,7 +640,7 @@ function viewHome(){
   <div class="row" style="justify-content:center;margin-top:16px"><a class="btn green" href="#products">كل المنتجات (${ar(PRODUCTS.length)})</a></div>
   <h2 class="sec-h">المواد</h2>
   <div class="grid">${SUBJECTS.filter(x=>x.on).slice(0,4).map(subjCard).join('')}<a class="card" href="#subjects" style="align-content:center;justify-items:center;text-align:center"><h3>كل المواد</h3><p>${ar(SUBJECTS.filter(x=>x.on).length)} مواد</p></a></div>
-  <h2 class="sec-h">هدايا للمعلمات</h2>
+  <h2 class="sec-h">هدايا للمعلمات</h2><p class="dlc dl-total" data-dl="all" hidden></p>
   <div class="pgrid">${PRODUCTS.filter(p=>p.c==='free').map(prodCard).join('')}</div>
   <h2 class="sec-h">الاقتصاد المنزلي بالأرقام</h2>
   <div class="grid stats">
@@ -825,8 +828,8 @@ function tplCard(){
   <h3>قالب أبله موونا</h3>
   <p style="margin:0">قالب عرض كامل بعالم وردي دافئ وشخصيات كرتونية، تكتبين فيه درسج وتقدمينه على طول.</p>
   <ul><li>٢٠ شريحة مرتبة بترتيب الحصة: العنوان، قيمة الشهر، التمهيد، الأهداف، أربعة أنشطة، الفيديو، التقويم النهائي والختام</li><li>لعبة الصناديق: أربعة صناديق مربوطة بأسئلتها وزر رجوع</li><li>شريحة صح أم خطأ، وشريحتا أحسنتِ وحاولي مرة أخرى</li><li>تشتغل على PowerPoint وKeynote</li><li>آخر شريحة فيها رقمي وحسابي للتواصل</li></ul>
-  <div class="price">هدية مني لج · <b>تحميل مجاني</b></div>
-  <div class="row"><a class="btn green" href="gifts/qalib-abla-moona.pptx" download="قالب أبله موونا.pptx">حمّليه مجانًا</a></div></div></article>`;
+  <div class="price">هدية مني لج · <b>تحميل مجاني</b></div><div class="dlc" data-dl="tpl" hidden></div>
+  <div class="row"><a class="btn green" href="gifts/qalib-abla-moona.pptx" download="قالب أبله موونا.pptx" data-dlk="tpl">حمّليه مجانًا</a></div></div></article>`;
 }
 function genCard(){
   const shots=[['gen-1','برطمانات المفاجآت'],['gen-2','بطاقة السؤال'],['gen-3','عجلة الحظ'],['gen-4','سباق التوليب']];
@@ -1010,7 +1013,7 @@ const NEWEST=['cut','rules','ribbon'];
 const pById=id=>PRODUCTS.find(p=>p.id===id);
 function prodCard(p){
   const src=p.src||`img/pv/${p.img}.jpg`;
-  return `<a class="pc" href="#p-${p.id}"><span class="pc-img"><img src="${src}" alt="" loading="lazy" draggable="false" oncontextmenu="return false"></span><span class="pc-in"><span class="tag soft">${CATS[p.c]}</span><h3>${esc(p.t)}</h3><p>${esc(p.l)}</p><span class="pc-foot"><b>${p.pr}</b><span class="pc-go">التفاصيل ←</span></span></span></a>`;
+  return `<a class="pc" href="#p-${p.id}"><span class="pc-img"><img src="${src}" alt="" loading="lazy" draggable="false" oncontextmenu="return false"></span><span class="pc-in"><span class="tag soft">${CATS[p.c]}</span><h3>${esc(p.t)}</h3><p>${esc(p.l)}</p>${p.c==='free'?`<span class="dlc" data-dl="${p.id}" hidden></span>`:''}<span class="pc-foot"><b>${p.pr}</b><span class="pc-go">التفاصيل ←</span></span></span></a>`;
 }
 function chips(cur){return `<nav class="chips" aria-label="تصنيف المنتجات">${Object.keys(CATS).map(k=>`<a href="#${k==='all'?'products':'products-'+k}"${k===cur?' aria-current="page"':''}>${CATS[k]}</a>`).join('')}</nav>`;}
 function viewProducts(cat='all'){
@@ -1078,8 +1081,8 @@ function gameCard(){
   <div class="in"><div class="row"><span class="tag free">هدية مجانية</span><span class="tag ver">لكل المواد</span></div>
   <h3>افتحي البرطمان</h3>
   <ul><li>تسعة برطمانات على الرف، ولكل برطمان سؤال</li><li>ثلاث خيارات، وشريحة صح وشريحة خطأ بأصوات</li><li>البرطمان الذهبي جوكر بنقطتين</li><li>عرض Keynote تكتبين فيه أسئلتج من أي درس</li><li>أول وآخر شريحة فيها حسابي للتواصل</li></ul>
-  <div class="price">هدية مني لج · <b>تحميل مجاني</b></div>
-  <div class="row"><a class="btn green" href="gifts/iftahi-albartaman.key" download="افتحي البرطمان.key">حمّليها مجانًا</a></div></div></article>`;
+  <div class="price">هدية مني لج · <b>تحميل مجاني</b></div><div class="dlc" data-dl="jar" hidden></div>
+  <div class="row"><a class="btn green" href="gifts/iftahi-albartaman.key" download="افتحي البرطمان.key" data-dlk="jar">حمّليها مجانًا</a></div></div></article>`;
 }
 function viewGames(){viewProducts('games');}
 function viewPrices(){
@@ -1176,7 +1179,7 @@ function route(){
   else if((m=h.match(/^hs-([a-z]+)-([a-z0-9]+)$/))) viewHsTerm(m[1],m[2]);
   else if((m=h.match(/^hs-([a-z]+)$/))) viewHsBook(m[1]);
   else viewHome();
-  closeOrder();
+  closeOrder(); paintDL();
   if(location.hash) window.scrollTo({top:0});
 }
 window.addEventListener('hashchange',route);
@@ -1200,6 +1203,13 @@ lbi.addEventListener('contextmenu',e=>e.preventDefault());
 document.getElementById('closeOrder').addEventListener('click',closeOrder);
 document.getElementById('copyOrder').addEventListener('click',()=>{const done=()=>{copied.hidden=false};try{navigator.clipboard.writeText(ta.value).then(done,()=>{ta.select();done()})}catch(_){ta.select();done()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeOrder();lb.hidden=true}});
+/* gift download counter */
+const DLAPI='https://abacus.jasoncameron.dev',DLNS='ablamoona-gifts',DLK=['tpl','jar'],DL={};
+function dlWho(n){return n===1?'معلمة وحدة':n===2?'معلمتين':n<=10?ar(n)+' معلمات':ar(n)+' معلمة'}
+function paintDL(){document.querySelectorAll('[data-dl]').forEach(el=>{const k=el.dataset.dl;const n=k==='all'?(DLK.every(x=>x in DL)?DLK.reduce((a,x)=>a+DL[x],0):0):(DL[k]||0);if(n>0){el.textContent=(k==='all'?'⬇ حمّلت هدايا أبله موونا ':'⬇ نزّلتها ')+dlWho(n);el.hidden=false}else el.hidden=true})}
+function setDL(k,j){if(j&&typeof j.value==='number'&&j.value>=0){DL[k]=j.value;paintDL()}}
+DLK.forEach(k=>fetch(`${DLAPI}/get/${DLNS}/${k}`).then(r=>r.status===404?{value:0}:r.ok?r.json():null).then(j=>setDL(k,j)).catch(()=>{}));
+document.addEventListener('click',e=>{const a=e.target.closest('[data-dlk]');if(!a)return;const k=a.dataset.dlk;fetch(`${DLAPI}/hit/${DLNS}/${k}`,{keepalive:true}).then(r=>r.ok?r.json():null).then(j=>setDL(k,j)).catch(()=>{})});
 route();
 </script>
 
