@@ -821,6 +821,16 @@ function viewHsLesson(bid,tid,lid){
   <div class="lessonhead"><span class="ic">${ICONS[b.icon]}</span><div><h2 class="view">${esc(title)}</h2><div style="color:var(--muted)">${esc(where)}</div></div></div>`+body;
 }
 function viewActivities(){viewProducts('class');}
+function kabCard(){
+  const shots=[['kab-1','كبسولة الفصل الثاني'],['kab-2','كبسولتي'],['kab-3','صيدلية صفّنا وملصقات الختم'],['kab-4','النشرة الداخلية']];
+  return `<article class="game gen"><div class="shots">${shots.map(s=>`<button type="button" data-shot="img/pv/${s[0]}.jpg" aria-label="تكبير معاينة ${s[1]}"><img src="img/pv/${s[0]}.jpg" alt="معاينة ${s[1]}" loading="lazy" draggable="false" oncontextmenu="return false"></button>`).join('')}</div>
+  <div class="in"><div class="row"><span class="tag free">هدية مجانية</span><span class="tag soft">لكل المواد والمراحل</span></div>
+  <h3>كبسولة الفصل الثاني</h3>
+  <p style="margin:0">نشاط لأول أسبوع من الفصل: كل طالب يكتب هدفه في كبسولة ويختمها، وتفتحونها معًا أمام الصف في آخر الفصل.</p>
+  <ul><li>النشرة الداخلية: طريقة الاستخدام بأربع خطوات تقرينها بثواني</li><li>كبسولتي: كبسولتان في الصفحة، نصف أخضر يُكتب أول الفصل، ونصف وردي يُطوى فوقه ويُكمل يوم الفتح</li><li>ملصقات الختم: ١٢ ختمًا مكتوب عليها لا تُفتح قبل آخر الفصل الثاني</li><li>صيدلية صفّنا: ملصق للعلبة أو البرطمان مع شريطين للجوانب</li><li>ملف PDF من ٤ صفحات A4، يفتح على كل الأجهزة</li></ul>
+  <div class="price">هدية مني لج · <b>تحميل مجاني</b></div><div class="dlc" data-dl="kab" hidden></div>
+  <div class="row"><a class="btn green" href="gifts/kabsulat-alfasl-althani.pdf" download="كبسولة الفصل الثاني.pdf" data-dlk="kab">حمّليها مجانًا</a></div></div></article>`;
+}
 function tulCard(){
   const shots=[['tul-1','شريحة العنوان'],['tul-2','أهداف الدرس'],['tul-3','كروت التحدي'],['tul-4','صح أم خطأ']];
   return `<article class="game gen"><div class="shots">${shots.map(s=>`<button type="button" data-shot="img/pv/${s[0]}.jpg" aria-label="تكبير معاينة ${s[1]}"><img src="img/pv/${s[0]}.jpg" alt="معاينة ${s[1]}" loading="lazy" draggable="false" oncontextmenu="return false"></button>`).join('')}</div>
@@ -1016,6 +1026,7 @@ const PRODUCTS=[
  {id:'achv',fn:achvCard,t:'ملف الإنجاز للمعلمة',c:'tools',l:'ملف إنجاز كامل بفكرة رحلة نمو',pr:'١٫٥٠٠ د.ك',img:'achv-1'},
  {id:'gen',fn:genCard,t:'مولد الألعاب',c:'games',l:'تكتبين أسئلتج ويطلع لج ثلاث ألعاب للسبورة الذكية',pr:'٣ د.ك',img:'gen-1'},
  {id:'nd',fn:ndCard,t:'باقة العيد الوطني والتحرير',c:'occ',l:'رحلة البوم بست محطات كويتية، ومطبوعات وإذاعة',pr:'٢٫٥٠٠ د.ك',img:'nd-1'},
+ {id:'kab',fn:kabCard,t:'كبسولة الفصل الثاني',c:'free',l:'كل طالب يكتب هدفه في كبسولة ويختمها، وتُفتح في آخر الفصل، هدية مني لج',pr:'مجانية',img:'kab-1'},
  {id:'tul',fn:tulCard,t:'قالب عرض الدرس',c:'free',l:'يمشي مع درسج من التمهيد إلى الختام بخمس وعشرين شريحة، هدية مني لج',pr:'مجانية',img:'tul-1'},
  {id:'tpl',fn:tplCard,t:'قالب أبله موونا',c:'free',l:'قالب عرض كامل بعشرين شريحة، هدية مني لج',pr:'مجانية',img:'tpl-1'},
  {id:'jar',fn:gameCard,t:'افتحي البرطمان',c:'free',l:'برطمانات أسئلة للحصة، هدية مني لج',pr:'مجانية',img:'',src:'img/game-jar.jpg'}
@@ -1216,7 +1227,7 @@ document.getElementById('closeOrder').addEventListener('click',closeOrder);
 document.getElementById('copyOrder').addEventListener('click',()=>{const done=()=>{copied.hidden=false};try{navigator.clipboard.writeText(ta.value).then(done,()=>{ta.select();done()})}catch(_){ta.select();done()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeOrder();lb.hidden=true}});
 /* gift download counter */
-const DLAPI='https://abacus.jasoncameron.dev',DLNS='ablamoona-downloads',DLK=['tpl','jar','tul'],DL={};
+const DLAPI='https://abacus.jasoncameron.dev',DLNS='ablamoona-downloads',DLK=['tpl','jar','tul','kab'],DL={};
 function dlWho(n){return n===1?'معلمة وحدة':n===2?'معلمتين':n<=10?ar(n)+' معلمات':ar(n)+' معلمة'}
 function paintDL(){document.querySelectorAll('[data-dl]').forEach(el=>{const k=el.dataset.dl;const n=k==='all'?DLK.reduce((a,x)=>a+(DL[x]||0),0):(DL[k]||0);if(n>0){el.textContent=(k==='all'?'⬇ حمّلت هدايا أبله موونا ':'⬇ نزّلتها ')+dlWho(n);el.hidden=false}else el.hidden=true})}
 function setDL(k,j){if(j&&typeof j.value==='number'&&j.value>=0){DL[k]=j.value;paintDL()}}
