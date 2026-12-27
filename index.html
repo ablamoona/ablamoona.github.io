@@ -306,13 +306,202 @@ footer a{color:var(--pink)}
 .wa-fab svg{width:26px;height:26px}
 body.ordering .wa-fab{display:none}
 footer{padding-bottom:70px}
+/* cafes & businesses section: editorial café mood (espresso, crema, latte) — deliberately apart from the teacher look */
+@font-face{font-family:BzKufi;font-weight:500;font-display:swap;src:url(cafe/fonts/reem-kufi-arabic-500-normal.woff2)}
+@font-face{font-family:BzKufi;font-weight:700;font-display:swap;src:url(cafe/fonts/reem-kufi-arabic-700-normal.woff2)}
+@font-face{font-family:BzPlex;font-weight:300;font-display:swap;src:url(cafe/fonts/ibm-plex-sans-arabic-arabic-300-normal.woff2)}
+@font-face{font-family:BzPlex;font-weight:400;font-display:swap;src:url(cafe/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2)}
+@font-face{font-family:BzPlex;font-weight:600;font-display:swap;src:url(cafe/fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2)}
+.biz{--esp:#1E1611;--esp-2:#2E221A;--crema:#C9A27A;--latte:#EFE3D3;--milk:#FBF6EE;--bean:#6B4A33;--gold:#C9A15A;--bmut:#7B6B5D;font-family:BzPlex,'Tajawal',system-ui,sans-serif;font-weight:400;color:var(--esp);line-height:1.8;padding-bottom:20px}
+.biz h2,.biz h3,.biz .bk{font-family:BzKufi,'Tajawal',sans-serif;font-weight:700;line-height:1.25}
+.biz [id]{scroll-margin-top:84px}
+.biz .eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:14px;letter-spacing:.3px;color:var(--crema)}
+.biz .eyebrow::before{content:"";width:28px;height:2px;background:currentColor;border-radius:2px}
+.biz .sh{font-size:clamp(28px,4.6vw,42px);color:var(--esp);margin:6px 0 4px}
+.biz .sp{color:var(--bmut);margin:0 0 22px;max-width:640px}
+.biz .bb{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:14px;font-family:BzPlex,sans-serif;font-weight:600;font-size:16px;text-decoration:none;cursor:pointer;border:0}
+.biz .bb.cr{background:var(--crema);color:var(--esp)}
+.biz .bb.es{background:var(--esp);color:var(--milk)}
+.biz .bb.ln{background:transparent;color:inherit;border:1.5px solid currentColor}
+/* hero */
+.bz-hero{position:relative;overflow:hidden;background:var(--esp);color:var(--milk);border-radius:36px;padding:clamp(26px,5vw,56px);display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;margin-top:6px}
+.bz-hero::before{content:"";position:absolute;inset:auto auto -180px -160px;width:520px;height:520px;border-radius:50%;background:radial-gradient(closest-side,rgba(201,162,122,.28),transparent)}
+.bz-hero::after{content:"";position:absolute;inset:-120px -120px auto auto;width:380px;height:380px;border-radius:50%;border:1px solid rgba(201,162,122,.22);box-shadow:0 0 0 40px rgba(201,162,122,.05),0 0 0 80px rgba(201,162,122,.03)}
+.bz-hero>*{position:relative;z-index:1}
+.bz-hero h2{font-size:clamp(38px,6.4vw,70px);margin:14px 0 0;color:var(--milk);letter-spacing:-.5px}
+.bz-hero h2 em{font-style:normal;color:var(--crema);position:relative;white-space:nowrap}
+.bz-hero h2 em::after{content:"";position:absolute;inset:auto 4% -.06em 4%;height:3px;background:var(--crema);border-radius:3px;opacity:.7}
+.bz-hero .lede{font-weight:300;font-size:clamp(17px,2.1vw,20px);color:rgba(251,246,238,.86);margin:18px 0 0;max-width:520px}
+.bz-hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.bz-hero .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.bz-hero .tags span{border:1px solid rgba(251,246,238,.22);border-radius:99px;padding:5px 14px;font-size:14px;color:rgba(251,246,238,.82)}
+/* phone with an Instagram-style profile */
+.bz-phone{justify-self:center;width:min(330px,100%);background:#0b0907;border-radius:46px;padding:11px;box-shadow:0 40px 90px rgba(0,0,0,.45),inset 0 0 0 2px #3a2f27;transform:rotate(-2.5deg)}
+.bz-scr{height:100%;border-radius:36px;overflow:hidden;background:var(--milk);color:var(--esp);display:flex;flex-direction:column}
+.bz-ig{padding:30px 14px 10px}
+.bz-ig .top{display:flex;align-items:center;gap:12px}
+.bz-av{flex:none;width:62px;height:62px;border-radius:50%;background:var(--esp);color:var(--crema);display:grid;place-items:center;font-family:BzKufi,sans-serif;font-weight:700;font-size:15px;box-shadow:0 0 0 2px var(--milk),0 0 0 4px var(--crema)}
+.bz-ig .nm{font-family:BzKufi,sans-serif;font-weight:700;font-size:17px;line-height:1.2}
+.bz-ig .bio{font-size:12px;color:var(--bmut);line-height:1.6;margin-top:2px}
+.bz-hl{display:flex;gap:10px;margin-top:12px;justify-content:space-between}
+.bz-hl span{display:grid;justify-items:center;gap:4px;font-size:10.5px;color:var(--bmut)}
+.bz-hl i{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--crema);display:grid;place-items:center;font-style:normal;font-size:15px;background:var(--latte)}
+.bz-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:12px;padding-bottom:18px}
+.bz-fl{display:flex;gap:8px;margin-top:12px}.bz-fl span{flex:1;text-align:center;border-radius:9px;padding:6px 0;font-size:12.5px;font-weight:600;background:var(--latte)}.bz-fl span:first-child{background:var(--esp);color:var(--milk)}
+.bz-t{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--latte);display:flex;flex-direction:column;justify-content:flex-end;padding:7px}
+.bz-t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bz-t.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(30,22,17,.72),rgba(30,22,17,0) 62%)}
+.bz-t b{position:relative;z-index:1;font-family:BzKufi,sans-serif;font-weight:700;font-size:15px;line-height:1.2;color:var(--milk)}
+.bz-t small{position:relative;z-index:1;font-size:8.5px;color:var(--crema);font-weight:600}
+.bz-t.dk{background:var(--esp);justify-content:center;text-align:center}
+.bz-t.dk b{color:var(--crema);font-size:12px}
+.bz-t.cm{background:var(--latte);justify-content:center;text-align:center}
+.bz-t.cm b{color:var(--esp);font-size:15px}
+.bz-t.lg{background:var(--crema);justify-content:center;align-items:center}
+.bz-t.lg b{color:var(--esp);font-size:16px;border:1.5px solid var(--esp);border-radius:50%;width:62px;height:62px;display:grid;place-items:center}
+.bz-t .ic{position:absolute;top:6px;left:6px;z-index:1;width:14px;height:14px;color:#fff}
+.bz-cap{text-align:center;font-size:13px;color:rgba(251,246,238,.6);margin-top:14px}
+@media (prefers-reduced-motion:no-preference){
+ .bz-t{animation:bzIn .7s cubic-bezier(.2,.8,.2,1) both}
+ .bz-t:nth-child(2){animation-delay:.08s}.bz-t:nth-child(3){animation-delay:.16s}.bz-t:nth-child(4){animation-delay:.24s}.bz-t:nth-child(5){animation-delay:.32s}.bz-t:nth-child(6){animation-delay:.4s}.bz-t:nth-child(7){animation-delay:.48s}.bz-t:nth-child(8){animation-delay:.56s}.bz-t:nth-child(9){animation-delay:.64s}
+}
+@keyframes bzIn{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+/* steps */
+.bz-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:34px 0 8px;counter-reset:bz}
+.bz-steps div{background:var(--milk);border:1px solid #E7D8C4;border-radius:22px;padding:20px 20px 18px;counter-increment:bz}
+.bz-steps div::before{content:counter(bz,arabic-indic);font-family:BzKufi,sans-serif;font-weight:700;font-size:30px;color:var(--crema);display:block;line-height:1}
+.bz-steps b{display:block;font-weight:600;font-size:17px;margin-top:8px}
+.bz-steps p{margin:4px 0 0;color:var(--bmut);font-size:15px}
+/* blocks */
+.bz-blk{margin-top:56px}
+/* cups menu */
+.bz-menu{background:var(--esp);color:var(--milk);border-radius:32px;padding:clamp(22px,4vw,40px);position:relative;overflow:hidden}
+.bz-menu::before{content:"";position:absolute;inset:14px;border:1px solid rgba(201,162,122,.25);border-radius:22px;pointer-events:none}
+.bz-menu .mh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;position:relative}
+.bz-menu .mh h3{font-size:clamp(24px,3.6vw,32px);color:var(--crema)}
+.bz-menu .mh span{font-size:14px;color:rgba(251,246,238,.65)}
+.bz-cups{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px;position:relative}
+.bz-cup{display:flex;flex-direction:column;align-items:center;text-align:center;background:rgba(251,246,238,.04);border:1px solid rgba(201,162,122,.2);border-radius:24px;padding:18px 14px}
+.bz-cup svg{height:110px;width:auto;color:var(--crema);margin-bottom:6px}
+.bz-cup .sz{font-size:13px;color:rgba(251,246,238,.6);font-weight:600}
+.bz-cup .n{font-family:BzKufi,sans-serif;font-weight:700;font-size:26px;line-height:1.2;margin-top:2px}
+.bz-cup .d{font-size:14px;color:rgba(251,246,238,.7)}
+.bz-cup .kd{font-family:BzKufi,sans-serif;font-weight:700;font-size:30px;color:var(--crema);margin-top:10px;line-height:1.2}
+.bz-cup .sar{font-size:14px;color:rgba(251,246,238,.7)}
+.bz-cup .flag{font-size:12px;font-weight:600;background:var(--crema);color:var(--esp);border-radius:99px;padding:2px 12px;margin-top:8px}
+.bz-cup .bb{margin-top:14px;width:100%}
+.bz-off{position:relative;display:flex;gap:14px;align-items:center;margin-top:20px;background:var(--crema);color:var(--esp);border-radius:18px;padding:12px 18px}
+.bz-off b{font-family:BzKufi,sans-serif;font-size:28px;flex:none}
+.bz-off span{font-size:15px;font-weight:600}
+/* monthly */
+.bz-plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.bz-plan{background:var(--milk);border:1px solid #E7D8C4;border-radius:26px;padding:24px 22px;display:flex;flex-direction:column}
+.bz-plan .pn{font-family:BzKufi,sans-serif;font-weight:700;font-size:28px}
+.bz-plan .pt{color:var(--bmut);font-size:14px;margin-top:-2px}
+.bz-plan .pr{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:14px 0 4px;padding-bottom:14px;border-bottom:1px dashed #D9C6AE}
+.bz-plan .pr b{font-family:BzKufi,sans-serif;font-size:32px;line-height:1}
+.bz-plan .pr span{color:var(--bmut);font-size:14px}
+.bz-plan ul{list-style:none;margin:10px 0 18px;padding:0;display:grid;gap:8px;font-size:15px}
+.bz-plan li{display:flex;gap:10px}
+.bz-plan li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--crema);margin-top:10px}
+.bz-plan .bb{margin-top:auto}
+.bz-plan.top{background:var(--esp);color:var(--milk);border-color:var(--esp);box-shadow:0 24px 50px rgba(30,22,17,.25)}
+.bz-plan.top .pt,.bz-plan.top .pr span{color:rgba(251,246,238,.7)}
+.bz-plan.top .pr{border-color:rgba(201,162,122,.35)}
+.bz-plan.top .pr b,.bz-plan.top .pn{color:var(--crema)}
+.bz-scope{margin-top:14px;font-size:14px;color:var(--bmut)}
+/* before / after */
+.bz-ba-wrap{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;background:var(--latte);border-radius:32px;padding:clamp(22px,4vw,40px)}
+.bz-ba{position:relative;width:min(360px,100%);justify-self:center;border-radius:22px;overflow:hidden;box-shadow:0 24px 50px rgba(30,22,17,.2);--p:50%;user-select:none}
+.bz-ba .g{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#fff}
+.bz-ba .g>div{position:relative;aspect-ratio:4/5;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;padding:6px;text-align:center}
+.bz-ba .g img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bz-ba .g b{position:relative;z-index:1;line-height:1.1}
+.bz-ba .before{position:relative;z-index:0}
+.bz-ba .after{position:absolute;inset:0;z-index:1;clip-path:inset(0 0 0 var(--p))}
+.bz-ba .line,.bz-ba .lab{z-index:2}.bz-ba input{z-index:3}
+.bz-ba .before .g>div:nth-child(1) img{filter:saturate(1.8) hue-rotate(-12deg)}
+.bz-ba .before .g>div:nth-child(3) img{filter:brightness(.7) contrast(1.3)}
+.bz-ba .before .g>div:nth-child(5) img{filter:sepia(.6) saturate(1.6)}
+.bz-ba .before .g>div:nth-child(7) img{filter:hue-rotate(40deg) saturate(1.4)}
+.bz-ba .before .g>div:nth-child(9) img{filter:grayscale(1) brightness(1.15)}
+.bz-ba .before b{font-family:'Tajawal',sans-serif;font-weight:800;font-size:12px}
+.bz-ba .after .g>div.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(30,22,17,.65),transparent 60%)}
+.bz-ba .after .g img{filter:sepia(.18) saturate(.9) contrast(1.03)}
+.bz-ba .after b{font-family:BzKufi,sans-serif;font-weight:700;font-size:13px;color:var(--milk)}
+.bz-ba .after .dk{background:var(--esp);align-items:center}
+.bz-ba .after .dk b{color:var(--crema)}
+.bz-ba .after .cm{background:var(--milk);align-items:center}
+.bz-ba .after .cm b{color:var(--esp);font-size:15px}
+.bz-ba .line{position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:var(--milk);box-shadow:0 0 0 1px rgba(30,22,17,.15);pointer-events:none}
+.bz-ba .line::after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:var(--milk);color:var(--esp);display:grid;place-items:center;font-size:20px;box-shadow:0 6px 16px rgba(30,22,17,.3)}
+.bz-ba .lab{position:absolute;top:10px;z-index:2;font-size:12px;font-weight:600;padding:3px 12px;border-radius:99px;pointer-events:none}
+.bz-ba .lab.l{left:10px;background:var(--esp);color:var(--crema)}
+.bz-ba .lab.r{right:10px;background:rgba(255,255,255,.88);color:var(--esp)}
+.bz-ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;direction:ltr;touch-action:pan-y}
+.bz-ba-txt .big{font-family:BzKufi,sans-serif;font-weight:700;font-size:34px;color:var(--bean);margin:10px 0 2px}
+.bz-ba-txt ul{margin:10px 0 18px;padding-inline-start:20px}
+.bz-hint{font-size:13px;color:var(--bmut);text-align:center;margin-top:10px}
+/* menu + video */
+.bz-duo{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.bz-card{border-radius:30px;padding:clamp(22px,3.5vw,32px);display:flex;flex-direction:column;gap:6px}
+.bz-card h3{font-size:clamp(24px,3.2vw,30px)}
+.bz-card.em{background:var(--milk);border:1px solid #E7D8C4}
+.bz-card.vd{background:linear-gradient(160deg,#2E221A,#1E1611);color:var(--milk)}
+.bz-card.vd h3{color:var(--crema)}
+.bz-card .row2{display:flex;gap:16px;align-items:center;margin:8px 0}
+.bz-card .shot{flex:none;width:118px;aspect-ratio:3/4;border-radius:18px;overflow:hidden;position:relative;box-shadow:0 14px 30px rgba(30,22,17,.2)}
+.bz-card .shot img{width:100%;height:100%;object-fit:cover}
+.bz-card .qr{flex:none;width:96px;background:#fff;border-radius:14px;padding:8px;box-shadow:0 10px 24px rgba(30,22,17,.14)}
+.bz-card .qr img{width:100%;display:block}
+.bz-card .qr small{display:block;text-align:center;font-size:10.5px;color:var(--bmut);line-height:1.4;margin-top:4px}
+.bz-card .cost{font-family:BzKufi,sans-serif;font-weight:700;font-size:30px;color:var(--bean)}
+.bz-card ul{margin:4px 0 10px;padding-inline-start:20px;font-size:15px}
+.bz-card .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}
+.bz-vt{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:15px}
+.bz-vt th{font-weight:600;color:rgba(251,246,238,.6);font-size:13px;text-align:start;padding:6px 0}
+.bz-vt td{padding:9px 0;border-top:1px solid rgba(201,162,122,.2)}
+.bz-vt td+td,.bz-vt th+th{text-align:center;font-family:BzKufi,sans-serif;color:var(--crema);font-size:17px}
+.bz-vt th+th{font-family:BzPlex,sans-serif;font-size:13px;color:rgba(251,246,238,.6)}
+/* proof */
+.bz-proof{display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center;background:var(--milk);border:1px solid #E7D8C4;border-radius:32px;padding:clamp(22px,4vw,36px)}
+.bz-stack{position:relative;width:250px;height:260px}
+.bz-stack img{position:absolute;width:170px;aspect-ratio:4/5;object-fit:cover;border-radius:16px;box-shadow:0 18px 36px rgba(30,22,17,.22);border:4px solid #fff}
+.bz-stack img:first-child{right:0;top:0;transform:rotate(5deg)}
+.bz-stack img:last-child{left:0;bottom:0;transform:rotate(-6deg)}
+.bz-end{text-align:center;margin-top:56px;padding:44px 20px;border-radius:32px;background:var(--esp);color:var(--milk)}
+.bz-end h3{font-size:clamp(28px,4.6vw,44px);color:var(--milk)}
+.bz-end h3 em{font-style:normal;color:var(--crema)}
+.bz-end p{color:rgba(251,246,238,.75);margin:8px 0 22px}
+.bz-end .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.bz-teaser{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;margin-top:40px;background:#1E1611;color:#FBF6EE;border-radius:26px;padding:16px 20px;text-decoration:none;font-family:BzPlex,'Tajawal',sans-serif}
+.bz-teaser .mini{display:grid;grid-template-columns:repeat(3,26px);gap:2px;border-radius:8px;overflow:hidden}
+.bz-teaser .mini img{width:26px;height:32px;object-fit:cover;display:block}
+.bz-teaser b{font-family:BzKufi,sans-serif;font-weight:700;font-size:21px;color:#C9A27A;display:block;line-height:1.3}
+.bz-teaser span{font-size:14.5px;color:rgba(251,246,238,.8)}
+.bz-teaser i{font-style:normal;background:#C9A27A;color:#1E1611;border-radius:12px;padding:10px 16px;font-weight:600;white-space:nowrap}
+@media (max-width:860px){
+ .bz-hero,.bz-ba-wrap,.bz-duo{grid-template-columns:1fr}
+ .bz-phone{transform:none;width:min(300px,86%)}
+ .bz-steps,.bz-cups,.bz-plans{grid-template-columns:1fr}
+ .bz-cup{flex-direction:row;flex-wrap:wrap;text-align:start;gap:4px 14px;align-items:center}
+ .bz-cup svg{height:80px;margin:0}
+ .bz-cup .meta{flex:1;min-width:140px}
+ .bz-cup .bb{flex-basis:100%}
+ .bz-proof{grid-template-columns:1fr;justify-items:center;text-align:center}
+ .bz-teaser{grid-template-columns:auto 1fr}
+ .bz-teaser i{grid-column:1/-1;text-align:center}
+}
+.bz-cup.s svg{height:84px}.bz-cup.m svg{height:104px}.bz-cup.l svg{height:124px}
+.bz-cups{align-items:end}
+@media (max-width:860px){.bz-cup.s svg{height:58px}.bz-cup.m svg{height:68px}.bz-cup.l svg{height:78px}.bz-cup svg{width:52px}}
 </style>
 
 <header class="top"><div class="wrap">
   <a class="brand" href="#home" aria-label="الرئيسية"><img src="img/logo.png" alt=""><b>أبله موونا</b></a>
   <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="nav"><b>القائمة</b></button>
   <nav class="links" id="nav">
-    <a href="#subjects">دروس جاهزة</a><a href="#products">المنتجات</a><a href="#workshops">ورش وإنماءات</a><a href="#prices">الأسعار</a><a href="#how">اطلبي بسهولة</a><a href="#about">من أنا</a>
+    <a href="#subjects">دروس جاهزة</a><a href="#products">المنتجات</a><a href="#workshops">ورش وإنماءات</a><a href="#cafes">للكافيهات والمشاريع</a><a href="#prices">الأسعار</a><a href="#how">اطلبي بسهولة</a><a href="#about">من أنا</a>
   </nav>
 </div></header>
 
@@ -340,7 +529,7 @@ footer{padding-bottom:70px}
 <div id="lb" hidden><img alt="" draggable="false"></div>
 <div class="order" id="order" hidden><div class="wrap">
   <div class="row"><h4>رسالة الطلب</h4><button class="x" id="closeOrder" aria-label="إغلاق">×</button></div>
-  <label for="orderText" style="font-size:15px;color:var(--muted)">اكتبي اسم المدرسة في الرسالة، ثم اضغطي إرسال على الواتساب.</label>
+  <label id="orderHint" for="orderText" style="font-size:15px;color:var(--muted)">اكتبي اسم المدرسة في الرسالة، ثم اضغطي إرسال على الواتساب.</label>
   <textarea id="orderText"></textarea>
   <div class="row">
     <a class="btn green" id="waLink" href="https://wa.me/96555438624" target="_blank" rel="noopener">إرسال على الواتساب</a>
@@ -656,7 +845,8 @@ function viewHome(){
     <div class="card"><h3>${ar(ready)} درسًا</h3><p>جاهزة في المرحلة المتوسطة</p></div>
     <div class="card"><h3>${ar(hsReady)} درسًا</h3><p>جاهزة في المرحلة الثانوية</p></div>
     <div class="card"><h3>${ar(vers)} نسخة</h3><p>كل نسخة بأنشطة مختلفة</p></div>
-  </div>`;
+  </div>
+  <a class="bz-teaser" href="#cafes"><span class="mini" aria-hidden="true">${['latte','croissant','iced-spanish','cake','hero','coldbrew'].map(n=>`<img src="cafe/img/${n}.jpg" alt="" loading="lazy">`).join('')}</span><span><b>عندك كافيه أو مشروع؟</b><span>محتوى انستقرام، ومنيو إلكتروني، وإعلانات بالذكاء الاصطناعي</span></span><i>شوف الخدمات</i></a>`;
 }
 function subjCard(s){
   return s.on?`<a class="card subj" href="#${s.id}"><span class="em">${ICONS[s.icon]}</span><span><h3>${s.name}</h3><p>${s.desc}</p></span></a>`
@@ -1183,6 +1373,149 @@ function viewKit(){
   <div class="grid">${KIT.map(k=>`<div class="card"><span class="em">${ICONS[k[1]]}</span><h3>${k[0]}</h3><p>${k[2]}</p><div class="row" style="margin-top:6px"><span class="tag soon">قريبًا</span></div></div>`).join('')}</div>
   <div class="note" style="margin-top:18px">تبين تعرفين أول ما تنزل الحقيبة؟ <button class="btn pink" style="margin-inline-start:8px" data-order="حقيبة أبله موونا الصفية|لكل المواد|أبي أعرف أول ما تنزل">بلّغيني</button></div>`;
 }
+const BZ_CUP=`<svg viewBox="0 0 64 100" fill="none" aria-hidden="true"><path d="M8 22h48l-6 74H14z" fill="currentColor" opacity=".16" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><rect x="4" y="12" width="56" height="10" rx="4" fill="currentColor"/><path d="M14 12l3-8h30l3 8" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M11 46h42l-2.6 28H13.6z" fill="currentColor" opacity=".9"/><path d="M28 56c2-3 6-3 8 0" stroke="#1E1611" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+const BZ_IC={car:`<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="4.5" y="1.5" width="10" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1.5 4.5v10h10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>`,reel:`<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z" fill="currentColor"/></svg>`};
+function bzImg(n){return `<img src="cafe/img/${n}.jpg" alt="" loading="lazy" draggable="false">`;}
+function bzOrder(item,price){return `<button class="bb cr" data-order="${item}|خدمات الكافيهات والمشاريع|${price}|biz">اطلب الباقة</button>`;}
+function viewCafes(){
+  hero.hidden=true; setNav('cafes');
+  const grid=[
+    `<div class="bz-t ph">${bzImg('latte')}<b>صباحك<br>أحلى</b></div>`,
+    `<div class="bz-t cm"><b>قهوتنا<br>تحكي</b></div>`,
+    `<div class="bz-t ph">${bzImg('croissant')}${BZ_IC.car}<b>كرواسون<br>الصباح</b></div>`,
+    `<div class="bz-t dk"><b>«القهوة الحلوة<br>ما تستعجل»</b></div>`,
+    `<div class="bz-t lg"><b>بُنّ<br>ورمل</b></div>`,
+    `<div class="bz-t ph">${bzImg('iced-spanish')}${BZ_IC.reel}<b>سبانش<br>لاتيه</b></div>`,
+    `<div class="bz-t ph">${bzImg('cake')}<b>حلّي<br>يومك</b></div>`,
+    `<div class="bz-t cm">${BZ_IC.car.replace('class="ic"','class="ic" style="color:#6B4A33"')}<b>٣ أسباب<br>تزورنا</b></div>`,
+    `<div class="bz-t ph">${bzImg('coldbrew')}<b>كولد<br>برو</b></div>`
+  ].join('');
+  const cups=[['s','صغير','٩','٣٠','٣٩٠',''],['m','وسط','١٢','٣٨','٤٩٠',''],['l','كبير','١٥','٤٥','٥٩٠','أوفر سعر للبوست']];
+  const plans=[
+    ['حضور','حساب مرتب وحاضر كل شهر','٦٠','٦٩٠',['١٢ بوست مع الكابشن','خطة محتوى للشهر','جدولة النشر بأوقات مدروسة'],''],
+    ['شبكة','شبكة متناسقة تلفت النظر','٩٠','٩٩٠',['١٢ بوست مع الكابشن','٢ ريلز','٨ ستوري','شبكة حساب موحّدة الشكل'],'top'],
+    ['نمو','لمشروع يبي يكبر','١٤٠','١٥٩٠',['٢٠ بوست مع الكابشن','٤ ريلز','١٢ ستوري','تقرير شهري عن أداء الحساب'],'']
+  ];
+  const baBefore=`<div class="g">
+    <div>${bzImg('americano')}<b style="color:#ff0;text-shadow:0 1px 2px #000">قهوه!!</b></div>
+    <div style="background:#3B82F6"><b style="color:#fff;font-size:14px">عرض اليوم</b></div>
+    <div>${bzImg('donuts')}</div>
+    <div style="background:#F472B6"><b style="color:#111">تابعونا</b></div>
+    <div>${bzImg('mojito')}<b style="color:#0f0">موهيتو</b></div>
+    <div>${bzImg('flatwhite')}</div>
+    <div>${bzImg('shake')}<b style="color:#fff;background:#e11;padding:0 4px">خصم</b></div>
+    <div style="background:#FACC15"><b style="color:#7c2d12">وصلنا جديد</b></div>
+    <div>${bzImg('cortado')}</div></div>`;
+  const baAfter=`<div class="g">
+    <div class="ph">${bzImg('americano')}<b>أمريكانو</b></div>
+    <div class="dk"><b>عرض<br>اليوم</b></div>
+    <div class="ph">${bzImg('donuts')}<b>دونات</b></div>
+    <div class="cm"><b>تابعنا</b></div>
+    <div class="ph">${bzImg('mojito')}<b>موهيتو</b></div>
+    <div class="cm"><b>مزاجك<br>اليوم؟</b></div>
+    <div class="ph">${bzImg('shake')}<b>ميلك شيك</b></div>
+    <div class="dk"><b>وصلنا<br>جديد</b></div>
+    <div class="ph">${bzImg('cortado')}<b>كورتادو</b></div></div>`;
+  V.innerHTML=crumbs([C.home,['للكافيهات والمشاريع']])+`<div class="biz">
+  <section class="bz-hero">
+    <div>
+      <span class="eyebrow">للكافيهات والمطاعم والمشاريع</span>
+      <h2>حسابك على الانستقرام<br>هو <em>واجهة محلك</em></h2>
+      <p class="lede">أصمم لمشروعك محتوى انستقرام بصور مرتبة وخطوط مختارة وهوية وحدة، يخلي اللي يمر على حسابك يوقف ويزورك.</p>
+      <div class="acts"><button class="bb cr" data-go="bz-posts">شوف الباقات</button><a class="bb ln" href="cafe/" target="_blank" rel="noopener">جرّب المنيو الإلكتروني</a></div>
+      <div class="tags"><span>بوستات وكابشن</span><span>إدارة الحساب</span><span>تجديد شكل الحساب</span><span>منيو إلكتروني</span><span>إعلانات بالذكاء الاصطناعي</span></div>
+    </div>
+    <div>
+      <div class="bz-phone"><div class="bz-scr">
+        <div class="bz-ig"><div class="top"><span class="bz-av">بُنّ ورمل</span><div><div class="nm">بُنّ ورمل</div><div class="bio">قهوة مختصة وحلا يومي ☕<br>المنيو والطلب من الرابط</div></div></div>
+        <div class="bz-fl"><span>متابعة</span><span>رسالة</span><span>المنيو</span></div>
+        <div class="bz-hl"><span><i>☕</i>المنيو</span><span><i>✨</i>جديدنا</span><span><i>🏷️</i>العروض</span><span><i>📍</i>موقعنا</span></div></div>
+        <div class="bz-grid">${grid}</div>
+      </div></div>
+      <p class="bz-cap">نموذج من تصميمي لحساب كافيه تجريبي اسمه بُنّ ورمل</p>
+    </div>
+  </section>
+
+  <div class="bz-steps">
+    <div><b>ترسل صور مشروعك</b><p>صور منتجاتك ومكانك، وألوانك إذا عندك هوية.</p></div>
+    <div><b>أصمم لك معاينة</b><p>تشوف شكل حسابك الجديد قبل لا تقرر.</p></div>
+    <div><b>تستلم البوستات جاهزة</b><p>كل بوست بالكابشن حقه، مرتبة بنفس تسلسل الشبكة.</p></div>
+  </div>
+
+  <section class="bz-blk" id="bz-posts">
+    <span class="eyebrow">باقات البوستات</span>
+    <h2 class="sh">اختر حجم باقتك</h2>
+    <p class="sp">بوستات مصممة من صور مشروعك، بكابشن جاهز، وتطلع على حسابك شبكة متناسقة.</p>
+    <div class="bz-menu">
+      <div class="mh"><h3>منيو البوستات</h3><span>الأسعار بالدينار الكويتي والريال السعودي</span></div>
+      <div class="bz-cups">${cups.map(c=>`<div class="bz-cup ${c[0]}">${BZ_CUP}<div class="meta"><div class="sz">${c[1]}</div><div class="n">${c[2]} بوستات</div><div class="d">مع الكابشن</div><div class="kd">${c[3]} د.ك</div><div class="sar">${c[4]} ر.س</div>${c[5]?`<span class="flag">${c[5]}</span>`:''}</div>${bzOrder(`باقة ${c[2]} بوستات`,`${c[3]} د.ك / ${c[4]} ر.س`)}</div>`).join('')}</div>
+      <div class="bz-off"><b>٪٢٠</b><span>خصم إذا سمحت لي أعرض الشغل ضمن أعمالي.</span></div>
+    </div>
+  </section>
+
+  <section class="bz-blk" id="bz-monthly">
+    <span class="eyebrow">إدارة الحساب شهريًا</span>
+    <h2 class="sh">خلّ حسابك عليّ</h2>
+    <p class="sp">أصمم وأجدول وأنشر كل شهر، وأنت تركز على مشروعك.</p>
+    <div class="bz-plans">${plans.map(p=>`<div class="bz-plan ${p[5]}"><div class="pn">${p[0]}</div><div class="pt">${p[1]}</div><div class="pr"><b>${p[2]} د.ك</b><span>${p[3]} ر.س بالشهر</span></div><ul>${p[4].map(x=>`<li>${x}</li>`).join('')}</ul>${bzOrder(`إدارة الحساب، باقة ${p[0]}`,`${p[2]} د.ك / ${p[3]} ر.س شهريًا`).replace('bb cr',p[5]?'bb cr':'bb es')}</div>`).join('')}</div>
+    <p class="bz-scope">الإدارة تشمل التصميم والنشر فقط، بدون الرد على الرسائل وبدون إعلانات ممولة.</p>
+  </section>
+
+  <section class="bz-blk" id="bz-makeover">
+    <div class="bz-ba-wrap">
+      <div>
+        <div class="bz-ba" id="bzBA"><div class="before">${baBefore}</div><div class="after">${baAfter}</div><span class="line"></span><span class="lab l">قبل</span><span class="lab r">بعد</span>
+          <input type="range" min="0" max="100" value="50" aria-label="حرّك للمقارنة بين الحساب قبل وبعد التجديد"></div>
+        <p class="bz-hint">اسحب الدائرة يمين ويسار وشوف الفرق</p>
+      </div>
+      <div class="bz-ba-txt">
+        <span class="eyebrow" style="color:var(--bean)">تجديد شكل الحساب</span>
+        <h2 class="sh">من ألوان متضاربة<br>إلى حساب له هوية</h2>
+        <div class="big">٣٥ د.ك</div>
+        <ul><li>تصميم أول ٩ بوستات بشبكة متناسقة</li><li>أغلفة الهايلايت بنفس الهوية</li><li>صياغة البايو</li></ul>
+        ${bzOrder('تجديد شكل الحساب','٣٥ د.ك').replace('bb cr','bb es')}
+      </div>
+    </div>
+  </section>
+
+  <section class="bz-blk bz-duo" id="bz-more">
+    <div class="bz-card em">
+      <span class="eyebrow" style="color:var(--bean)">منيو إلكتروني</span>
+      <h3>منيو يفتح بباركود على الطاولة</h3>
+      <div class="row2"><div class="shot">${bzImg('hero')}</div><div class="qr"><img src="work/qr-cafe.svg" alt="باركود منيو بُنّ ورمل"><small>صوّر الباركود وجرّبه</small></div></div>
+      <ul><li>اقتراحات حسب مزاج الزبون</li><li>الحجم ونوع الحليب، والسعر يتحدث مباشرة</li><li>الطلب يوصل مرتب على واتساب المحل</li></ul>
+      <div class="cost">٣٠ د.ك</div>
+      <div class="acts"><a class="bb es" href="cafe/" target="_blank" rel="noopener">جرّب منيو بُنّ ورمل</a><button class="bb ln" data-order="منيو إلكتروني|خدمات الكافيهات والمشاريع|٣٠ د.ك|biz">اطلب منيو</button></div>
+    </div>
+    <div class="bz-card vd">
+      <span class="eyebrow">فيديو بالذكاء الاصطناعي</span>
+      <h3>إعلان سينمائي بدون تصوير</h3>
+      <p style="margin:0;color:rgba(251,246,238,.78)">شخصيات وأصوات ومشاهد تحكي قصة مشروعك، باللهجة اللي تناسب جمهورك.</p>
+      <table class="bz-vt"><tr><th>النوع</th><th>٤٠ ثانية</th><th>دقيقة</th></tr>
+        <tr><td>شخصية تتكلم</td><td>٣٠</td><td>٤٠</td></tr>
+        <tr><td>إعلان قصة سينمائي</td><td>٦٥</td><td>١٠٠</td></tr>
+        <tr><td>فيديو عرض المنيو</td><td>٤٥</td><td>—</td></tr></table>
+      <small style="color:rgba(251,246,238,.6)">الأسعار بالدينار الكويتي</small>
+      <div class="acts"><button class="bb cr" data-order="إعلان فيديو بالذكاء الاصطناعي|خدمات الكافيهات والمشاريع|النوع والمدة: |biz">اطلب إعلانك</button><a class="bb ln" href="work/" target="_blank" rel="noopener">شوف أعمالي</a></div>
+    </div>
+  </section>
+
+  <section class="bz-blk bz-proof">
+    <div class="bz-stack"><img src="posts/energy-cards/slide1.jpg" alt="بوست من حساب أبله موونا"><img src="posts/movement-5/slide1.jpg" alt="بوست ثاني من حساب أبله موونا"></div>
+    <div><span class="eyebrow" style="color:var(--bean)">شغل حقيقي</span><h2 class="sh">حسابي نفسه نموذج</h2>
+      <p class="sp">كل بوست في حسابي مصمم بنفس الطريقة: صورة لها فكرة، وخط واضح، وشبكة متناسقة. شوفه بنفسك.</p>
+      <a class="bb es" dir="ltr" href="https://instagram.com/abla.moona" target="_blank" rel="noopener">@abla.moona</a></div>
+  </section>
+
+  <section class="bz-end">
+    <h3>خلّ حسابك <em>يشتغل عنك</em></h3>
+    <p>ارسل لي اسم مشروعك وحسابه، وأقترح لك الباقة المناسبة.</p>
+    <div class="acts"><button class="bb cr" data-order="محتوى انستقرام لمشروعي|خدمات الكافيهات والمشاريع|أبي أعرف الباقة المناسبة|biz">راسلني على الواتساب</button></div>
+  </section>
+  </div>`;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){const t=document.getElementById(b.dataset.go);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}});
+document.addEventListener('input',e=>{if(e.target.closest('#bzBA'))document.getElementById('bzBA').style.setProperty('--p',e.target.value+'%')});
 function route(){
   const h=(location.hash||'#home').slice(1); let m;
   if(h==='subjects') viewSubjects();
@@ -1194,6 +1527,7 @@ function route(){
   else if(h==='kit') viewActivities();
   else if(h==='tools') viewTools();
   else if(h==='workshops') viewWorkshops();
+  else if(h==='cafes') viewCafes();
   else if(h==='contests') viewGames();
   else if((m=h.match(/^s-([a-z]+)$/))) viewOther(m[1]);
   else if((m=h.match(/^sl-([a-z]+)-([a-z0-9-]+)$/))) viewOtherLesson(m[1],m[2]);
@@ -1223,8 +1557,9 @@ const order=document.getElementById('order'),ta=document.getElementById('orderTe
 function syncWa(){wa.href='https://wa.me/96555438624?text='+encodeURIComponent(ta.value)}
 ta.addEventListener('input',syncWa);
 function openOrder(spec){
-  const [item,where,ver]=spec.split('|');
-  ta.value=`مرحبا أبله موونا 🌷\nأبي أطلب:\n${item}\n${where}\n${ver}\nالمطلوب: \nاسم المدرسة: `;
+  const [item,where,ver,kind]=spec.split('|');
+  ta.value=`مرحبا أبله موونا 🌷\nأبي أطلب:\n${item}\n${where}\n${ver}\nالمطلوب: \n${kind==='biz'?'اسم المشروع وحسابه في الانستقرام: ':'اسم المدرسة: '}`;
+  document.getElementById('orderHint').textContent=kind==='biz'?'اكتب اسم مشروعك وحسابه في الرسالة، ثم اضغط إرسال على الواتساب.':'اكتبي اسم المدرسة في الرسالة، ثم اضغطي إرسال على الواتساب.';
   syncWa(); order.hidden=false; document.body.classList.add('ordering'); copied.hidden=true; ta.focus(); ta.setSelectionRange(ta.value.length,ta.value.length);
 }
 function closeOrder(){order.hidden=true;document.body.classList.remove('ordering')}
