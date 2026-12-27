@@ -96,6 +96,9 @@ a.card:hover{border-color:var(--gold);transform:translateY(-2px)}
 .wtag.w{background:var(--gold);color:var(--green)}
 .wtag.i{background:var(--green);color:var(--on-green)}
 .wtag.r{background:var(--rose);color:#fff}
+.offer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+.offer b{display:inline-block;background:var(--pink);color:var(--green);border:2px solid var(--gold);border-radius:99px;padding:4px 18px;font-size:17px;font-weight:800;line-height:1.5}
+.offer span{font-size:14px;font-weight:700;color:var(--rose)}
 .tag.ver{background:var(--pink-soft);color:var(--rose)}
 .tag.soon{border:1.5px dashed var(--muted);color:var(--muted)}
 .tag.free{background:var(--green);color:var(--on-green)}
@@ -754,7 +757,7 @@ function viewWorkshops(){
   V.innerHTML=crumbs([C.home,['ورش وإنماءات']])+`<div class="split"><img src="img/badge-workshops.png?v=2" alt=""><div><h2 class="view">ورش وإنماءات</h2><p class="lead">أعمال جاهزة للمعلمات، وتقدرين تطلبين عمل على موضوعج.</p><div class="note" style="margin-top:10px">كل عمل هني مكتوب نوعه فوق اسمه: ورشة، أو إنماء مهني، أو برنامج إذاعي، أو تقرير، أو أي فكرة تخدم المعلمة.</div></div></div>
   <div class="grid">${WORKSHOPS.map(w=>`<div class="card"><span class="em">${ICONS.star}</span>${w[4]?`<span class="wtag ${w[4]==='ورشة'?'w':w[4]==='تقرير'?'r':'i'}">${w[4]}</span>`:''}<h3>${w[0]}</h3><p><b>${w[1]}</b><br>${w[2]}</p>${w[3]?`<div class="shots">${[1,2,3].map(n=>`<button type="button" data-shot="img/pv/${w[3]}-${n}.jpg" aria-label="تكبير المعاينة ${ar(n)}"><img src="img/pv/${w[3]}-${n}.jpg" alt="معاينة ${ar(n)}" loading="lazy" draggable="false" oncontextmenu="return false"></button>`).join('')}</div>`:''}${w[5]?`<div class="price" style="margin-top:8px">جاهز كما هو · <b>${w[5]}</b>${w[6]?`<br>${w[6][0]} · <b>${w[6][1]}</b>`:''}</div>`:''}<div class="row" style="margin-top:6px"><button class="btn line" style="padding:6px 14px;font-size:14px" data-order="${esc(w[0])}|ورش وإنماءات|${w[5]?'جاهز · '+w[5]:'طلب'}">اطلبيها</button>${w[6]?`<button class="btn line" style="padding:6px 14px;font-size:14px" data-order="${esc(w[6][2])}|ورش وإنماءات|${w[6][1]} · الموضوع: ">اطلبي ${w[6][2]}</button>`:''}</div></div>`).join('')}</div>
   <div class="note" style="margin-top:16px"><b>الأعمال الجاهزة تُباع كما هي</b>، ولا يتم تعديل أي شيء فيها، سواء ورشة أو إنماء مهني أو غيرها. وإذا تبين عمل على موضوعج أو بتعديلاتج، اطلبي باقة الورشة تحت، تُصمَّم لكِ من الصفر ولها تعديل واحد مجاني.</div>
-  <section class="wsp" aria-label="أسعار باقة الورشة"><h3>باقة الورشة</h3>
+  <section class="wsp" aria-label="أسعار باقة الورشة"><div class="offer"><b>عروض أبله موونا</b><span>لفترة محدودة</span></div><h3>باقة الورشة</h3>
     <div class="wsp-row"><i></i><div><b>عرض الورشة على Keynote</b></div><span>١٠ د.ك</span></div>
     <div class="wsp-row"><i></i><div><b>مطبوعات الورشة كاملة</b></div><span>٣ د.ك</span></div>
     <div class="wsp-row"><i></i><div><b>دعوة الورشة</b><small>تصميم صورة</small></div><span>٢ د.ك</span></div>
@@ -762,7 +765,7 @@ function viewWorkshops(){
     <div class="wsp-terms"><span>كل عمل يُصمَّم خاص لكِ من الصفر</span><span>تعديل واحد مجاني خلال ٢٤ ساعة</span><span>الدفع كامل مقدّمًا</span></div>
     <div class="row"><button class="btn green" data-order="باقة الورشة|ورش وإنماءات|الموضوع: ">اطلبي باقة الورشة</button></div>
   </section>
-  <section class="wsp" aria-label="أسعار باقة الورشة مع فيديو الدعوة"><h3>باقة الورشة مع فيديو الدعوة</h3>
+  <section class="wsp" aria-label="أسعار باقة الورشة مع فيديو الدعوة"><div class="offer"><b>عروض أبله موونا</b><span>لفترة محدودة</span></div><h3>باقة الورشة مع فيديو الدعوة</h3>
     <div class="wsp-row"><i></i><div><b>باقة الورشة كاملة</b><small>عرض Keynote ومطبوعات ودعوة بتصميم صورة</small></div><span>١٥ د.ك</span></div>
     <div class="wsp-row"><i></i><div><b>فيديو دعوة الورشة</b><small>شخصية تتكلم وتدعو المعلمات لورشتج، ٤٠ ثانية</small></div><span>١٥ د.ك</span></div>
     <div class="wsp-all"><b>الباقة مع الفيديو</b><em>٣٠ د.ك</em></div>
@@ -1122,7 +1125,7 @@ function viewPrices(){
   <div class="prices">
     <div class="pcard"><h3>درس جاهز</h3><table><tr><td>تحضير</td><td>١٫٥٠٠ د.ك</td></tr><tr><td>عرض تقديمي</td><td>٤ د.ك</td></tr><tr><td>عرض وتحضير</td><td>٥ د.ك</td></tr><tr class="star"><td>الباقة الكاملة</td><td>٦ د.ك</td></tr><tr class="star"><td>الباقة مع النشاط التفاعلي</td><td>٧ د.ك</td></tr></table></div>
     <div class="pcard"><h3>طلب جديد</h3><table><tr><td>تحضير</td><td>٢ د.ك</td></tr><tr><td>عرض تقديمي</td><td>٦ د.ك</td></tr><tr><td>عرض وتحضير</td><td>٨ د.ك</td></tr><tr class="star"><td>الباقة الكاملة</td><td>١٠ د.ك</td></tr><tr class="star"><td>الباقة مع النشاط التفاعلي</td><td>١٢ د.ك</td></tr></table></div>
-    <div class="pcard"><h3>باقة الورشة</h3><table><tr><td>عرض الورشة على Keynote</td><td>١٠ د.ك</td></tr><tr><td>مطبوعات الورشة كاملة</td><td>٣ د.ك</td></tr><tr><td>دعوة الورشة، تصميم صورة</td><td>٢ د.ك</td></tr><tr class="star"><td>الباقة كاملة</td><td>١٥ د.ك</td></tr><tr class="star"><td>الباقة مع فيديو دعوة متكلم ٤٠ ثانية</td><td>٣٠ د.ك</td></tr></table></div>
+    <div class="pcard"><div class="offer"><b>عروض أبله موونا</b><span>لفترة محدودة</span></div><h3>باقة الورشة</h3><table><tr><td>عرض الورشة على Keynote</td><td>١٠ د.ك</td></tr><tr><td>مطبوعات الورشة كاملة</td><td>٣ د.ك</td></tr><tr><td>دعوة الورشة، تصميم صورة</td><td>٢ د.ك</td></tr><tr class="star"><td>الباقة كاملة</td><td>١٥ د.ك</td></tr><tr class="star"><td>الباقة مع فيديو دعوة متكلم ٤٠ ثانية</td><td>٣٠ د.ك</td></tr></table></div>
     <div class="pcard"><h3>الأعمال الجاهزة</h3><table><tr><td>ورشة جاهزة</td><td>٧ د.ك</td></tr><tr><td>إنماء مهني جاهز</td><td>٣ د.ك</td></tr><tr><td>تقرير جاهز</td><td>٢ د.ك</td></tr><tr><td>تقرير جديد بموضوعج</td><td>٤ د.ك</td></tr><tr><td>برنامج إذاعي، جاهز أو جديد</td><td>١ د.ك</td></tr></table><p style="margin:10px 0 0;font-size:14px;color:var(--muted)">الأعمال الجاهزة تُباع كما هي، ولا يتم تعديل أي شيء فيها.</p></div>
   </div>
   <div class="stamp"><h3>بطاقة أبله موونا</h3>
