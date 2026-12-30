@@ -471,6 +471,54 @@ footer{padding-bottom:70px}
 .bz-vt td{padding:9px 0;border-top:1px solid rgba(201,162,122,.2)}
 .bz-vt td+td,.bz-vt th+th{text-align:center;font-family:BzKufi,sans-serif;color:var(--crema);font-size:17px}
 .bz-vt th+th{font-family:BzPlex,sans-serif;font-size:13px;color:rgba(251,246,238,.6)}
+
+/* AI videos for teachers */
+.aiv-hero{position:relative;overflow:hidden;background:var(--green);color:var(--on-green);border-radius:32px;padding:30px 22px 34px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;border:2.5px solid var(--gold)}
+.aiv-hero::before,.aiv-hero::after{content:"";position:absolute;inset-inline:0;height:14px;background:repeating-linear-gradient(90deg,transparent 0 10px,rgba(235,217,180,.55) 10px 22px,transparent 22px 32px);opacity:.55}
+.aiv-hero::before{top:8px}.aiv-hero::after{bottom:8px}
+.aiv-play{width:118px;height:118px;border-radius:50%;background:var(--pink);display:grid;place-items:center;box-shadow:0 0 0 8px rgba(233,166,176,.25),0 0 0 18px rgba(233,166,176,.1);animation:aivp 2.4s ease-in-out infinite}
+.aiv-play svg{width:46px;height:46px;margin-inline-start:-8px}
+@keyframes aivp{50%{box-shadow:0 0 0 12px rgba(233,166,176,.3),0 0 0 26px rgba(233,166,176,.08)}}
+@media(prefers-reduced-motion:reduce){.aiv-play{animation:none}}
+.aiv-hero .eb{display:inline-block;background:var(--gold);color:var(--green);border-radius:99px;padding:3px 14px;font-weight:800;font-size:14px}
+.aiv-hero h2{font-family:var(--head);font-weight:400;font-size:clamp(30px,6vw,44px);line-height:1.25;margin:8px 0 6px;color:var(--on-green)}
+.aiv-hero h2 em{font-style:normal;color:var(--pink)}
+.aiv-hero p{margin:0;font-size:16.5px;line-height:1.8;color:rgba(251,243,232,.88)}
+.aiv-uses{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.aiv-uses span{border:1.5px solid rgba(235,217,180,.5);border-radius:99px;padding:4px 13px;font-size:14px}
+.aiv-types{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.aiv-type{background:var(--paper);border:1.5px solid var(--line);border-radius:24px;padding:18px}
+.aiv-type .n{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--pink-soft);color:var(--rose);font-weight:800}
+.aiv-type h3{font-size:21px;color:var(--green);margin:8px 0 4px}.aiv-type p{margin:0;color:var(--muted);font-size:15px;line-height:1.75}
+.aiv-type.c .n{background:var(--green);color:var(--gold-soft)}
+@media(max-width:560px){.aiv-hero{grid-template-columns:1fr;justify-items:center;text-align:center}.aiv-uses{justify-content:center}.aiv-play{width:96px;height:96px}.aiv-types{grid-template-columns:1fr}}
+.aiv-teaser{position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;margin:6px 0 24px;background:var(--green);color:var(--on-green);border:2px solid var(--gold);border-radius:24px;padding:16px 18px 16px 16px;text-decoration:none}
+.aiv-teaser::after{content:"";position:absolute;inset-inline:0;bottom:5px;height:9px;background:repeating-linear-gradient(90deg,transparent 0 8px,rgba(235,217,180,.45) 8px 18px,transparent 18px 26px)}
+.aiv-teaser .pl{width:58px;height:58px;border-radius:50%;background:var(--pink);display:grid;place-items:center}
+.aiv-teaser .pl svg{width:24px;height:24px;margin-inline-start:-4px}
+.aiv-teaser b{display:block;font-family:var(--head);font-weight:400;font-size:21px;line-height:1.3}
+.aiv-teaser small{display:block;font-size:14.5px;color:rgba(251,243,232,.85);line-height:1.6}
+.aiv-teaser small em{font-style:normal;white-space:nowrap;color:var(--gold-soft);font-weight:800}
+.aiv-teaser .go{font-size:22px;color:var(--gold-soft)}
+.aiv-teaser .new{display:inline-block;background:var(--pink);color:var(--green);border-radius:99px;padding:0 10px;font-size:12.5px;font-weight:800;margin-inline-end:6px;vertical-align:3px}
+/* cafes video block */
+.bz-vid{background:linear-gradient(160deg,#2E221A,#1E1611);color:var(--milk);border-radius:32px;padding:clamp(22px,4vw,38px);margin-top:22px;position:relative;overflow:hidden}
+.bz-vid .eyebrow{color:var(--crema)}
+.bz-vid h2{font-size:clamp(28px,4.6vw,40px);color:var(--milk);margin:6px 0 4px}
+.bz-vid h2 em{font-style:normal;color:var(--crema)}
+.bz-vid>p{margin:0;color:rgba(251,246,238,.78);max-width:560px}
+.bz-reel{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0 10px}
+.bz-fr{position:relative;background:#120D0A;border-radius:16px;padding:26px 14px 22px;text-align:center;border:1px solid rgba(201,162,122,.28)}
+.bz-fr::before,.bz-fr::after{content:"";position:absolute;inset-inline:10px;height:8px;background:repeating-linear-gradient(90deg,rgba(201,162,122,.45) 0 9px,transparent 9px 17px)}
+.bz-fr::before{top:8px}.bz-fr::after{bottom:8px}
+.bz-fr .t{font-weight:600;font-size:16px;color:var(--milk)}
+.bz-fr .ps{display:flex;justify-content:center;gap:18px;margin-top:8px}
+.bz-fr .ps div{display:grid}
+.bz-fr .ps small{font-size:12.5px;color:rgba(251,246,238,.6)}
+.bz-fr .ps b{font-family:BzKufi,sans-serif;font-weight:700;font-size:26px;color:var(--crema);line-height:1.3}
+.bz-vid .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+@media(max-width:640px){.bz-reel{grid-template-columns:1fr}}
+.biz .bb.vd{background:var(--milk);color:var(--esp)}
 /* proof */
 .bz-proof{display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center;background:var(--milk);border:1px solid #E7D8C4;border-radius:32px;padding:clamp(22px,4vw,36px)}
 .bz-stack{position:relative;width:250px;height:260px}
@@ -509,7 +557,7 @@ footer{padding-bottom:70px}
   <a class="brand" href="#home" aria-label="الرئيسية"><img src="img/logo.png" alt=""><b>أبله موونا</b></a>
   <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="nav"><b>القائمة</b></button>
   <nav class="links" id="nav">
-    <a href="#subjects">دروس جاهزة</a><a href="#products">المنتجات</a><a href="#workshops">ورش وإنماءات</a><a href="#cafes">للكافيهات والمشاريع</a><a href="#prices">الأسعار</a><a href="#how">اطلبي بسهولة</a><a href="#about">من أنا</a>
+    <a href="#subjects">دروس جاهزة</a><a href="#products">المنتجات</a><a href="#workshops">ورش وإنماءات</a><a href="#ai-videos">فيديوهات الذكاء الاصطناعي</a><a href="#cafes">للكافيهات والمشاريع</a><a href="#prices">الأسعار</a><a href="#how">اطلبي بسهولة</a><a href="#about">من أنا</a>
   </nav>
 </div></header>
 
@@ -848,7 +896,9 @@ function viewHome(){
   hero.hidden=false; setNav('');
   let ready=0,vers=0;for(const g in MIDDLE){for(const l of MIDDLE[g].t1.concat(MIDDLE[g].t2||[])){if(l[3].length)ready++;vers+=l[3].length}}
   let hsReady=0;SECONDARY.forEach(b=>b.terms.forEach(t=>t.lessons.forEach(l=>{if(isReady(l)){hsReady++;vers+=Array.isArray(l)?l[2].length:1}})));
-  V.innerHTML=searchBox()+BADGES+`
+  V.innerHTML=searchBox()+`
+  <a class="aiv-teaser" href="#ai-videos"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#163F2E"/></svg></span><span><b><span class="new">جديد</span>فيديوهات بالذكاء الاصطناعي</b><small>دعوة ورشتج أو إعلان مسابقتج بشخصية تتكلم بصوت عربي، من <em>١٢ د.ك</em></small></span><span class="go" aria-hidden="true">←</span></a>
+`+BADGES+`
   <h2 class="sec-h">توه فريش</h2>
   <div class="pgrid">${NEWEST.map(id=>prodCard(pById(id))).join('')}</div>
   <div class="row" style="justify-content:center;margin-top:16px"><a class="btn green" href="#products">كل المنتجات (${ar(PRODUCTS.length)})</a></div>
@@ -958,6 +1008,21 @@ const WORKSHOPS=[
  ['تنمية مهنية: تثبيت الأزرار وغرز الأبليكاسيون','عرض Keynote باسم المعلمة','غلاف باسم المعلمة وشريحة العنوان وشريحة صور التنمية، بخيط واحد ينتقل بين الشرائح بحركة سحرية، وألوان العنابي والذهبي على قماش الكتان.','tanmia-1','إنماء مهني','٣ د.ك'],
  ['خطوات عمل فستان طفلة','تقرير مصوّر PDF · ٣٤ صفحة','دليل عملي مصوّر خطوة بخطوة: قبل البدء، الباترون، القماش، والخياطة، في ٣٢ خطوة لكل خطوة صورتها، وصفحة الناتج النهائي.','dress','تقرير','٢ د.ك',['تقرير جديد بموضوعج','٤ د.ك','تقرير جديد']]
 ];
+const AIV_CARD=`  <section class="wsp" aria-label="أسعار فيديو بالذكاء الاصطناعي"><div class="offer"><b>عروض أبله موونا</b><span>لفترة محدودة</span></div><h3>فيديو بالذكاء الاصطناعي</h3>
+    <div class="wsv-head"><span></span><span>٤٠ ثانية</span><span>دقيقة</span></div>
+    <div class="wsv-row"><div><b>شخصية تتكلم</b><small>دعوة أو إعلان بصوت عربي</small></div><div class="wsv-p"><s>١٥ د.ك</s><span>١٢ د.ك</span></div><div class="wsv-p"><s>٢٠ د.ك</s><span>١٥ د.ك</span></div></div>
+    <div class="wsv-row"><div><b>إعلان سينمائي بقصة</b><small>لقطات سينمائية ومؤثرات</small></div><div class="wsv-p"><s>٤٠ د.ك</s><span>٣٥ د.ك</span></div><div class="wsv-p"><s>٦٥ د.ك</s><span>٦٠ د.ك</span></div></div>
+    <div class="wsp-terms"><span>كل عمل يُصمَّم خاص لكِ من الصفر</span><span>تعديل واحد مجاني خلال ٢٤ ساعة</span><span>الدفع كامل مقدّمًا</span></div>
+    <div class="row"><button class="btn green" data-order="فيديو بالذكاء الاصطناعي: شخصية تتكلم|ورش وإنماءات|المدة: ٤٠ ثانية أو دقيقة">اطلبي فيديو شخصية تتكلم</button><button class="btn pink" data-order="فيديو بالذكاء الاصطناعي: إعلان سينمائي بقصة|ورش وإنماءات|المدة: ٤٠ ثانية أو دقيقة">اطلبي إعلان سينمائي</button></div>
+  </section>
+`;
+function viewAiVideos(){
+  hero.hidden=true; setNav('ai-videos');
+  V.innerHTML=crumbs([C.home,['فيديوهات الذكاء الاصطناعي']])+`<section class="aiv-hero"><span class="aiv-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#163F2E"/></svg></span><div><span class="eb">للمعلمات</span><h2>فيديوهات بالذكاء<br><em>الاصطناعي</em></h2><p>شخصية تتكلم بصوت عربي، أو إعلان سينمائي بقصة، بدون تصوير ولا مونتاج منج.</p><div class="aiv-uses"><span>دعوة ورشة</span><span>إعلان مسابقة</span><span>ترحيب بالطالبات</span><span>يوم مفتوح</span><span>مناسبة مدرسية</span></div></div></section>
+  <div class="aiv-types"><div class="aiv-type"><span class="n">١</span><h3>شخصية تتكلم</h3><p>شخصية تطلع قدام الكاميرا وتتكلم بصوت عربي، تدعو المعلمات لورشتج أو تعلن عن مسابقتج.</p></div><div class="aiv-type c"><span class="n">٢</span><h3>إعلان سينمائي بقصة</h3><p>مشاهد ولقطات سينمائية ومؤثرات تحكي قصة، تشد الانتباه لمناسبتج أو فعاليتج.</p></div></div>
+  ${AIV_CARD}
+  <div class="note" style="margin-top:18px">تبين الفيديو مع ورشة كاملة؟ باقة الورشة مع فيديو الدعوة بـ ٢٧ د.ك. <a class="btn pink" style="margin-inline-start:8px" href="#workshops">شوفي باقة الورشة</a></div>`;
+}
 function viewWorkshops(){
   hero.hidden=true; setNav('workshops');
   V.innerHTML=crumbs([C.home,['ورش وإنماءات']])+`<div class="split"><img src="img/badge-workshops.png?v=2" alt=""><div><h2 class="view">ورش وإنماءات</h2><p class="lead">أعمال جاهزة للمعلمات، وتقدرين تطلبين عمل على موضوعج.</p><div class="note" style="margin-top:10px">كل عمل هني مكتوب نوعه فوق اسمه: ورشة، أو إنماء مهني، أو برنامج إذاعي، أو تقرير، أو أي فكرة تخدم المعلمة.</div></div></div>
@@ -978,13 +1043,7 @@ function viewWorkshops(){
     <div class="wsp-terms"><span>كل عمل يُصمَّم خاص لكِ من الصفر</span><span>تعديل واحد مجاني خلال ٢٤ ساعة</span><span>الدفع كامل مقدّمًا</span></div>
     <div class="row"><button class="btn green" data-order="باقة الورشة مع فيديو الدعوة|ورش وإنماءات|الموضوع: ">اطلبي الباقة مع الفيديو</button></div>
   </section>
-  <section class="wsp" aria-label="أسعار فيديو بالذكاء الاصطناعي"><div class="offer"><b>عروض أبله موونا</b><span>لفترة محدودة</span></div><h3>فيديو بالذكاء الاصطناعي</h3>
-    <div class="wsv-head"><span></span><span>٤٠ ثانية</span><span>دقيقة</span></div>
-    <div class="wsv-row"><div><b>شخصية تتكلم</b><small>دعوة أو إعلان بصوت عربي</small></div><div class="wsv-p"><s>١٥ د.ك</s><span>١٢ د.ك</span></div><div class="wsv-p"><s>٢٠ د.ك</s><span>١٥ د.ك</span></div></div>
-    <div class="wsv-row"><div><b>إعلان سينمائي بقصة</b><small>لقطات سينمائية ومؤثرات</small></div><div class="wsv-p"><s>٤٠ د.ك</s><span>٣٥ د.ك</span></div><div class="wsv-p"><s>٦٥ د.ك</s><span>٦٠ د.ك</span></div></div>
-    <div class="wsp-terms"><span>كل عمل يُصمَّم خاص لكِ من الصفر</span><span>تعديل واحد مجاني خلال ٢٤ ساعة</span><span>الدفع كامل مقدّمًا</span></div>
-    <div class="row"><button class="btn green" data-order="فيديو بالذكاء الاصطناعي: شخصية تتكلم|ورش وإنماءات|المدة: ٤٠ ثانية أو دقيقة">اطلبي فيديو شخصية تتكلم</button><button class="btn pink" data-order="فيديو بالذكاء الاصطناعي: إعلان سينمائي بقصة|ورش وإنماءات|المدة: ٤٠ ثانية أو دقيقة">اطلبي إعلان سينمائي</button></div>
-  </section>
+${AIV_CARD}
   <div class="note" style="margin-top:18px">تبين ورشة على موضوع ثاني؟ <button class="btn pink" style="margin-inline-start:8px" data-order="ورشة جديدة|الموضوع: |طلب جديد">اطلبي ورشتج</button></div>`;
 }
 const CONTESTS=[
@@ -1446,7 +1505,7 @@ function viewCafes(){
       <span class="eyebrow">للكافيهات والمطاعم والمشاريع</span>
       <h2>حسابك على الانستقرام<br>هو <em>واجهة محلك</em></h2>
       <p class="lede">أصمم لمشروعك محتوى انستقرام بصور مرتبة وخطوط مختارة وهوية وحدة، يخلي اللي يمر على حسابك يوقف ويزورك.</p>
-      <div class="acts"><button class="bb cr" data-go="bz-posts">شوف الباقات</button><a class="bb ln" href="cafe/" target="_blank" rel="noopener">جرّب المنيو الإلكتروني</a></div>
+      <div class="acts"><button class="bb cr" data-go="bz-posts">شوف الباقات</button><button class="bb vd" data-go="bz-video">▶ إعلانات بالذكاء الاصطناعي</button><a class="bb ln" href="cafe/" target="_blank" rel="noopener">جرّب المنيو الإلكتروني</a></div>
       <div class="tags"><span>بوستات وكابشن</span><span>إدارة الحساب</span><span>تجديد شكل الحساب</span><span>منيو إلكتروني</span><span>إعلانات بالذكاء الاصطناعي</span></div>
     </div>
     <div>
@@ -1458,6 +1517,19 @@ function viewCafes(){
       </div></div>
       <p class="bz-cap">نموذج من تصميمي لحساب كافيه تجريبي اسمه بُنّ ورمل</p>
     </div>
+  </section>
+
+  <section class="bz-vid" id="bz-video">
+    <span class="eyebrow">فيديو بالذكاء الاصطناعي</span>
+    <h2>إعلان <em>سينمائي</em> بدون تصوير</h2>
+    <p>شخصيات وأصوات ومشاهد تحكي قصة مشروعك، باللهجة اللي تناسب جمهورك.</p>
+    <div class="bz-reel">
+      <div class="bz-fr"><div class="t">شخصية تتكلم</div><div class="ps"><div><small>٤٠ ثانية</small><b>٣٠</b></div><div><small>دقيقة</small><b>٤٠</b></div></div></div>
+      <div class="bz-fr"><div class="t">إعلان قصة سينمائي</div><div class="ps"><div><small>٤٠ ثانية</small><b>٦٥</b></div><div><small>دقيقة</small><b>١٠٠</b></div></div></div>
+      <div class="bz-fr"><div class="t">فيديو عرض المنيو</div><div class="ps"><div><small>فيديو واحد</small><b>٤٥</b></div></div></div>
+    </div>
+    <small style="color:rgba(251,246,238,.6)">الأسعار بالدينار الكويتي</small>
+    <div class="acts"><button class="bb cr" data-order="إعلان فيديو بالذكاء الاصطناعي|خدمات الكافيهات والمشاريع|النوع والمدة: |biz">اطلب إعلانك</button><a class="bb ln" href="work/" target="_blank" rel="noopener">شوف أعمالي</a></div>
   </section>
 
   <div class="bz-steps">
@@ -1502,7 +1574,7 @@ function viewCafes(){
     </div>
   </section>
 
-  <section class="bz-blk bz-duo" id="bz-more">
+  <section class="bz-blk" id="bz-more">
     <div class="bz-card em">
       <span class="eyebrow" style="color:var(--bean)">منيو إلكتروني</span>
       <h3>منيو يفتح بباركود على الطاولة</h3>
@@ -1510,17 +1582,6 @@ function viewCafes(){
       <ul><li>اقتراحات حسب مزاج الزبون</li><li>الحجم ونوع الحليب، والسعر يتحدث مباشرة</li><li>الطلب يوصل مرتب على واتساب المحل</li><li>نسخة تفاعلية: الزبون يركّب كوبه طبقات رمل داخل ساعة رمل</li></ul>
       <div class="cost">٣٠ د.ك</div>
       <div class="acts"><a class="bb es" href="cafe/" target="_blank" rel="noopener">جرّب منيو بُنّ ورمل</a><a class="bb cr" href="cafe/sand/" target="_blank" rel="noopener">جرّب منيو ساعة الرمل</a><button class="bb ln" data-order="منيو إلكتروني|خدمات الكافيهات والمشاريع|٣٠ د.ك|biz">اطلب منيو</button></div>
-    </div>
-    <div class="bz-card vd">
-      <span class="eyebrow">فيديو بالذكاء الاصطناعي</span>
-      <h3>إعلان سينمائي بدون تصوير</h3>
-      <p style="margin:0;color:rgba(251,246,238,.78)">شخصيات وأصوات ومشاهد تحكي قصة مشروعك، باللهجة اللي تناسب جمهورك.</p>
-      <table class="bz-vt"><tr><th>النوع</th><th>٤٠ ثانية</th><th>دقيقة</th></tr>
-        <tr><td>شخصية تتكلم</td><td>٣٠</td><td>٤٠</td></tr>
-        <tr><td>إعلان قصة سينمائي</td><td>٦٥</td><td>١٠٠</td></tr>
-        <tr><td>فيديو عرض المنيو</td><td>٤٥</td><td>—</td></tr></table>
-      <small style="color:rgba(251,246,238,.6)">الأسعار بالدينار الكويتي</small>
-      <div class="acts"><button class="bb cr" data-order="إعلان فيديو بالذكاء الاصطناعي|خدمات الكافيهات والمشاريع|النوع والمدة: |biz">اطلب إعلانك</button><a class="bb ln" href="work/" target="_blank" rel="noopener">شوف أعمالي</a></div>
     </div>
   </section>
 
@@ -1552,6 +1613,7 @@ function route(){
   else if(h==='tools') viewTools();
   else if(h==='workshops') viewWorkshops();
   else if(h==='cafes') viewCafes();
+  else if(h==='ai-videos') viewAiVideos();
   else if(h==='contests') viewGames();
   else if((m=h.match(/^s-([a-z]+)$/))) viewOther(m[1]);
   else if((m=h.match(/^sl-([a-z]+)-([a-z0-9-]+)$/))) viewOtherLesson(m[1],m[2]);
