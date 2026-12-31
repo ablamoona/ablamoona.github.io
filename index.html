@@ -1646,8 +1646,9 @@ function route(){
   else if((m=h.match(/^hl-([a-z]+)-([a-z0-9]+)-([a-z0-9]+)$/))) viewHsLesson(m[1],m[2],m[3]);
   else if((m=h.match(/^hs-([a-z]+)-([a-z0-9]+)$/))) viewHsTerm(m[1],m[2]);
   else if((m=h.match(/^hs-([a-z]+)$/))) viewHsBook(m[1]);
+  else if(h==='lohati-7ffdc0f3') viewStats();
   else viewHome();
-  closeOrder(); paintDL();
+  closeOrder(); paintDL(); countVisit(h);
   if(location.hash) window.scrollTo({top:0});
 }
 window.addEventListener('hashchange',route);
@@ -1679,6 +1680,54 @@ function paintDL(){document.querySelectorAll('[data-dl]').forEach(el=>{const k=e
 function setDL(k,j){if(j&&typeof j.value==='number'&&j.value>=0){DL[k]=j.value;paintDL()}}
 DLK.forEach(k=>fetch(`${DLAPI}/get/${DLNS}/${k}`).then(r=>r.status===404?{value:0}:r.ok?r.json():null).then(j=>setDL(k,j)).catch(()=>{}));
 document.addEventListener('click',e=>{const a=e.target.closest('[data-dlk]');if(!a)return;const k=a.dataset.dlk;fetch(`${DLAPI}/hit/${DLNS}/${k}`,{keepalive:true}).then(r=>r.ok?r.json():null).then(j=>setDL(k,j)).catch(()=>{})});
+
+/* hidden visit counter: anonymous counts only, no cookies, no names */
+const VSNS='ablamoona-visits',VSOWN='am_owner';
+function vsKey(x){return String(x).replace(/[^A-Za-z0-9_.-]/g,'_').slice(0,60)}
+function vsHit(k){try{fetch(`${DLAPI}/hit/${VSNS}/${vsKey(k)}`,{keepalive:true}).catch(()=>{})}catch(_){}}
+function vsSection(h){const m=h.match(/^(l|hl|sl|p|hs|g|s|products)-/);return m?({l:'sec-middle',hl:'sec-secondary',sl:'sec-subjects',p:'sec-product',hs:'sec-secondary',g:'sec-middle',s:'sec-subjects',products:'sec-products'})[m[1]]:({econ:'sec-subjects',middle:'sec-middle',secondary:'sec-secondary',activities:'sec-products',games:'sec-products',kit:'sec-products',tools:'sec-products',contests:'sec-products'})[h]||'sec-'+h}
+function vsDay(d){return 'd-'+d.toISOString().slice(0,10)}
+function countVisit(h){
+  try{
+    if(h.startsWith('lohati-')||localStorage.getItem(VSOWN)) return;
+    const seen=JSON.parse(sessionStorage.getItem('am_seen')||'{}');
+    if(!seen.__v){vsHit('visits');vsHit(vsDay(new Date()));seen.__v=1}
+    if(!seen[h]){vsHit('views');vsHit(vsSection(h));if(/^(l|hl|sl|p)-/.test(h))vsHit('v-'+h);seen[h]=1}
+    sessionStorage.setItem('am_seen',JSON.stringify(seen));
+  }catch(_){}
+}
+async function vsGet(k){try{const r=await fetch(`${DLAPI}/get/${VSNS}/${vsKey(k)}`);if(r.status===404)return 0;if(!r.ok)return null;const j=await r.json();return typeof j.value==='number'?j.value:null}catch(_){return null}}
+function vsN(n){return n===null?'؟':ar(n)}
+function viewStats(){
+  hero.hidden=true; try{localStorage.setItem(VSOWN,'1')}catch(_){}
+  const secs=[['sec-home','الرئيسية'],['sec-subjects','دروس جاهزة ودروس المواد'],['sec-middle','الاقتصاد المنزلي المتوسط'],['sec-secondary','الاقتصاد المنزلي الثانوي'],['sec-products','صفحة المنتجات'],['sec-product','صفحات المنتجات'],['sec-workshops','ورش وإنماءات'],['sec-ai-videos','فيديوهات الذكاء الاصطناعي'],['sec-cafes','للكافيهات والمشاريع'],['sec-prices','الأسعار'],['sec-how','اطلبي بسهولة'],['sec-about','من أنا']];
+  const days=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-i);return d});
+  const box=(id,t)=>`<div class="note" style="text-align:center"><div style="color:var(--muted)">${t}</div><b id="${id}" style="font-size:30px">…</b></div>`;
+  V.innerHTML=`<h2 class="view">لوحتي: زوار الموقع</h2><p class="lead">صفحة مخفية لكِ فقط، ما لها رابط بالموقع. الأرقام عدد فقط بدون أسماء أو أرقام الزوار، وزياراتكِ من هذا الجهاز ما تنحسب.</p>
+  <div class="grid">${box('vs-visits','زيارات الموقع')}${box('vs-views','صفحات انفتحت')}${box('vs-today','زيارات اليوم')}</div>
+  <h3 class="sec-h" style="font-size:22px">آخر ٧ أيام</h3><div class="hl" id="vs-days"></div>
+  <h3 class="sec-h" style="font-size:22px">الأقسام</h3><div class="hl" id="vs-secs"></div>
+  <h3 class="sec-h" style="font-size:22px">الدروس والمنتجات</h3><button class="btn green" id="vs-more">اعرضي عدد زيارات كل درس ومنتج</button><div id="vs-items" style="margin-top:12px"></div>`;
+  vsGet('visits').then(n=>document.getElementById('vs-visits').textContent=vsN(n));
+  vsGet('views').then(n=>document.getElementById('vs-views').textContent=vsN(n));
+  vsGet(vsDay(days[0])).then(n=>document.getElementById('vs-today').textContent=vsN(n));
+  Promise.all(days.map(d=>vsGet(vsDay(d)))).then(ns=>{document.getElementById('vs-days').innerHTML=days.map((d,i)=>`<span>${d.toLocaleDateString('ar-KW',{weekday:'long',day:'numeric',month:'numeric'})}: ${vsN(ns[i])}</span>`).join('')});
+  Promise.all(secs.map(x=>vsGet(x[0]))).then(ns=>{document.getElementById('vs-secs').innerHTML=secs.map((x,i)=>[x,ns[i]]).sort((a,b)=>(b[1]||0)-(a[1]||0)).map(([x,n])=>`<span>${esc(x[1])}: ${vsN(n)}</span>`).join('')});
+  document.getElementById('vs-more').onclick=async e=>{
+    e.target.disabled=true; e.target.textContent='جاري العد…';
+    const items=[];
+    for(const g in MIDDLE)for(const t of ['t1','t2'])(MIDDLE[g][t]||[]).forEach(l=>{if(l[3].length)items.push(['l-'+g+'-'+l[0],l[1]+' · الصف '+GRADE_NAME[g]])});
+    SECONDARY.forEach(b=>b.terms.forEach(t=>t.lessons.forEach(l=>{if(l[2].length)items.push(['hl-'+b.id+'-'+t.id+'-'+l[0],l[1]+' · '+b.name])})));
+    for(const id in OTHER)OTHER[id].groups.forEach(g=>g.lessons.forEach(l=>{if(l[2].length)items.push(['sl-'+id+'-'+l[0],l[1]+' · '+OTHER[id].name])}));
+    PRODUCTS.forEach(p=>items.push(['p-'+p.id,p.t+' · منتج']));
+    const res=new Array(items.length);let i=0;
+    async function worker(){while(i<items.length){const j=i++;res[j]=await vsGet('v-'+items[j][0])}}
+    await Promise.all([worker(),worker(),worker()]);
+    const rows=items.map((x,j)=>[x,res[j]]).filter(r=>r[1]).sort((a,b)=>b[1]-a[1]);
+    document.getElementById('vs-items').innerHTML=rows.length?'<div class="hl">'+rows.map(([x,n])=>`<a href="#${x[0]}"><span>${esc(x[1])}: ${ar(n)}</span></a>`).join('')+'</div>':'<div class="note">ما في زيارات لدروس أو منتجات للحين.</div>';
+    e.target.textContent='تم العد';
+  };
+}
 route();
 </script>
 
