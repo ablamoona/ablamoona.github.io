@@ -1692,11 +1692,21 @@ function countVisit(h){
     if(h.startsWith('lohati-')||localStorage.getItem(VSOWN)) return;
     const seen=JSON.parse(sessionStorage.getItem('am_seen')||'{}');
     if(!seen.__v){vsHit('visits');vsHit(vsDay(new Date()));seen.__v=1}
-    if(!seen[h]){vsHit('views');vsHit(vsSection(h));if(/^(l|hl|sl|p)-/.test(h))vsHit('v-'+h);seen[h]=1}
+    if(!seen[h]){vsHit('views');vsHit(vsSection(h));if(/^(l|hl|sl|p)-/.test(h)){vsHit('v-'+h);const g=vsGroup(h);if(g)vsHit(g)}seen[h]=1}
     sessionStorage.setItem('am_seen',JSON.stringify(seen));
   }catch(_){}
 }
-async function vsGet(k){try{const r=await fetch(`${DLAPI}/get/${VSNS}/${vsKey(k)}`);if(r.status===404)return 0;if(!r.ok)return null;const j=await r.json();return typeof j.value==='number'?j.value:null}catch(_){return null}}
+function vsGroup(h){let m;
+  if((m=h.match(/^l-([6-9])-([a-z0-9]+)$/))){const t=MIDDLE[m[1]]&&MIDDLE[m[1]].t2&&MIDDLE[m[1]].t2.some(x=>x[0]===m[2])?'t2':'t1';return 'grp-g'+m[1]+'-'+t}
+  if((m=h.match(/^hl-([a-z]+)-([a-z0-9]+)-/)))return 'grp-'+m[1]+'-'+m[2];
+  if((m=h.match(/^sl-([a-z]+)-/)))return 'grp-'+m[1];
+  if(/^p-/.test(h))return 'grp-products';
+  return null}
+const vsQ=[];let vsRun=0;
+function vsGet(k){return new Promise(res=>{vsQ.push([k,res]);vsPump()})}
+function vsPump(){while(vsRun<2&&vsQ.length){const [k,res]=vsQ.shift();vsRun++;vsTry(k,0).then(v=>{vsRun--;res(v);vsPump()})}}
+async function vsTry(k,n){try{const r=await fetch(`${DLAPI}/get/${VSNS}/${vsKey(k)}`);if(r.status===404)return 0;if(r.ok){const j=await r.json();if(typeof j.value==='number')return j.value}}catch(_){}
+  if(n<3){await new Promise(z=>setTimeout(z,1500*(n+1)));return vsTry(k,n+1)}return null}
 function vsN(n){return n===null?'؟':ar(n)}
 function viewStats(){
   hero.hidden=true; try{localStorage.setItem(VSOWN,'1')}catch(_){}
@@ -1707,26 +1717,25 @@ function viewStats(){
   <div class="grid">${box('vs-visits','زيارات الموقع')}${box('vs-views','صفحات انفتحت')}${box('vs-today','زيارات اليوم')}</div>
   <h3 class="sec-h" style="font-size:22px">آخر ٧ أيام</h3><div class="hl" id="vs-days"></div>
   <h3 class="sec-h" style="font-size:22px">الأقسام</h3><div class="hl" id="vs-secs"></div>
-  <h3 class="sec-h" style="font-size:22px">الدروس والمنتجات</h3><button class="btn green" id="vs-more">اعرضي عدد زيارات كل درس ومنتج</button><div id="vs-items" style="margin-top:12px"></div>`;
+  <h3 class="sec-h" style="font-size:22px">حسب الصف والمادة</h3><p class="lead" style="margin:0 0 8px">اضغطي على أي صف أو مادة يطلع لج عدد زيارات كل درس فيه.</p><div class="hl" id="vs-groups"></div><div id="vs-items" style="margin-top:12px"></div>`;
   vsGet('visits').then(n=>document.getElementById('vs-visits').textContent=vsN(n));
   vsGet('views').then(n=>document.getElementById('vs-views').textContent=vsN(n));
   vsGet(vsDay(days[0])).then(n=>document.getElementById('vs-today').textContent=vsN(n));
   Promise.all(days.map(d=>vsGet(vsDay(d)))).then(ns=>{document.getElementById('vs-days').innerHTML=days.map((d,i)=>`<span>${d.toLocaleDateString('ar-KW',{weekday:'long',day:'numeric',month:'numeric'})}: ${vsN(ns[i])}</span>`).join('')});
   Promise.all(secs.map(x=>vsGet(x[0]))).then(ns=>{document.getElementById('vs-secs').innerHTML=secs.map((x,i)=>[x,ns[i]]).sort((a,b)=>(b[1]||0)-(a[1]||0)).map(([x,n])=>`<span>${esc(x[1])}: ${vsN(n)}</span>`).join('')});
-  document.getElementById('vs-more').onclick=async e=>{
-    e.target.disabled=true; e.target.textContent='جاري العد…';
-    const items=[];
-    for(const g in MIDDLE)for(const t of ['t1','t2'])(MIDDLE[g][t]||[]).forEach(l=>{if(l[3].length)items.push(['l-'+g+'-'+l[0],l[1]+' · الصف '+GRADE_NAME[g]])});
-    SECONDARY.forEach(b=>b.terms.forEach(t=>t.lessons.forEach(l=>{if(l[2].length)items.push(['hl-'+b.id+'-'+t.id+'-'+l[0],l[1]+' · '+b.name])})));
-    for(const id in OTHER)OTHER[id].groups.forEach(g=>g.lessons.forEach(l=>{if(l[2].length)items.push(['sl-'+id+'-'+l[0],l[1]+' · '+OTHER[id].name])}));
-    PRODUCTS.forEach(p=>items.push(['p-'+p.id,p.t+' · منتج']));
-    const res=new Array(items.length);let i=0;
-    async function worker(){while(i<items.length){const j=i++;res[j]=await vsGet('v-'+items[j][0])}}
-    await Promise.all([worker(),worker(),worker()]);
-    const rows=items.map((x,j)=>[x,res[j]]).filter(r=>r[1]).sort((a,b)=>b[1]-a[1]);
-    document.getElementById('vs-items').innerHTML=rows.length?'<div class="hl">'+rows.map(([x,n])=>`<a href="#${x[0]}"><span>${esc(x[1])}: ${ar(n)}</span></a>`).join('')+'</div>':'<div class="note">ما في زيارات لدروس أو منتجات للحين.</div>';
-    e.target.textContent='تم العد';
-  };
+  const groups=[];
+  for(const g in MIDDLE)for(const t of ['t1','t2'])if(MIDDLE[g][t]&&MIDDLE[g][t].some(l=>l[3].length))groups.push(['grp-g'+g+'-'+t,'الصف '+GRADE_NAME[g]+' · '+(t==='t2'?'الكورس الثاني':'الكورس الأول'),MIDDLE[g][t].filter(l=>l[3].length).map(l=>['l-'+g+'-'+l[0],l[1]])]);
+  SECONDARY.forEach(b=>b.terms.forEach(t=>{const ls=t.lessons.filter(l=>l[2].length);if(ls.length)groups.push(['grp-'+b.id+'-'+t.id,b.name+' · '+t.name,ls.map(l=>['hl-'+b.id+'-'+t.id+'-'+l[0],l[1]])])}));
+  for(const id in OTHER){const ls=[];OTHER[id].groups.forEach(g=>g.lessons.forEach(l=>{if(l[2].length)ls.push(['sl-'+id+'-'+l[0],l[1]])}));if(ls.length)groups.push(['grp-'+id,OTHER[id].name,ls])}
+  groups.push(['grp-products','المنتجات',PRODUCTS.map(p=>['p-'+p.id,p.t])]);
+  const gEl=document.getElementById('vs-groups');
+  gEl.innerHTML=groups.map((g,i)=>`<span><button type="button" data-vsg="${i}" style="all:unset;cursor:pointer">${esc(g[1])}: <b id="vsg-${i}">…</b></button></span>`).join('');
+  Promise.all(days.map(d=>vsGet(vsDay(d)))).then(()=>groups.forEach((g,i)=>vsGet(g[0]).then(n=>{document.getElementById('vsg-'+i).textContent=vsN(n)})));
+  gEl.onclick=async e=>{const b=e.target.closest('[data-vsg]');if(!b)return;const g=groups[+b.dataset.vsg];const out=document.getElementById('vs-items');
+    out.innerHTML=`<div class="note">جاري عد دروس ${esc(g[1])}…</div>`;
+    const ns=await Promise.all(g[2].map(x=>vsGet('v-'+x[0])));
+    const rows=g[2].map((x,j)=>[x,ns[j]]).sort((a,b)=>(b[1]||0)-(a[1]||0));
+    out.innerHTML=`<h3 class="sec-h" style="font-size:20px">${esc(g[1])}</h3><div class="hl">`+rows.map(([x,n])=>`<span>${esc(x[1])}: ${vsN(n)}</span>`).join('')+'</div>';};
 }
 route();
 </script>
