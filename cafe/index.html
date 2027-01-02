@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>بُنّ ورمل — المنيو</title>
+<title>مونليه — المنيو</title>
 <style>
 @font-face{font-family:Kufi;font-weight:500;src:url(fonts/reem-kufi-arabic-500-normal.woff2)}
 @font-face{font-family:Kufi;font-weight:700;src:url(fonts/reem-kufi-arabic-700-normal.woff2)}
@@ -31,6 +31,8 @@ img{display:block}
 .hcopy{position:absolute;z-index:3;bottom:70px;right:26px;left:26px}
 .logo{font-family:Kufi;font-weight:700;font-size:64px;line-height:1.05;letter-spacing:0}
 .logo span{color:var(--car2)}
+.logo-img{display:block;width:min(230px,60vw);height:auto;margin:0 0 6px;filter:drop-shadow(0 4px 14px rgba(0,0,0,.35))}
+.logo-img.sm{width:150px;margin:0 auto 10px;filter:none}
 .since{font-family:Plex;font-weight:300;font-size:15px;opacity:.8;margin-top:10px;letter-spacing:.3px}
 .hint{display:flex;gap:10px;margin-top:26px}
 .hint a{flex:1;text-align:center;text-decoration:none;color:var(--esp);background:var(--cream);padding:14px;border-radius:18px;font-weight:600;font-size:15px}
@@ -153,7 +155,7 @@ img{display:block}
     <div class="steam"><b></b><b></b><b></b></div>
     <div class="top"><span class="tag">نموذج تجريبي</span><span class="open"><i></i>مفتوح الآن · ٧ص – ١٢م</span></div>
     <div class="hcopy">
-      <div class="logo">بُنّ <span>و</span>رمل</div>
+      <img class="logo-img" src="moonle/logo-cream.png" alt="مونليه">
       <div class="since">مقهى مختص · نحمّص بُنّنا كل أسبوع</div>
       <div class="hint"><a href="#menu">تصفّح المنيو</a><a class="g" href="#mood">ساعدني أختار</a></div>
     </div>
@@ -174,7 +176,7 @@ img{display:block}
   <main id="cats"></main>
 
   <footer class="foot">
-    <div class="logo">بُنّ <span style="color:var(--car2)">و</span>رمل</div>
+    <img class="logo-img sm" src="moonle/logo-gold.png" alt="مونليه">
     <p>جميع الأسعار بالدينار الكويتي · السعرات الحرارية تقريبية<br>للحساسية من أي مكوّن بلّغي الباريستا</p>
     <div class="by"><a href="../work/" style="color:inherit">تصميم وتنفيذ: أبله موونا · abla.moona</a></div>
   </footer>
@@ -290,7 +292,7 @@ document.getElementById('viewCart').onclick=()=>{
 function rm(i){cart.splice(i,1);refresh();cart.length?document.getElementById('viewCart').click():closeS()}
 function sendWA(){
   const how=document.querySelector('#how .on').textContent;
-  const msg='طلب جديد من منيو بُنّ ورمل:\n'+cart.map(c=>`• ${c.q} × ${c.n}${c.o?' ('+c.o+')':''} = ${KD(c.t)}`).join('\n')+`\nالمجموع: ${KD(cart.reduce((a,c)=>a+c.t,0))} د.ك\nالاستلام: ${how}`;
+  const msg='طلب جديد من منيو مونليه:\n'+cart.map(c=>`• ${c.q} × ${c.n}${c.o?' ('+c.o+')':''} = ${KD(c.t)}`).join('\n')+`\nالمجموع: ${KD(cart.reduce((a,c)=>a+c.t,0))} د.ك\nالاستلام: ${how}`;
   window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
 }
 </script>

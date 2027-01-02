@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>بُنّ ورمل — ساعة الرمل</title>
-<meta name="claude:search" content="منيو تفاعلي تجريبي لكافيه بُنّ ورمل على شكل ساعة رمل. الزائر يختار القهوة والحليب والحلا واللمسة الأخيرة، وكل اختيار ينسكب طبقة رمل ملونة داخل الساعة، ثم يقلب الساعة فيرسم الرمل شعار الكافيه ويظهر كوبه بحرف اسمه. ألوان قهوة وكريمي على خلفية صحراء ليلية. Interactive café e-menu, hourglass sand-art drink builder.">
+<title>مونليه — ساعة الرمل</title>
+<meta name="claude:search" content="منيو تفاعلي تجريبي لكافيه مونليه على شكل ساعة رمل. الزائر يختار القهوة والحليب والحلا واللمسة الأخيرة، وكل اختيار ينسكب طبقة رمل ملونة داخل الساعة، ثم يقلب الساعة فيرسم الرمل شعار الكافيه ويظهر كوبه بحرف اسمه. ألوان قهوة وكريمي على خلفية صحراء ليلية. Interactive café e-menu, hourglass sand-art drink builder.">
 <style>
 @font-face{font-family:Kufi;font-weight:500;src:url(../fonts/reem-kufi-arabic-500-normal.woff2)}
 @font-face{font-family:Kufi;font-weight:700;src:url(../fonts/reem-kufi-arabic-700-normal.woff2)}
@@ -28,6 +28,7 @@ button{font-family:inherit;border:0;background:none;color:inherit;cursor:pointer
 .hd{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:16px 18px 6px}
 .brand{font-family:Kufi;font-weight:700;font-size:26px;line-height:1}
 .brand span{color:var(--car2)}
+.brand img{display:block;height:34px;width:auto}
 .hd .r{display:flex;gap:8px;align-items:center}
 .ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(246,239,230,.08);border:1px solid rgba(246,239,230,.16);position:relative}
 .ic svg{width:20px;height:20px}
@@ -120,7 +121,7 @@ button{font-family:inherit;border:0;background:none;color:inherit;cursor:pointer
   <div class="scene" id="scene"><img id="bgimg" src="img/bg.webp" alt=""></div>
 
   <header class="hd">
-    <div class="brand">بُنّ <span>ورمل</span></div>
+    <div class="brand"><img src="../moonle/logo-cream.png" alt="مونليه"></div>
     <div class="r">
       <span class="tag">نموذج تجريبي</span>
       <button class="ic" id="snd" aria-label="الصوت"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path id="sw" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
@@ -405,7 +406,7 @@ function logoBurst(){
   const off=document.createElement('canvas');off.width=AW;off.height=AH;const o=off.getContext('2d');
   const fs=Math.min(AW*.2,92);
   o.fillStyle='#000';o.textAlign='center';o.direction='rtl';
-  o.font=`700 ${fs}px Kufi`;o.fillText('بُنّ ورمل',AW/2,AH*.30);
+  o.font=`700 ${fs}px Kufi`;o.fillText('مونليه',AW/2,AH*.30);
   o.font=`500 ${fs*.28}px Kufi`;o.fillText(letter?('كوب '+letter+' جاهز'):'كوبك جاهز',AW/2,AH*.30+fs*.62);
   const data=o.getImageData(0,0,AW,AH).data,T=[];
   const step=Math.max(2,Math.round(fs/34));
@@ -441,7 +442,7 @@ let cart=0;
 function cupSVG(){
   const sw=picks.find(p=>p.step===2);const i=Math.max(0,STEPS[2].o.findIndex(x=>x.n===sw.n));
   const lt=letter||'';
-  return `<div class="cup"><img src="${['img/cup0.webp','img/cup1.webp','img/cup2.webp','img/cup3.webp'][i]}" alt=""><div class="sl"><b>${lt||'بُنّ'}</b><i>${lt?'بُنّ ورمل':'ورمل'}</i></div></div>`;
+  return `<div class="cup"><img src="${['img/cup0.webp','img/cup1.webp','img/cup2.webp','img/cup3.webp'][i]}" alt=""><div class="sl"><b>${lt||'مونليه'}</b><i>${lt?'مونليه':'Moonlé'}</i></div></div>`;
 }
 function showResult(){
   stopNoise();
@@ -452,7 +453,7 @@ function showResult(){
    <button class="again" id="again">كوّني كوب ثاني ↺</button>`;
   $('res').classList.add('on');
   $('add').onclick=e=>{if(e.target.classList.contains('ok'))return;cart++;$('bn').textContent=AR(cart);$('bn').classList.add('on');e.target.classList.add('ok');e.target.textContent='انضاف لسلتك ✓';toast('كوبك صار في السلة')};
-  $('wa').onclick=()=>{const msg=`طلب من بُنّ ورمل\n${drinkName()}${letter?' · باسم '+letter:''}\n${picks.map(p=>'• '+p.n).join('\n')}\nالمجموع: ${KD(total())} د.ك`;window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank')};
+  $('wa').onclick=()=>{const msg=`طلب من مونليه\n${drinkName()}${letter?' · باسم '+letter:''}\n${picks.map(p=>'• '+p.n).join('\n')}\nالمجموع: ${KD(total())} د.ك`;window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank')};
   $('again').onclick=restart;
 }
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)}
